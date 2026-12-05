@@ -712,9 +712,10 @@ Fikirleri markaya, markaları büyümeye dönüştürüyoruz.
 - **Kapak:** `ivex-kinetik-yazi-kapak.jpg`, çizgi logo kapağının aynısı. Instagram'da "Kapağı düzenle"den bu görseli seç.
 - **Referans:** instagram.com/reel/DbVHTDDxQNI (ekran kaydı IMG_1570). Çözüm ve promptlar: `promptlar/kinetik-yazi-formati.md`.
 - **Akış:**
-  1. Koyu yeşil ve lime zeminde, ritimle kesilen Türkçe kelimeler: "biz sadece post atmıyoruz. biz üretiyoruz: strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme. tekrar."
+  1. Koyu yeşil ve lime zeminde, ritimle kesilen tek tek Türkçe kelimeler: "biz · sadece · post · atmıyoruz · BİZ · üretiyoruz · strateji · çekim · kurgu · enerji · tasarım · reklam · fikir · duygu · büyüme · tekrar."
   2. IVEX & CO çizgi logosu çizilir.
-  3. Instagram kartı: @ivex.tr, "takip et".
+  3. Son kart: www.ivex.com.tr ve "takip et".
+- **Yazı:** Montserrat SemiBold, hafif harf aralıklı. Sağ üstte yalnızca küçük "@ivex.tr" yazısı var; Instagram logosu yok.
 - **Ses:** Kesmelere oturan vuruşlar ve efektler, müzik yok. -14,2 LUFS. İstersen Instagram'dan popüler bir ses eklenebilir; o zaman videonun kendi sesini kıs.
 - **Yapay zekâ etiketi:** Gerekmez. Video tamamen tasarımla kuruldu.
 - **Yeniden üretmek:** `python3 ivex-icerik/uretim/kinetik.py`

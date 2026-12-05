@@ -24,66 +24,68 @@ Referans: instagram.com/reel/DbVHTDDxQNI (yüklenen ekran kaydı IMG_1570, 13,4 
 
 **Video:** `ivex-kinetik-yazi-reels.mp4` (17 sn). Kapak, çizgi logonun kapağıyla aynı: `ivex-kinetik-yazi-kapak.jpg`.
 
-**Ekrandaki cümle:**
+**Ekrandaki metin (her karede tek kelime):**
 ```
-biz · biz sadece · post · post atmıyoruz · BİZ · üretiyoruz ·
+biz · sadece · post · atmıyoruz · BİZ · üretiyoruz ·
 strateji · çekim · kurgu · enerji · tasarım · reklam · fikir · duygu · büyüme ·
-tekr. · tekra · tekrar. · tekrar.
-→ IVEX & CO çizgi logo (kapak) → Instagram kartı: @ivex.tr · takip et
+tekrar. · tekrar · tekrar. · tekrar.
+→ IVEX & CO çizgi logo (kapak) → www.ivex.com.tr · takip et
 ```
 
 | Referans | IVEX |
 |---|---|
 | we don't just edit | biz sadece post atmıyoruz |
-| we create | biz üretiyoruz |
+| we create | BİZ üretiyoruz |
 | motion, art, visuals, energy, precision, vibes, graphics, ideas, feelings | strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme |
-| repeat. | tekrar. |
+| repe. · repea · repeat. | tekrar. · tekrar · tekrar. · tekrar. (nokta yanıp söner) |
 | Anlık logo | IVEX çizgi logo çizilir (1,4 kat hızlı), ok "büyüme" kelimesini tamamlar |
-| @ADVIBEUP | @ivex.tr + "takip et" |
+| Instagram simgesi ve @ADVIBEUP | www.ivex.com.tr ve "takip et"; Instagram logosu yok |
 
 **Renkler ve yazı:**
 - **Zemin:** Koyu yeşil (#1E2E20, logo zeminiyle aynı) ve IVEX lime (#DAFF2E).
-- **Yazı:** Montserrat Bold/ExtraBold, küçük harf.
+- **Yazı:** Montserrat SemiBold, hafif harf aralıklı, küçük harf. Vurgu için yalnızca "BİZ" büyük harf ve iri.
+- **Filigran:** Sağ üstte yalnızca küçük "@ivex.tr" yazısı; Instagram logosu yok.
 - **Ses:** Kesmelere oturan vuruşlar, giriş sesleri, "tekrar" için klavye tıkları, sonra logonun kendi kalem ve ok sesleri. Müzik yok.
 
 ## 3. Prompt (yapay zekâ ya da kurgucu için)
 
 **Türkçe (CapCut, Canva ya da kurgucuya brif):**
 ```
-9:16 dikey, 1080x1920, 30 fps, 13–17 sn kinetik tipografi Reels'i.
+9:16 dikey, 1080x1920, 30 fps, 17 sn kinetik tipografi Reels'i.
 Zemin her kesmede koyu yeşil (#1E2E20) ile lime (#DAFF2E) arasında değişsin; zeminde hafif toz zerreleri olsun.
-Kelimeler küçük harf, Montserrat Bold. Koyu zeminde lime, lime zeminde koyu yeşil yazı.
+Her karede tek kelime, ortada. Yazı Montserrat SemiBold, hafif harf aralıklı, küçük harf.
+Koyu zeminde lime, lime zeminde koyu yeşil yazı.
 Her kelime bulanık ve %10 büyük girsin, 0,1 sn'de netleşsin; ekranda kalırken çok hafif yakınlaşsın.
-Sıra: "biz" → "biz" küçük üstte + "sadece" büyük → "post" (sol üstte, tek başına) → "post" + "atmıyoruz" büyük
-→ "biz" çok büyük → "üretiyoruz" (kurdele gibi bükülerek açılsın) → strateji, çekim, kurgu, enerji, tasarım,
-reklam, fikir, duygu, büyüme → "tekr." "tekra" "tekrar." (yazı makinesi gibi, zemin yanıp sönsün).
+Sıra: biz → sadece (iri) → post → atmıyoruz (iri) → BİZ (çok iri, büyük harf) → üretiyoruz (kurdele gibi
+bükülerek açılsın) → strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme →
+tekrar. / tekrar / tekrar. / tekrar. (nokta yanıp sönsün, zemin her seferinde değişsin).
 Kesmeler önce 0,7 sn, sonra 0,4–0,5 sn; her kesme bir vuruşa denk gelsin.
 Sonra koyu yeşil zeminde IVEX logosu ince çizgilerle çizilsin, X'in içinden yukarı ok çıksın, altta "& CO" ve
-"CREATE · TRANSFORM · GROW". En sonda zemin siyaha dönsün, logo arkada soluk kalsın; ortada Instagram simgesi
-büyüyerek gelsin, beyazdan Instagram renklerine dönsün; altında "@ivex.tr" ve "takip et".
-Sağ üstte küçük Instagram simgesi ve "@ivex.tr" filigranı videonun yazı bölümü boyunca dursun.
+"CREATE · TRANSFORM · GROW". En sonda zemin neredeyse siyaha dönsün, logo arkada çok soluk kalsın; ortada
+"www.ivex.com.tr" ve altında lime renkli "takip et" belirsin.
+Sağ üstte yalnızca küçük "@ivex.tr" yazısı dursun. Hiçbir yerde Instagram logosu olmasın.
 ```
 
 **İngilizce (Higgsfield, Kling ya da Seedance gibi modeller için):**
 ```
 Vertical 9:16 kinetic typography reel, 30 fps. Flat background alternating every cut between deep forest green
-(#1E2E20) and bright lime (#DAFF2E), subtle dust specks and soft vignette. One lowercase Turkish word at a time,
-bold geometric sans-serif (Montserrat Bold), lime text on green, dark green text on lime. Each word snaps in from
-a soft blur with a slight scale-down, then slowly pushes in. Cuts land on a punchy beat, accelerating from 0.7 s to
-0.4 s per word. Words in order: "biz", "biz sadece", "post", "post atmıyoruz", "biz", "üretiyoruz", "strateji",
-"çekim", "kurgu", "enerji", "tasarım", "reklam", "fikir", "duygu", "büyüme", "tekrar." Clean, minimal, premium
-agency style, no other graphics, no people.
+(#1E2E20) and bright lime (#DAFF2E), subtle dust specks and soft vignette. One centred Turkish word per shot,
+semibold geometric sans-serif (Montserrat SemiBold) with slightly wide letter spacing, lowercase, lime text on
+green, dark green text on lime. Each word snaps in from a soft blur with a slight scale-down, then slowly pushes
+in. Cuts land on a punchy beat, accelerating from 0.7 s to 0.4 s per word. Words in order: "biz", "sadece",
+"post", "atmıyoruz", "BİZ", "üretiyoruz", "strateji", "çekim", "kurgu", "enerji", "tasarım", "reklam", "fikir",
+"duygu", "büyüme", "tekrar." Clean, minimal, premium agency style, no logos, no icons, no people.
 ```
 
-**Dikkat:** Video modelleri ekrandaki yazıyı, özellikle ı, ü, ç ve ş harflerini sık sık bozar. Bu yüzden IVEX sürümü yapay zekâ ile değil, kodla birebir kuruldu; harfler hatasız ve kredi harcanmadı. Modele verilen prompt ancak fikir taslağı için kullanılmalı.
+**Dikkat:** Video modelleri ekrandaki yazıyı, özellikle ı, ü, ç, ş ve İ harflerini sık sık bozar. Bu yüzden IVEX sürümü yapay zekâ ile değil, kodla birebir kuruldu; harfler hatasız ve kredi harcanmadı. Modele verilen prompt ancak fikir taslağı için kullanılmalı.
 
 ## 4. Başka kelime setleri (aynı mantık, aynı kod)
 
 `uretim/kinetik.py` içindeki `SHOTS` listesinde kelimeleri değiştirmek yeterli.
 
-- **Müşteri markası için (ör. restoran):** "biz / sadece / yemek / yapmıyoruz → biz / pişiriyoruz → sabah · taze · ocak · sıcak · paylaşım · sofra · gülümseme → tekrar."
-- **İş ilanı için:** "biz / sadece / iş / vermiyoruz → biz / büyütüyoruz → çekim · kurgu · reklam · ekip · ekipman · fikir · gelişim → başvur."
-- **Reklam hizmeti için:** "biz / sadece / reklam / basmıyoruz → biz / ölçüyoruz → hedef · test · bütçe · tıklama · mesaj · satış → tekrar."
+- **Müşteri markası için (ör. restoran):** "biz · sadece · yemek · yapmıyoruz · BİZ · pişiriyoruz → sabah · taze · ocak · sıcak · paylaşım · sofra · gülümseme → tekrar."
+- **İş ilanı için:** "biz · sadece · iş · vermiyoruz · BİZ · büyütüyoruz → çekim · kurgu · reklam · ekip · ekipman · fikir · gelişim → başvur."
+- **Reklam hizmeti için:** "biz · sadece · reklam · basmıyoruz · BİZ · ölçüyoruz → hedef · test · bütçe · tıklama · mesaj · satış → tekrar."
 
 ## 5. Yeniden üretmek
 

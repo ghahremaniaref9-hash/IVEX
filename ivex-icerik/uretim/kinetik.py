@@ -1,12 +1,12 @@
 """IVEX - Türkçe kinetik yazı Reels'i (1080x1920, 30 fps, ~17 sn).
 
 Kullanım:  python3 kinetik.py
-Mantık (referans Reels'ten): koyu yeşil ve lime zeminde, ritimle kesilen kelimeler bir cümle kurar
-("biz sadece post atmıyoruz. biz üretiyoruz: strateji, çekim ... büyüme. tekrar."), ardından IVEX çizgi logosu
-(kapak, logo_cizim.py) çizilir, en sonda Instagram takip kartı gelir. Ses: kesmelere oturan vuruşlar, hava sesleri,
-klavye tıkları ve logonun kendi sesleri; müzik yok.
+Mantık (referans Reels'ten): koyu yeşil ve lime zeminde, ritimle kesilen tek tek kelimeler bir cümle kurar
+("biz sadece post atmıyoruz. BİZ üretiyoruz: strateji, çekim ... büyüme. tekrar."), ardından IVEX çizgi logosu
+(kapak, logo_cizim.py) çizilir, en sonda site adresi ve "takip et" gelir.
+Yazı biçimi: Montserrat SemiBold, hafif harf aralığı (sağ üstteki @ivex.tr gibi). Instagram logosu yok.
+Ses: kesmelere oturan vuruşlar, hava sesleri, klavye tıkları ve logonun kendi sesleri; müzik yok.
 """
-import math
 import os
 import subprocess
 import sys
@@ -24,56 +24,44 @@ W, H, FPS = 1080, 1920, 30
 DARK = L.BG                                   # same dark green as the logo, so the cut into the logo is seamless
 OUT = repo("ivex-icerik", "ivex-kinetik-yazi-reels.mp4")
 COVER = repo("ivex-icerik", "ivex-kinetik-yazi-kapak.jpg")
-BOLD = os.path.join(HERE, "fonts", "Montserrat_700Bold.ttf")
-XBOLD = os.path.join(HERE, "fonts", "Montserrat_800ExtraBold.ttf")
 SEMI = os.path.join(HERE, "fonts", "Montserrat_600SemiBold.ttf")
+TRACK = 0.03                                  # letter spacing of every word, like the @ivex.tr handle
 HANDLE = "@ivex.tr"
+SITE = "www.ivex.com.tr"                      # same address as under the logo
 
 D, Lm = "koyu", "lime"
-# (duration, background, kind, words, size, entry)
-#   tek   : one word, centred
-#   ust   : only the small top word of the next stack, already in its stack position
-#   yigin : small word above a big word (the big one enters)
+# (duration, background, word, size, entry)   size is a maximum: long words are fitted to the width
 SHOTS = [
-    (0.73, D, "tek", ("biz",), 168, "bulanik"),
-    (0.67, Lm, "yigin", ("biz", "sadece"), 0, "bulanik"),
-    (0.60, D, "ust", ("post", "atmıyoruz"), 0, "bulanik"),
-    (0.53, Lm, "yigin", ("post", "atmıyoruz"), 0, "bulanik"),
-    (0.50, D, "tek", ("biz",), 330, "bulanik"),
-    (0.47, Lm, "tek", ("üretiyoruz",), 168, "burgu"),
-    (0.47, D, "tek", ("strateji",), 168, "bulanik"),
-    (0.40, Lm, "tek", ("çekim",), 168, "bulanik"),
-    (0.50, Lm, "tek", ("kurgu",), 168, "bulanik"),
-    (0.45, D, "tek", ("enerji",), 168, "bulanik"),
-    (0.42, Lm, "tek", ("tasarım",), 168, "bulanik"),
-    (0.46, Lm, "tek", ("reklam",), 168, "bulanik"),
-    (0.48, D, "tek", ("fikir",), 168, "bulanik"),
-    (0.47, D, "tek", ("duygu",), 168, "bulanik"),
-    (0.80, Lm, "tek", ("büyüme",), 168, "bulanik"),
-    (0.30, Lm, "tek", ("tekr.",), 168, "yaz"),
-    (0.30, D, "tek", ("tekra",), 168, "yaz"),
-    (0.30, Lm, "tek", ("tekrar.",), 168, "yaz"),
-    (0.30, D, "tek", ("tekrar.",), 168, "yaz"),
+    (0.73, D, "biz", 150, "bulanik"),
+    (0.67, Lm, "sadece", 230, "bulanik"),
+    (0.60, D, "post", 150, "bulanik"),
+    (0.53, Lm, "atmıyoruz", 230, "bulanik"),
+    (0.50, D, "BİZ", 300, "bulanik"),
+    (0.47, Lm, "üretiyoruz", 168, "burgu"),
+    (0.47, D, "strateji", 168, "bulanik"),
+    (0.40, Lm, "çekim", 168, "bulanik"),
+    (0.50, Lm, "kurgu", 168, "bulanik"),
+    (0.45, D, "enerji", 168, "bulanik"),
+    (0.42, Lm, "tasarım", 168, "bulanik"),
+    (0.46, Lm, "reklam", 168, "bulanik"),
+    (0.48, D, "fikir", 168, "bulanik"),
+    (0.47, D, "duygu", 168, "bulanik"),
+    (0.80, Lm, "büyüme", 168, "bulanik"),
+    (0.30, Lm, "tekrar.", 168, "yaz"),
+    (0.30, D, "tekrar", 168, "yaz"),
+    (0.30, Lm, "tekrar.", 168, "yaz"),
+    (0.30, D, "tekrar.", 168, "yaz"),
 ]
 STARTS = [round(sum(s[0] for s in SHOTS[:k]), 4) for k in range(len(SHOTS) + 1)]
 WORDS_END = float(STARTS[-1])
 LOGO_DUR, LOGO_SPEED, LOGO_FROM = 4.3, 1.4, 0.45   # logo_cizim timeline, 1.4x faster, from the first stroke
 END_DUR = 3.6
 TOTAL = WORDS_END + LOGO_DUR + END_DUR
-IG_STOPS = [(0.0, (254, 218, 117)), (0.3, (250, 126, 30)), (0.6, (214, 41, 118)), (0.8, (150, 47, 191)),
-            (1.0, (79, 91, 213))]
 
 
 def ease(x):
     x = min(max(x, 0.0), 1.0)
     return 1 - (1 - x) ** 3
-
-
-def back(x):
-    """Ease out with a small overshoot."""
-    x = min(max(x, 0.0), 1.0)
-    c = 1.9
-    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 
 
 # ── backgrounds and grain ────────────────────────────────────────────────────────────────────────────
@@ -100,12 +88,12 @@ def specks(seed, colour):
 _cache = {}
 
 
-def text(word, size, colour, path=BOLD, track=-0.025):
-    """Tight RGBA layer of a word (kerning kept, slightly tightened tracking), padded for blur."""
-    key = (word, size, colour, path)
+def text(word, size, colour, track=TRACK):
+    """Tight RGBA layer of a word (kerning kept, extra letter spacing), padded for blur."""
+    key = (word, size, colour, track)
     if key in _cache:
         return _cache[key]
-    f = ImageFont.truetype(path, size)
+    f = ImageFont.truetype(SEMI, size)
     xs = [f.getlength(word[:i]) + i * track * size for i in range(len(word))]
     x0, y0, x1, y1 = f.getbbox(word)
     width = int(xs[-1] + f.getlength(word[-1]) + 4)
@@ -120,27 +108,14 @@ def text(word, size, colour, path=BOLD, track=-0.025):
     return _cache[key]
 
 
-def fit(word, path, width, top):
+def fit(word, width, top):
     s = top
     while s > 60:
-        im, pad = text(word, s, (0, 0, 0), path)
+        im, pad = text(word, s, (0, 0, 0, 255))
         if im.width - 2 * pad <= width:
             return s
         s -= 6
     return s
-
-
-def stack_layout(small, big, colour):
-    """Positions of a small word sitting on the top-left of a big word (centres of the ink boxes)."""
-    bs = fit(big, XBOLD, 900, 300)
-    bim, bp = text(big, bs, colour, XBOLD)
-    sim, sp = text(small, int(bs * 0.48), colour, BOLD)
-    bw, bh = bim.width - 2 * bp, bim.height - 2 * bp
-    sw, sh = sim.width - 2 * sp, sim.height - 2 * sp
-    bcx, bcy = W / 2, H * 0.5
-    sx0 = bcx - bw / 2 + bw * 0.03
-    scy = bcy - bh / 2 - 8 - sh / 2
-    return (sim, sp, sx0 + sw / 2, scy), (bim, bp, bcx, bcy)
 
 
 def put(f, layer, pad, cx, cy, scale=1.0, blur=0.0, alpha=1.0):
@@ -173,53 +148,16 @@ def twist(layer, p):
     return Image.fromarray(out.astype(np.uint8), "RGBA")
 
 
-# ── Instagram glyph ──────────────────────────────────────────────────────────────────────────────────
-def ig_mask(size):
-    ss = 4
-    s = size * ss
-    m = Image.new("L", (s, s), 0)
-    d = ImageDraw.Draw(m)
-    sw = round(s * 0.085)
-    d.rounded_rectangle((sw / 2, sw / 2, s - sw / 2, s - sw / 2), radius=s * 0.28, outline=255, width=sw)
-    r = s * 0.22
-    d.ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), outline=255, width=sw)
-    q = s * 0.055
-    d.ellipse((s * 0.76 - q, s * 0.24 - q, s * 0.76 + q, s * 0.24 + q), fill=255)
-    return m.resize((size, size), Image.LANCZOS)
-
-
-def ig_gradient(size):
-    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / max(1, size - 1)
-    t = np.clip((xx + (1 - yy)) / 2, 0, 1)
-    out = np.zeros((size, size, 3), np.float32)
-    for (t0, c0), (t1, c1) in zip(IG_STOPS, IG_STOPS[1:]):
-        sel = (t >= t0) & (t <= t1)
-        u = ((t - t0) / (t1 - t0))[..., None]
-        out = np.where(sel[..., None], np.array(c0) * (1 - u) + np.array(c1) * u, out)
-    return out
-
-
-def ig_glyph(size, solid, mix, alpha=1.0):
-    m = np.asarray(ig_mask(size)).astype(np.float32) / 255
-    col = np.array(solid, np.float32)[None, None] * (1 - mix) + ig_gradient(size) * mix
-    rgba = np.dstack([col, m * 255 * alpha])
-    return Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
-
-
-def watermark(f, t, dark_bg):
-    solid = (245, 247, 240) if dark_bg else DARK
-    mix = ease((t - 1.2) / 1.4)
-    g = ig_glyph(46, solid, mix, 0.9)
-    f.alpha_composite(g, (W - 108 - 23, 452))
-    h, hp = text(HANDLE, 17, solid + (255,) if len(solid) == 3 else solid, SEMI, 0.04)
-    put(f, h, hp, W - 108, 452 + 46 + 18, alpha=0.8)
-
-
 # ── frames ───────────────────────────────────────────────────────────────────────────────────────────
+def watermark(f, dark_bg):
+    solid = (245, 247, 240) if dark_bg else DARK
+    h, hp = text(HANDLE, 20, solid + (255,), 0.04)
+    put(f, h, hp, W - 110, 476, alpha=0.85)
+
+
 def word_frame(t, res):
-    i = int(np.searchsorted(STARTS, t, side="right")) - 1
-    i = min(i, len(SHOTS) - 1)
-    dur, bgk, kind, words, size, entry = SHOTS[i]
+    i = min(int(np.searchsorted(STARTS, t, side="right")) - 1, len(SHOTS) - 1)
+    dur, bgk, word, size, entry = SHOTS[i]
     u = float(t - STARTS[i])
     dark_bg = bgk == D
     f = (res["dark"] if dark_bg else res["lime"]).copy()
@@ -229,19 +167,11 @@ def word_frame(t, res):
     blur = 15 * (1 - e) ** 1.4 if entry == "bulanik" else 0.0
     grow = 1 + 0.10 * (1 - e) if entry == "bulanik" else 1.0
     drift = 1 + 0.03 * u / dur
-    if kind == "tek":
-        layer, pad = text(words[0], size, colour, XBOLD if size > 200 else BOLD)
-        if entry == "burgu":
-            layer = twist(layer, ease(u / 0.26))
-        put(f, layer, pad, W / 2, H * 0.47, grow * drift, blur)
-    else:
-        (sim, sp, sx, sy), (bim, bp, bx, by) = stack_layout(words[0], words[1], colour)
-        if kind == "ust":
-            put(f, sim, sp, sx, sy, grow * drift, blur)
-        else:
-            put(f, sim, sp, sx, sy, drift)
-            put(f, bim, bp, bx, by, grow * drift, blur)
-    watermark(f, t, dark_bg)
+    layer, pad = text(word, fit(word, 920, size), colour)
+    if entry == "burgu":
+        layer = twist(layer, ease(u / 0.26))
+    put(f, layer, pad, W / 2, H * 0.47, grow * drift, blur)
+    watermark(f, dark_bg)
     return f.convert("RGB")
 
 
@@ -250,28 +180,18 @@ def logo_frame(v, res):
 
 
 def end_frame(w, res):
-    base = res["logo_last"]
-    f = Image.blend(base, res["black"], 0.9 * ease(w / 0.25))
-    cx, cy = W / 2, 900
-    a = ease((w - 0.08) / 0.12)
-    if a > 0:
-        sc = 0.55 + 0.45 * back((w - 0.08) / 0.38)
-        size = max(8, round(176 * sc))
-        g = ig_glyph(size, (250, 250, 248), ease((w - 0.6) / 0.6), a)
-        f.paste(g, (round(cx - size / 2), round(cy - size / 2)), g)
-    ha = ease((w - 0.3) / 0.35)
-    if ha > 0:
-        h, hp = text(HANDLE, 44, (250, 250, 248, 255), BOLD, 0.0)
-        hb = h.copy()
-        hb.putalpha(hb.getchannel("A").point(lambda q: round(q * ha)))
-        f.paste(hb, (round(cx - hb.width / 2), round(cy + 88 + 46 - hb.height / 2 + 18 * (1 - ha))), hb)
-    ta = ease((w - 0.95) / 0.4)
+    """Logo fades back, the web address and "takip et" come in (no Instagram logo)."""
+    f = Image.blend(res["logo_last"], res["black"], 0.95 * ease(w / 0.25)).convert("RGBA")
+    cy = 900
+    sa = ease((w - 0.15) / 0.4)
+    if sa > 0:
+        st, sp = text(SITE, 52, (250, 250, 248, 255), 0.04)
+        put(f, st, sp, W / 2, cy + 22 * (1 - sa), alpha=sa)
+    ta = ease((w - 0.7) / 0.4)
     if ta > 0:
-        tt, tp = text("takip et", 30, LIME + (255,), SEMI, 0.14)
-        tb = tt.copy()
-        tb.putalpha(tb.getchannel("A").point(lambda q: round(q * ta)))
-        f.paste(tb, (round(cx - tb.width / 2), round(cy + 88 + 108 - tb.height / 2)), tb)
-    return f
+        tt, tp = text("takip et", 36, LIME + (255,), 0.12)
+        put(f, tt, tp, W / 2, cy + 86 + 14 * (1 - ta), alpha=ta)
+    return f.convert("RGB")
 
 
 def frame(t, res):
@@ -295,11 +215,10 @@ def sound():
         i = max(0, int(at * ses.SR))
         sig = sig[: len(mix) - i] * gain
         mix[i:i + len(sig)] += sig
-    for k, (dur, bgk, kind, words, size, entry) in enumerate(SHOTS):
+    for k, (dur, bgk, word, size, entry) in enumerate(SHOTS):
         t0 = STARTS[k]
         if entry == "yaz":
-            for j in range(len(words[0]) if k == len(SHOTS) - 4 else 1):
-                add(t0 + j * 0.05, click(), 0.55)
+            add(t0, click(), 0.6)
             add(t0, ses.hat(), 0.9)
             continue
         add(t0, ses.kick(), 0.55 if k else 0.7)
@@ -326,8 +245,7 @@ def sound():
     en = WORDS_END + LOGO_DUR
     add(en, ses.whoosh(0.25, False), 0.6)
     add(en + 0.08, ses.kick(), 0.45)
-    add(en + 0.1, ses.blip(1320, 0.25), 0.25)
-    add(en + 0.6, ses.shimmer(1.4), 1.2)
+    add(en + 0.15, ses.shimmer(1.4), 1.1)
     wet = ses.reverb(mix, 1.6) * 0.22
     return np.tanh((mix + wet)[: int(TOTAL * ses.SR)] * 1.15)
 

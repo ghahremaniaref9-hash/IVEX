@@ -705,3 +705,29 @@ Fikirleri markaya, markaları büyümeye dönüştürüyoruz.
 
 #IVEXCO #IVEXMedya #dijitalajans #markakimliği #reklamajansı
 ```
+
+## Ek: "Biz sadece post atmıyoruz" kinetik yazı Reels'i (17 sn)
+
+- **Video:** `ivex-kinetik-yazi-reels.mp4` (1080×1920, 30 fps).
+- **Kapak:** `ivex-kinetik-yazi-kapak.jpg`, çizgi logo kapağının aynısı. Instagram'da "Kapağı düzenle"den bu görseli seç.
+- **Referans:** instagram.com/reel/DbVHTDDxQNI (ekran kaydı IMG_1570). Çözüm ve promptlar: `promptlar/kinetik-yazi-formati.md`.
+- **Akış:**
+  1. Koyu yeşil ve lime zeminde, ritimle kesilen Türkçe kelimeler: "biz sadece post atmıyoruz. biz üretiyoruz: strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme. tekrar."
+  2. IVEX & CO çizgi logosu çizilir.
+  3. Instagram kartı: @ivex.tr, "takip et".
+- **Ses:** Kesmelere oturan vuruşlar ve efektler, müzik yok. -14,2 LUFS. İstersen Instagram'dan popüler bir ses eklenebilir; o zaman videonun kendi sesini kıs.
+- **Yapay zekâ etiketi:** Gerekmez. Video tamamen tasarımla kuruldu.
+- **Yeniden üretmek:** `python3 ivex-icerik/uretim/kinetik.py`
+
+```
+Biz sadece post atmıyoruz. 🎬
+
+Strateji, çekim, kurgu, tasarım, reklam… Markanız için hepsini tek ekipte üretiyoruz.
+Sonra ölçüyoruz, geliştiriyoruz ve tekrar ediyoruz. 🔁
+
+📩 Markanızı birlikte büyütelim: DM'den “IVEX” yazın.
+
+🌐 www.ivex.com.tr
+
+#IVEXMedya #sosyalmedyaajansı #reklamajansı #içerikstratejisi #dijitalpazarlama
+```

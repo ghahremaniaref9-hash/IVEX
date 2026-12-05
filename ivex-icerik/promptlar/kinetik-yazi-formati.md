@@ -1,0 +1,94 @@
+# IVEX: "Biz sadece post atmıyoruz" kinetik yazı formatı (prompt ve tarif)
+
+Referans: instagram.com/reel/DbVHTDDxQNI (yüklenen ekran kaydı IMG_1570, 13,4 sn).
+
+## 1. Referans videonun çözümü
+
+- **Yapay zekâ videosu değil.** Kelimelerin ritimle kesildiği bir hareketli yazı (kinetik tipografi) animasyonu. After Effects ya da CapCut'ta yapılmış. Bu yüzden videonun ardında tek bir "prompt" yok; aşağıdaki tarif, aynı videoyu yeniden kurmak için gereken her şeyi veriyor.
+- **Ses:** Konuşma yok. Hızlı bir müzik var; her kesme bir vuruşa denk geliyor.
+
+| Süre | Ekran |
+|---|---|
+| 0,0–9,1 sn | 23 kesme. Zemin koyu yeşil ile açık lime arasında gidip geliyor. Kelimeler sırayla bir cümle kuruyor: "we / we don't / just / just edit / we / create / motion · art · visuals · energy · precision · vibes · graphics · ideas · feelings / repe. · repea · repeat." |
+| 9,2 sn | İnce çizgili "AD VIBE UP" logosu. |
+| 9,4–13,4 sn | Siyah zemin, logo arkada soluk kalıyor. Ortada Instagram simgesi, altında hesap adı. Simge beyazdan Instagram renklerine dönüyor. |
+
+**Teknik ayrıntılar:**
+- **Kelime girişi:** Bulanık ve hafif büyük başlıyor, 0,1 sn içinde netleşiyor. "create" kelimesi kurdele gibi bükülerek açılıyor.
+- **İki katlı kareler:** Küçük kelime ("we", "just") büyük kelimenin sol üstüne oturuyor. Küçük kelime bir önceki karede tek başına aynı yerde görünüyor; sonra altına büyük kelime geliyor.
+- **Tempo:** Kesmeler önce 0,7 sn, sonra 0,3–0,5 sn. Hızlanan bir ritim.
+- **Sabit filigran:** Sağ üstte küçük Instagram simgesi ve hesap adı. Simgenin rengi zamanla açılıyor.
+- **Zemin:** Hafif toz zerreleri ve kenar kararması var; düz renk değil.
+
+## 2. IVEX uyarlaması (tamamen Türkçe)
+
+**Video:** `ivex-kinetik-yazi-reels.mp4` (17 sn). Kapak, çizgi logonun kapağıyla aynı: `ivex-kinetik-yazi-kapak.jpg`.
+
+**Ekrandaki cümle:**
+```
+biz · biz sadece · post · post atmıyoruz · BİZ · üretiyoruz ·
+strateji · çekim · kurgu · enerji · tasarım · reklam · fikir · duygu · büyüme ·
+tekr. · tekra · tekrar. · tekrar.
+→ IVEX & CO çizgi logo (kapak) → Instagram kartı: @ivex.tr · takip et
+```
+
+| Referans | IVEX |
+|---|---|
+| we don't just edit | biz sadece post atmıyoruz |
+| we create | biz üretiyoruz |
+| motion, art, visuals, energy, precision, vibes, graphics, ideas, feelings | strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme |
+| repeat. | tekrar. |
+| Anlık logo | IVEX çizgi logo çizilir (1,4 kat hızlı), ok "büyüme" kelimesini tamamlar |
+| @ADVIBEUP | @ivex.tr + "takip et" |
+
+**Renkler ve yazı:**
+- **Zemin:** Koyu yeşil (#1E2E20, logo zeminiyle aynı) ve IVEX lime (#DAFF2E).
+- **Yazı:** Montserrat Bold/ExtraBold, küçük harf.
+- **Ses:** Kesmelere oturan vuruşlar, giriş sesleri, "tekrar" için klavye tıkları, sonra logonun kendi kalem ve ok sesleri. Müzik yok.
+
+## 3. Prompt (yapay zekâ ya da kurgucu için)
+
+**Türkçe (CapCut, Canva ya da kurgucuya brif):**
+```
+9:16 dikey, 1080x1920, 30 fps, 13–17 sn kinetik tipografi Reels'i.
+Zemin her kesmede koyu yeşil (#1E2E20) ile lime (#DAFF2E) arasında değişsin; zeminde hafif toz zerreleri olsun.
+Kelimeler küçük harf, Montserrat Bold. Koyu zeminde lime, lime zeminde koyu yeşil yazı.
+Her kelime bulanık ve %10 büyük girsin, 0,1 sn'de netleşsin; ekranda kalırken çok hafif yakınlaşsın.
+Sıra: "biz" → "biz" küçük üstte + "sadece" büyük → "post" (sol üstte, tek başına) → "post" + "atmıyoruz" büyük
+→ "biz" çok büyük → "üretiyoruz" (kurdele gibi bükülerek açılsın) → strateji, çekim, kurgu, enerji, tasarım,
+reklam, fikir, duygu, büyüme → "tekr." "tekra" "tekrar." (yazı makinesi gibi, zemin yanıp sönsün).
+Kesmeler önce 0,7 sn, sonra 0,4–0,5 sn; her kesme bir vuruşa denk gelsin.
+Sonra koyu yeşil zeminde IVEX logosu ince çizgilerle çizilsin, X'in içinden yukarı ok çıksın, altta "& CO" ve
+"CREATE · TRANSFORM · GROW". En sonda zemin siyaha dönsün, logo arkada soluk kalsın; ortada Instagram simgesi
+büyüyerek gelsin, beyazdan Instagram renklerine dönsün; altında "@ivex.tr" ve "takip et".
+Sağ üstte küçük Instagram simgesi ve "@ivex.tr" filigranı videonun yazı bölümü boyunca dursun.
+```
+
+**İngilizce (Higgsfield, Kling ya da Seedance gibi modeller için):**
+```
+Vertical 9:16 kinetic typography reel, 30 fps. Flat background alternating every cut between deep forest green
+(#1E2E20) and bright lime (#DAFF2E), subtle dust specks and soft vignette. One lowercase Turkish word at a time,
+bold geometric sans-serif (Montserrat Bold), lime text on green, dark green text on lime. Each word snaps in from
+a soft blur with a slight scale-down, then slowly pushes in. Cuts land on a punchy beat, accelerating from 0.7 s to
+0.4 s per word. Words in order: "biz", "biz sadece", "post", "post atmıyoruz", "biz", "üretiyoruz", "strateji",
+"çekim", "kurgu", "enerji", "tasarım", "reklam", "fikir", "duygu", "büyüme", "tekrar." Clean, minimal, premium
+agency style, no other graphics, no people.
+```
+
+**Dikkat:** Video modelleri ekrandaki yazıyı, özellikle ı, ü, ç ve ş harflerini sık sık bozar. Bu yüzden IVEX sürümü yapay zekâ ile değil, kodla birebir kuruldu; harfler hatasız ve kredi harcanmadı. Modele verilen prompt ancak fikir taslağı için kullanılmalı.
+
+## 4. Başka kelime setleri (aynı mantık, aynı kod)
+
+`uretim/kinetik.py` içindeki `SHOTS` listesinde kelimeleri değiştirmek yeterli.
+
+- **Müşteri markası için (ör. restoran):** "biz / sadece / yemek / yapmıyoruz → biz / pişiriyoruz → sabah · taze · ocak · sıcak · paylaşım · sofra · gülümseme → tekrar."
+- **İş ilanı için:** "biz / sadece / iş / vermiyoruz → biz / büyütüyoruz → çekim · kurgu · reklam · ekip · ekipman · fikir · gelişim → başvur."
+- **Reklam hizmeti için:** "biz / sadece / reklam / basmıyoruz → biz / ölçüyoruz → hedef · test · bütçe · tıklama · mesaj · satış → tekrar."
+
+## 5. Yeniden üretmek
+
+```
+python3 ivex-icerik/uretim/kinetik.py
+```
+
+Kapak kendiliğinden aynı logo karesinden alınır. Kelimeler, süreler ve zemin sırası `SHOTS` listesinde.

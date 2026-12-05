@@ -665,3 +665,24 @@ Markan için başlatalım: DM'den "OPERASYON" yaz. 📩
 
 #IVEXMedya #reklamajansı #sosyalmedyaajansı #metareklam #içerikstratejisi
 ```
+
+## Ek: "Bu tarz videolar neden herkesi durdurur?" Reels'i (viral analiz formatı)
+
+- **Video:** `ivex-kanca-reels.mp4` (25,3 sn, 1080×1920) · **Kapak:** `ivex-kanca-kapak.jpg`
+- **Referans:** instagram.com/reel/DZKwuNNviYu. Kareli zemin, ortada kart içinde yakın çekim, tek tek beliren kelimeler. Tarz kılavuzu ve diğer konseptler: `promptlar/viral-analiz-formati.md`.
+- **Klipler:** Higgsfield Kling 3.0 Pro, 5'er sn: `kaynak/higgsfield/tavuk-doku.mp4`, `tavuk-kirilma.mp4` (çıtırtı sesli), `tavuk-sepet.mp4`. Gerçek bir müşteri ürünü değildir.
+- **Ses:** Harrison seslendirmesi ve klipteki çıtırtı, müzik yok. -14,2 LUFS.
+- **Yapay zekâ etiketi:** Görüntü ve ses yapay zekâyla üretildi. Paylaşırken gelişmiş ayarlardaki etiketi açın.
+- **Yeniden üretmek:** `python3 ivex-icerik/uretim/kanca.py`
+
+```
+Bu tarz videolar neden herkesi durdurur? 👀
+
+1️⃣ Ses: ilk saniyede o çıtırtı.
+2️⃣ Yakın plan: ekranda sadece doku.
+3️⃣ Yavaş çekim: göz bir sonraki anı bekler.
+
+Senin ürünün de böyle durdurabilir. Yorumlara “KANCA” yaz, ilk 3 saniyeni birlikte kuralım. 👇
+
+#IVEXMedya #reklamajansı #içerikstratejisi #reelsstratejisi #yemekvideosu
+```

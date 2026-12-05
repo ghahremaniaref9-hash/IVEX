@@ -156,12 +156,10 @@ export function contactGrid() {
           </div>`;
 }
 
-/** "Sizi arayalım": Netlify form (forwarded to WhatsApp by submission-created) and its thank-you state. */
+/** "Sizi arayalım": validated in the page, then sent to IVEX as a WhatsApp message (see form.ts). */
 export function applyForm() {
   return `<div class="ivx-apply__panel">
-              <form name="basvuru" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ivx-form" data-ivx-form novalidate>
-                <input type="hidden" name="form-name" value="basvuru" />
-                <p class="sr-only" aria-hidden="true"><label>Bu alanı boş bırakın <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+              <form name="basvuru" class="ivx-form" data-ivx-form novalidate>
                 <div class="ivx-form__grid">
                     <div class="ivx-field">
                       <label for="f-ad">Ad</label>
@@ -186,19 +184,19 @@ export function applyForm() {
                 </div>
                 <div class="ivx-consent">
                   <input id="f-onay" name="onay" type="checkbox" value="evet" required aria-describedby="f-onay-err" />
-                  <label for="f-onay">Bilgilerimin benimle iletişime geçilmesi amacıyla kullanılmasını ve bu amaçla WhatsApp bildirim servisi (CallMeBot) üzerinden IVEX’e iletilmesini kabul ediyorum.</label>
+                  <label for="f-onay">Bilgilerimin benimle iletişime geçilmesi amacıyla kullanılmasını ve bu amaçla WhatsApp üzerinden IVEX’e iletilmesini kabul ediyorum.</label>
                   <p class="ivx-field__err" id="f-onay-err"></p>
                 </div>
-                <button type="submit" class="ivx-submit"><span data-submit-label>Beni Arayın</span><span aria-hidden="true">→</span></button>
-                <p class="ivx-form__note">Bilgileriniz yalnızca sizinle iletişime geçmek için kullanılır.</p>
+                <button type="submit" class="ivx-submit"><span>Beni Arayın</span><span aria-hidden="true">→</span></button>
+                <p class="ivx-form__note">Bilgileriniz WhatsApp'ta hazır bir mesaj olarak açılır ve yalnızca sizinle iletişime geçmek için kullanılır.</p>
                 <p class="ivx-form__status" data-status role="status" aria-live="polite"></p>
               </form>
               <div class="ivx-sent" data-sent hidden>
                 <svg class="ivx-sent__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" /><path d="M14 24.5l7 7 13-14" /></svg>
                 <h3 class="ivx-sent__title" tabindex="-1">Teşekkürler<span data-sent-name></span>.</h3>
-                <p>Bilgileriniz bize ulaştı, en kısa sürede sizi arayacağız.</p>
-                <p>Beklemek istemezseniz bilgilerinizi WhatsApp'tan da gönderebilirsiniz.</p>
-                <a class="ivx-wa-send" data-sent-wa href="${waUrl()}" target="_blank" rel="noopener noreferrer">WhatsApp'tan Gönder <span aria-hidden="true">↗</span></a>
+                <p>Bilgileriniz WhatsApp'ta hazır bir mesaj olarak açıldı. Gönder tuşuna basmanız yeterli; en kısa sürede sizi arayacağız.</p>
+                <p>WhatsApp açılmadıysa aşağıdaki butonu kullanın.</p>
+                <a class="ivx-wa-send" data-sent-wa href="${waUrl()}" target="_blank" rel="noopener noreferrer">WhatsApp'ı Aç <span aria-hidden="true">↗</span></a>
               </div>
             </div>`;
 }

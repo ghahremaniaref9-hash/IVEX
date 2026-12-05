@@ -951,10 +951,6 @@ ol {
 .ivx-submit:active {
   transform: translateY(1px);
 }
-.ivx-submit[aria-busy="true"] {
-  cursor: progress;
-  opacity: 0.8;
-}
 .ivx-form__note {
   margin-top: 0.9rem;
   font-size: 0.82rem;

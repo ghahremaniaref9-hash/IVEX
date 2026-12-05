@@ -1,5 +1,6 @@
-// "Sizi arayalım" form: inline validation, sends to Netlify Forms (which emails the
-// team), then offers to send the same details on WhatsApp.
+// "Sizi arayalım" form: inline validation, then the details go to IVEX as a
+// ready-made WhatsApp message (the site is static on GitHub Pages, so there is
+// no form backend).
 
 import { WHATSAPP as WHATSAPP_NUMBER } from "./site/content";
 
@@ -17,10 +18,7 @@ function setup(form: HTMLFormElement) {
   const panel = form.parentElement;
   const sent = panel?.querySelector<HTMLElement>("[data-sent]");
   const status = form.querySelector<HTMLElement>("[data-status]");
-  const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
-  const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]");
-  if (!sent || !status || !submit || !submitLabel) return;
-  const idleLabel = submitLabel.textContent ?? "";
+  if (!sent || !status) return;
 
   const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
 
@@ -51,7 +49,7 @@ function setup(form: HTMLFormElement) {
     });
   });
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";
     const results = Object.keys(RULES).map((name) => [name, check(name)] as const);
@@ -62,54 +60,28 @@ function setup(form: HTMLFormElement) {
       return;
     }
 
-    const body = new URLSearchParams();
-    for (const [key, value] of new FormData(form)) {
-      if (typeof value === "string") body.append(key, value.trim());
-    }
-
-    submit.setAttribute("aria-busy", "true");
-    submit.disabled = true;
-    submitLabel.textContent = "Gönderiliyor…";
-    try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      showSent();
-    } catch {
-      status.textContent = "Form gönderilemedi. Lütfen tekrar deneyin ya da ";
-      const link = document.createElement("a");
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "WhatsApp'tan yazın";
-      status.append(link, ".");
-    } finally {
-      submit.removeAttribute("aria-busy");
-      submit.disabled = false;
-      submitLabel.textContent = idleLabel;
-    }
-  });
-
-  function showSent() {
     const val = (name: string) => input(name)?.value.trim() ?? "";
     const name = val("ad");
-    const nameSlot = sent!.querySelector<HTMLElement>("[data-sent-name]");
-    if (nameSlot) nameSlot.textContent = name ? `, ${name}` : "";
     const text = [
       "Merhaba, web sitenizden başvuru yapıyorum.",
       `Ad Soyad: ${name} ${val("soyad")}`,
       `Telefon: ${val("telefon")}`,
       `E-posta: ${val("eposta")}`,
     ].join("\n");
-    const wa = sent!.querySelector<HTMLAnchorElement>("[data-sent-wa]");
-    if (wa) wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    // Opened straight from the submit so popup blockers allow it; if one still
+    // refuses, the "WhatsApp'ı aç" button in the thank-you state does the same.
+    window.open(url, "_blank", "noopener");
+
+    const nameSlot = sent.querySelector<HTMLElement>("[data-sent-name]");
+    if (nameSlot) nameSlot.textContent = name ? `, ${name}` : "";
+    const wa = sent.querySelector<HTMLAnchorElement>("[data-sent-wa]");
+    if (wa) wa.href = url;
     form.hidden = true;
-    sent!.hidden = false;
-    sent!.querySelector<HTMLElement>(".ivx-sent__title")?.focus();
-  }
+    sent.hidden = false;
+    sent.querySelector<HTMLElement>(".ivx-sent__title")?.focus();
+  });
 }
 
 document.querySelectorAll<HTMLFormElement>("form[data-ivx-form]").forEach(setup);

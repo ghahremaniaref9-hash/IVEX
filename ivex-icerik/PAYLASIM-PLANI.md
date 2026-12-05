@@ -686,3 +686,22 @@ Senin ürünün de böyle durdurabilir. Yorumlara “KANCA” yaz, ilk 3 saniyen
 
 #IVEXMedya #reklamajansı #içerikstratejisi #reelsstratejisi #yemekvideosu
 ```
+
+## Ek: IVEX & CO çizgi logo açılışı (9 sn)
+
+- **Video:** `ivex-logo-cizim-reels.mp4` (1080×1920) · **Kapak:** `ivex-logo-cizim-kapak.jpg`
+- **Referans:** instagram.com/reel/DbVHTDDxQNI. Yalnızca kapak karesi görülebildi: koyu yeşil zemin, ince çizgili logo, harflerin içinden çıkan ok.
+- **Akış:** IVEX'in harfleri (I, V, E, X) çizgi çizgi çizilir. X'in içinden büyüme oku yukarı fırlar. Ardından "& CO", "CREATE · TRANSFORM · GROW" ve www.ivex.com.tr gelir. Sonunda boş zemine döner, Reels döngüsü temiz başlar.
+- **Ses:** Kalem sürtünmesi, ok için hava sesi, vuruş ve parıltı efekti; müzik yok (istenirse Instagram'dan eklenir). -14,3 LUFS.
+- **Yeniden üretmek:** `python3 ivex-icerik/uretim/logo_cizim.py`
+
+```
+Create. Transform. Grow. 🌱
+
+IVEX & CO
+Fikirleri markaya, markaları büyümeye dönüştürüyoruz.
+
+🌐 www.ivex.com.tr
+
+#IVEXCO #IVEXMedya #dijitalajans #markakimliği #reklamajansı
+```

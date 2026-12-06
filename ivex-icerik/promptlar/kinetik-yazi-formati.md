@@ -80,7 +80,7 @@ Vertical 9:16 kinetic typography reel, 30 fps. Flat background alternating every
 (#1E2E20) and bright lime (#DAFF2E), subtle dust specks and soft vignette. One centred Turkish word per shot,
 semibold geometric sans-serif (Montserrat SemiBold) with slightly wide letter spacing, lowercase, lime text on
 green, dark green text on lime. Each word snaps in from a soft blur with a slight scale-down, then slowly pushes
-in. Cuts land on a punchy beat, accelerating from 0.7 s to 0.4 s per word. Words in order: "biz", "sadece",
+in. Cuts land on a punchy 140 BPM beat, 0.64 s per word at first, then 0.43 s. Words in order: "biz", "sadece",
 "post", "atmıyoruz", "BİZ", "üretiyoruz", "strateji", "çekim", "kurgu", "enerji", "tasarım", "reklam", "fikir",
 "duygu", "büyüme", "tekrar." Clean, minimal, premium agency style, no logos, no icons, no people.
 ```

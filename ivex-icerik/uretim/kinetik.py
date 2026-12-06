@@ -7,6 +7,8 @@ Mantık (referans Reels'ten): koyu yeşil ve lime zeminde, ritimle kesilen tek t
 Yazı biçimi: Montserrat SemiBold, hafif harf aralığı. Instagram logosu ve hesap etiketi yok.
 Müzik: burada üretilen özgün, 140 BPM vuruşlu parça. Her kelime bir vuruşa oturur; "BİZ" ve logodan önce kısa
 sessizlik, ardından sert vuruş gelir.
+Seslendirme: Harrison her kelimeyi ekranda belirdiği anda okur (kaynak/seslendirme/harrison-kinetik/00-04.mp3);
+müzik sesin altında kısılır.
 """
 import os
 import subprocess
@@ -28,6 +30,10 @@ COVER = repo("ivex-icerik", "ivex-kinetik-yazi-kapak.jpg")
 SEMI = os.path.join(HERE, "fonts", "Montserrat_600SemiBold.ttf")
 TRACK = 0.03                                  # letter spacing of every word, like the @ivex.tr handle
 SITE = "www.ivex.com.tr"                      # same address as under the logo
+VOICE_DIR = repo("ivex-icerik", "kaynak", "seslendirme", "harrison-kinetik")
+VOICE_LEAD = 0.03                             # each word starts a hair before its cut, so the consonant lands on it
+# voice clip -> the shots its words belong to (in order); "son" is the end card's "takip et"
+VOICE = [("00", [0, 1, 2, 3]), ("01", [4, 5]), ("02", list(range(6, 15))), ("03", [15, 16, 17, 18]), ("04", ["son"])]
 
 D, Lm = "koyu", "lime"
 BPM = 140
@@ -221,6 +227,94 @@ def click():
     return ses.fft_filter(ses.noise(sec), lo=1800, hi=9000) * ses.decay(sec, 0.008)[:, None] * 0.6
 
 
+# ── voice ────────────────────────────────────────────────────────────────────────────────────────────
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "2", "-ar", str(ses.SR), "-f", "f32le",
+                          "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def split_words(sig):
+    """Cut a clip read with full stops ("Biz. Sadece. ...") into its words at the pauses."""
+    h = ses.SR // 100                                          # 10 ms frames
+    mono = sig.mean(1)
+    db = np.array([20 * np.log10(np.sqrt(np.mean(mono[i:i + h] ** 2)) + 1e-9) for i in range(0, len(mono) - h, h)])
+    act = db > db.max() - 32
+    segs, start = [], None
+    for i, v in enumerate(act):
+        if v and start is None:
+            start = i
+        if not v and start is not None:
+            segs.append([start, i])
+            start = None
+    if start is not None:
+        segs.append([start, len(act)])
+    merged = []
+    for seg in segs:
+        if merged and seg[0] - merged[-1][1] < 4:
+            merged[-1][1] = seg[1]
+        else:
+            merged.append(seg)
+    merged = [m for m in merged if m[1] - m[0] >= 6]
+    words = []
+    for k, (a, b) in enumerate(merged):
+        lo = max(a - 2, merged[k - 1][1] if k else 0)
+        hi = min(b + 4, merged[k + 1][0] if k + 1 < len(merged) else len(act))
+        w = sig[lo * h:hi * h].copy()
+        w[: int(0.005 * ses.SR)] *= np.linspace(0, 1, int(0.005 * ses.SR))[:, None]
+        w[-int(0.025 * ses.SR):] *= np.linspace(1, 0, int(0.025 * ses.SR))[:, None]
+        words.append(w)
+    return words
+
+
+def stretch(sig, factor):
+    """Speed a word up without changing its pitch."""
+    if factor <= 1.001:
+        return sig
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(ses.SR), "-ac", "2", "-i", "-",
+                        "-af", f"atempo={factor:.4f}", "-f", "f32le", "-"],
+                       input=sig.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def voice_track(n):
+    """Every word on its own cut; long words are sped up (at most 1.45x) to finish before the next one."""
+    out = np.zeros((n, 2))
+    for clip, shots in VOICE:
+        words = split_words(decode(os.path.join(VOICE_DIR, clip + ".mp3")))
+        assert len(words) == len(shots), (clip, len(words), len(shots))
+        for w, k in zip(words, shots):
+            w = ses.fft_filter(w, lo=90)
+            w = w / np.sqrt(np.mean(w ** 2)) * 0.12                    # same loudness for every word
+            if k == "son":
+                at, room = WORDS_END + LOGO_DUR + 0.7, 2.0
+            else:
+                at, room = max(0.0, STARTS[k] - VOICE_LEAD), SHOTS[k][0] * E
+            w = stretch(w, min(1.45, len(w) / ses.SR / (room * 0.97)))
+            keep = int((room + 0.05) * ses.SR)
+            if len(w) > keep:                                          # a long tail overlaps the next word a little
+                w = w[:keep]
+                w[-int(0.03 * ses.SR):] *= np.linspace(1, 0, int(0.03 * ses.SR))[:, None]
+            i = int(at * ses.SR)
+            w = w[: n - i]
+            out[i:i + len(w)] += w
+    return np.tanh(out * 2.2) / 2.2                                    # light, even compression
+
+
+def envelope(x, attack=0.01, release=0.18):
+    a = np.abs(x).max(1)
+    h = ses.SR // 200
+    blocks = np.array([a[i:i + h].max() for i in range(0, len(a), h)])
+    env = np.zeros_like(blocks)
+    ka, kr = np.exp(-1 / (attack * 200)), np.exp(-1 / (release * 200))
+    v = 0.0
+    for i, b in enumerate(blocks):
+        v = ka * v + (1 - ka) * b if b > v else kr * v + (1 - kr) * b
+        env[i] = v
+    env = np.repeat(env, h)[: len(a)]
+    return np.clip(env / (0.3 * env.max()), 0, 1)
+
+
 def sound():
     SR = ses.SR
     n = int((TOTAL + 3) * SR)
@@ -338,14 +432,24 @@ def sound():
         i = int(ht * SR)
         seg = t[i:i + int(0.4 * SR)] - ht
         duck[i:i + len(seg)] = np.minimum(duck[i:i + len(seg)], 1 - 0.55 * np.exp(-seg / 0.11))
-    out = bus["music"] * duck[:, None] + bus["drums"] + bus["fx"] + ses.reverb(bus["send"], 1.8) * 0.5
+    voice = voice_track(n)
+    venv = envelope(voice)
+    # under the voice: chords and bass dip about 8 dB, drums and effects about 3 dB, so every word reads clearly
+    out = (bus["music"] * (duck * (1 - 0.6 * venv))[:, None] + (bus["drums"] + bus["fx"]) * (1 - 0.3 * venv)[:, None]
+           + ses.reverb(bus["send"], 1.8) * 0.5)
     for k in (12, 48):
         g = (t >= T(k) - 0.11) & (t < T(k))
         out[g] *= 0.04
     fade = np.clip((TOTAL - t) / (4 * E), 0, 1)
     out *= fade[:, None]
     out = out[: int(TOTAL * SR)]
-    return np.tanh(out * 0.95 / np.percentile(np.abs(out), 99.9))     # gentle saturation on the peaks only
+    bed = np.tanh(out * 0.95 / np.percentile(np.abs(out), 99.9))     # gentle saturation on the peaks only
+    voice = voice[: len(bed)]
+    voice = voice + ses.reverb(voice, 0.9) * 0.12
+    speech = venv[: len(bed)] > 0.5
+    gain = 2.0 * np.sqrt(np.mean(bed[speech] ** 2)) / np.sqrt(np.mean(voice[speech] ** 2))   # voice ~6 dB over the bed
+    mix = bed + voice * gain
+    return mix / max(1.0, np.abs(mix).max() / 0.98)
 
 
 # ── main ─────────────────────────────────────────────────────────────────────────────────────────────

@@ -45,7 +45,8 @@ tekrar. · tekrar · tekrar. · tekrar.
 - **Zemin:** Koyu yeşil (#1E2E20, logo zeminiyle aynı) ve IVEX lime (#DAFF2E).
 - **Yazı:** Montserrat SemiBold, hafif harf aralıklı, küçük harf. Vurgu için yalnızca "BİZ" büyük harf ve iri.
 - **Filigran:** Yok. Videoda Instagram logosu ya da hesap etiketi bulunmuyor.
-- **Müzik:** Kodla üretilmiş özgün parça, telifsiz, 140 BPM, la minör. Bütün kesmeler bu ritme oturur (1 kelime = 2 ya da 4 sekizlik nota).
+- **Seslendirme:** Harrison her kelimeyi ekranda belirdiği anda okur. Kelimeler noktalı cümlelerle tek seferde üretilir ("Biz. Sadece. Post. Atmıyoruz."), sessizliklerden ayrılır ve her biri kendi kesmesinin 0,03 sn önüne yerleştirilir. Kesmeden uzun kelimeler perdesi değişmeden en çok 1,45 kat hızlandırılır. Son kartta "Takip et" der.
+- **Müzik:** Kodla üretilmiş özgün parça, telifsiz, 140 BPM, la minör. Ses konuşurken akorlar ve bas yaklaşık 8 dB, davul yaklaşık 3 dB kısılır. Bütün kesmeler bu ritme oturur (1 kelime = 2 ya da 4 sekizlik nota).
   - **Giriş:** Her kelimede derin 808 vuruşu, ardından trampet rulosu ve yükseliş.
   - **"BİZ":** Kısa sessizlikten sonra en sert vuruş ve kalın bir akor.
   - **Kelime listesi:** Ritim tam girer; davul, pompalayan bas ve akorlar.
@@ -70,6 +71,8 @@ Sonra koyu yeşil zeminde IVEX logosu ince çizgilerle çizilsin, X'in içinden 
 "CREATE · TRANSFORM · GROW". En sonda zemin neredeyse siyaha dönsün, logo arkada çok soluk kalsın; ortada
 "www.ivex.com.tr" ve altında lime renkli "takip et" belirsin.
 Videoda filigran, hesap etiketi ya da Instagram logosu olmasın.
+Seslendirme: kalın, kendinden emin bir erkek sesi, her kelimeyi ekranda belirdiği anda kısa ve vurgulu okusun;
+"BİZ" en güçlü okunsun, son kartta "Takip et" desin. Konuşurken müzik kısılsın.
 Müzik: 140 BPM, karanlık ve vurgulu. Her kesme bir vuruşa otursun; "BİZ" ve logodan önce yarım vuruşluk
 sessizlik, ardından sert vuruş gelsin. Kelime listesinde ritim tam girsin (davul, bas, akor).
 ```

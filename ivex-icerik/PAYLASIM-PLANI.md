@@ -716,8 +716,13 @@ Fikirleri markaya, markaları büyümeye dönüştürüyoruz.
   2. IVEX & CO çizgi logosu çizilir.
   3. Son kart: www.ivex.com.tr ve "takip et".
 - **Yazı:** Montserrat SemiBold, hafif harf aralıklı. Videoda Instagram logosu ya da hesap etiketi yok.
-- **Müzik:** Videoya özel üretilmiş, telifsiz, 140 BPM vuruşlu parça. Her kelime bir vuruşa oturur. "BİZ" ve logodan önce kısa bir sessizlik, ardından sert vuruş gelir. Kelime listesinde ritim tam girer. Logonun oku inerken en büyük vuruş duyulur. -14,1 LUFS. Instagram'dan ayrıca müzik ekleme; videonun kendi müziği yeterli.
-- **Yapay zekâ etiketi:** Gerekmez. Video tamamen tasarımla kuruldu.
+- **Seslendirme:** Harrison (IVEX'in sesi) her kelimeyi ekranda belirdiği anda okur: "Biz. Sadece. Post. Atmıyoruz. BİZ! Üretiyoruz. Strateji … Büyüme. Tekrar ×4". Son kartta "Takip et" der. Ses kaynakları: `kaynak/seslendirme/harrison-kinetik/`.
+- **Müzik:** Videoya özel üretilmiş, telifsiz, 140 BPM vuruşlu parça. Konuşma sırasında müzik kısılır; kelimeler net duyulur.
+  - Her kelime bir vuruşa oturur.
+  - "BİZ" ve logodan önce kısa bir sessizlik, ardından sert vuruş gelir.
+  - Kelime listesinde ritim tam girer; logonun oku inerken en büyük vuruş duyulur.
+  - Ses düzeyi -14 LUFS. Instagram'dan ayrıca müzik ekleme.
+- **Yapay zekâ etiketi:** Seslendirme yapay zekâyla üretildi. Paylaşırken gelişmiş ayarlardaki etiketi açın.
 - **Yeniden üretmek:** `python3 ivex-icerik/uretim/kinetik.py`
 
 ```

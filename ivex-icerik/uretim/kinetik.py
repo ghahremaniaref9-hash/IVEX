@@ -4,8 +4,9 @@ Kullanım:  python3 kinetik.py
 Mantık (referans Reels'ten): koyu yeşil ve lime zeminde, ritimle kesilen tek tek kelimeler bir cümle kurar
 ("biz sadece post atmıyoruz. BİZ üretiyoruz: strateji, çekim ... büyüme. tekrar."), ardından IVEX çizgi logosu
 (kapak, logo_cizim.py) çizilir, en sonda site adresi ve "takip et" gelir.
-Yazı biçimi: Montserrat SemiBold, hafif harf aralığı (sağ üstteki @ivex.tr gibi). Instagram logosu yok.
-Ses: kesmelere oturan vuruşlar, hava sesleri, klavye tıkları ve logonun kendi sesleri; müzik yok.
+Yazı biçimi: Montserrat SemiBold, hafif harf aralığı. Instagram logosu ve hesap etiketi yok.
+Müzik: burada üretilen özgün, 140 BPM vuruşlu parça. Her kelime bir vuruşa oturur; "BİZ" ve logodan önce kısa
+sessizlik, ardından sert vuruş gelir.
 """
 import os
 import subprocess
@@ -26,36 +27,38 @@ OUT = repo("ivex-icerik", "ivex-kinetik-yazi-reels.mp4")
 COVER = repo("ivex-icerik", "ivex-kinetik-yazi-kapak.jpg")
 SEMI = os.path.join(HERE, "fonts", "Montserrat_600SemiBold.ttf")
 TRACK = 0.03                                  # letter spacing of every word, like the @ivex.tr handle
-HANDLE = "@ivex.tr"
 SITE = "www.ivex.com.tr"                      # same address as under the logo
 
 D, Lm = "koyu", "lime"
-# (duration, background, word, size, entry)   size is a maximum: long words are fitted to the width
+BPM = 140
+E = 60 / BPM / 2                              # one eighth note; every cut sits on this grid
+# (eighths, background, word, size, entry)   size is a maximum: long words are fitted to the width
 SHOTS = [
-    (0.73, D, "biz", 150, "bulanik"),
-    (0.67, Lm, "sadece", 230, "bulanik"),
-    (0.60, D, "post", 150, "bulanik"),
-    (0.53, Lm, "atmıyoruz", 230, "bulanik"),
-    (0.50, D, "BİZ", 300, "bulanik"),
-    (0.47, Lm, "üretiyoruz", 168, "burgu"),
-    (0.47, D, "strateji", 168, "bulanik"),
-    (0.40, Lm, "çekim", 168, "bulanik"),
-    (0.50, Lm, "kurgu", 168, "bulanik"),
-    (0.45, D, "enerji", 168, "bulanik"),
-    (0.42, Lm, "tasarım", 168, "bulanik"),
-    (0.46, Lm, "reklam", 168, "bulanik"),
-    (0.48, D, "fikir", 168, "bulanik"),
-    (0.47, D, "duygu", 168, "bulanik"),
-    (0.80, Lm, "büyüme", 168, "bulanik"),
-    (0.30, Lm, "tekrar.", 168, "yaz"),
-    (0.30, D, "tekrar", 168, "yaz"),
-    (0.30, Lm, "tekrar.", 168, "yaz"),
-    (0.30, D, "tekrar.", 168, "yaz"),
+    (3, D, "biz", 150, "bulanik"),
+    (3, Lm, "sadece", 230, "bulanik"),
+    (2, D, "post", 150, "bulanik"),
+    (4, Lm, "atmıyoruz", 230, "bulanik"),       # bar 2
+    (4, D, "BİZ", 300, "bulanik"),              # after a breath, the big hit
+    (4, Lm, "üretiyoruz", 168, "burgu"),        # bar 3: the beat drops
+    (2, D, "strateji", 168, "bulanik"),
+    (2, Lm, "çekim", 168, "bulanik"),
+    (2, Lm, "kurgu", 168, "bulanik"),
+    (2, D, "enerji", 168, "bulanik"),
+    (2, Lm, "tasarım", 168, "bulanik"),
+    (2, Lm, "reklam", 168, "bulanik"),
+    (2, D, "fikir", 168, "bulanik"),
+    (2, D, "duygu", 168, "bulanik"),
+    (4, Lm, "büyüme", 168, "bulanik"),
+    (2, Lm, "tekrar.", 168, "yaz"),             # bar 6
+    (2, D, "tekrar", 168, "yaz"),
+    (2, Lm, "tekrar.", 168, "yaz"),
+    (2, D, "tekrar.", 168, "yaz"),
 ]
-STARTS = [round(sum(s[0] for s in SHOTS[:k]), 4) for k in range(len(SHOTS) + 1)]
-WORDS_END = float(STARTS[-1])
-LOGO_DUR, LOGO_SPEED, LOGO_FROM = 4.3, 1.4, 0.45   # logo_cizim timeline, 1.4x faster, from the first stroke
-END_DUR = 3.6
+STEPS = [sum(s[0] for s in SHOTS[:k]) for k in range(len(SHOTS) + 1)]
+STARTS = [k * E for k in STEPS]
+WORDS_END = float(STARTS[-1])                 # 48 eighths
+LOGO_DUR, LOGO_SPEED, LOGO_FROM = 20 * E, 1.4, 0.5   # arrow lands exactly on the next bar (8 eighths in)
+END_DUR = 16 * E
 TOTAL = WORDS_END + LOGO_DUR + END_DUR
 
 
@@ -149,12 +152,6 @@ def twist(layer, p):
 
 
 # ── frames ───────────────────────────────────────────────────────────────────────────────────────────
-def watermark(f, dark_bg):
-    solid = (245, 247, 240) if dark_bg else DARK
-    h, hp = text(HANDLE, 20, solid + (255,), 0.04)
-    put(f, h, hp, W - 110, 476, alpha=0.85)
-
-
 def word_frame(t, res):
     i = min(int(np.searchsorted(STARTS, t, side="right")) - 1, len(SHOTS) - 1)
     dur, bgk, word, size, entry = SHOTS[i]
@@ -171,7 +168,6 @@ def word_frame(t, res):
     if entry == "burgu":
         layer = twist(layer, ease(u / 0.26))
     put(f, layer, pad, W / 2, H * 0.47, grow * drift, blur)
-    watermark(f, dark_bg)
     return f.convert("RGB")
 
 
@@ -202,52 +198,154 @@ def frame(t, res):
     return end_frame(t - WORDS_END - LOGO_DUR, res)
 
 
-# ── sound ────────────────────────────────────────────────────────────────────────────────────────────
+# ── music ────────────────────────────────────────────────────────────────────────────────────────────
+A1, C2, E1, F1, G1 = 55.0, 65.41, 41.2, 43.65, 49.0
+CHORDS = {"Am": (220.0, 261.63, 329.63), "F": (174.61, 220.0, 261.63), "C": (196.0, 261.63, 329.63),
+          "G": (196.0, 246.94, 293.66), "E": (207.65, 246.94, 329.63)}
+
+
+def T(k):
+    return k * E
+
+
+def braam(freqs, sec=1.8):
+    """Wide low brass-like hit: detuned saws whose filter closes as they fade."""
+    t = ses.t_axis(sec)
+    x = sum(ses.osc(f * d, sec, "saw") for f in freqs for d in (0.994, 1.0, 1.006))
+    x = ses.sweep(x, 3200, 380) * np.minimum(t / 0.008, 1) * np.exp(-t / 0.75) * 0.06
+    return ses.stereo(np.tanh(2.0 * x), 0, 0.012)
+
+
 def click():
     sec = 0.05
     return ses.fft_filter(ses.noise(sec), lo=1800, hi=9000) * ses.decay(sec, 0.008)[:, None] * 0.6
 
 
 def sound():
-    mix = np.zeros((int((TOTAL + 2) * ses.SR), 2))
+    SR = ses.SR
+    n = int((TOTAL + 3) * SR)
+    bus = {k: np.zeros((n, 2)) for k in ("music", "drums", "fx", "send")}
+    hits = []                                                  # the music bus ducks under these
 
-    def add(at, sig, gain):
-        i = max(0, int(at * ses.SR))
-        sig = sig[: len(mix) - i] * gain
-        mix[i:i + len(sig)] += sig
-    for k, (dur, bgk, word, size, entry) in enumerate(SHOTS):
-        t0 = STARTS[k]
-        if entry == "yaz":
-            add(t0, click(), 0.6)
-            add(t0, ses.hat(), 0.9)
-            continue
-        add(t0, ses.kick(), 0.55 if k else 0.7)
-        add(t0, ses.hat(), 0.7)
-        if entry == "burgu":
-            add(t0 - 0.05, ses.whoosh(0.35, False), 0.9)
-        elif k:
-            add(t0 - 0.12, ses.whoosh(0.14, True), 0.45)
-    add(STARTS[2] + 0.30, ses.hat(), 0.4)                 # small off-beats in the slow opening
-    add(STARTS[0] + 0.36, ses.hat(), 0.35)
-    add(WORDS_END - 0.5, ses.riser(0.5), 0.35)
-    lo = WORDS_END                                        # the logo's own sounds, on the faster timeline
-    for s, dur, *_ in L.STROKES:
-        at = lo + (s - LOGO_FROM) / LOGO_SPEED
+    def add(name, at, sig, gain=1.0, send=0.0):
+        i = int(round(at * SR))
+        if i < 0:
+            sig, i = sig[-i:], 0
+        sig = sig[: n - i] * gain
+        bus[name][i:i + len(sig)] += sig
+        if send:
+            bus["send"][i:i + len(sig)] += sig * send
+
+    def kick(k, g=0.9):
+        add("drums", T(k), ses.kick(), g)
+        hits.append(T(k))
+
+    def boom(k, g=0.9, f0=64, f1=32, tau=0.6):
+        add("drums", T(k), ses.sub_hit(f0, f1, tau), g)
+        hits.append(T(k))
+
+    # bar 1-2: dark drone, an 808 hit on every word, ticking hats, then a roll and riser into "BİZ"
+    add("music", 0, ses.pad((55.0, 82.41, 110.0), T(11.7), hi=480), 2.4, 0.3)
+    for k in (0, 3, 6, 8):
+        kick(k, 1.0)
+        boom(k, 0.75)
+    add("drums", T(8), ses.clap(), 0.6, 0.3)
+    for k in range(12):
+        add("drums", T(k), ses.hat(), 0.22 if k % 2 else 0.13)
+    add("fx", T(8.5), ses.snare_roll(T(3.1)), 0.55, 0.25)
+    add("fx", T(12) - 0.95, ses.riser(0.95), 0.9, 0.25)
+    # "BİZ": out of silence, the biggest hit
+    add("fx", T(12), ses.impact(1.0), 1.15, 0.45)
+    kick(12, 1.0)
+    boom(12, 1.0, 74, 29, 1.1)
+    add("drums", T(12), ses.clap(), 0.75, 0.4)
+    add("music", T(12), braam((55.0, 110.0, 130.81, 164.81)), 1.0, 0.35)
+    add("fx", T(16) - 0.45, ses.whoosh(0.45, True), 0.8)
+
+    # bar 3-5: the drop. Four on the floor, claps on 2 and 4, pumping off-beat bass, chords, 16th hats
+    prog = {16: ("Am", A1), 24: ("F", F1), 32: ("C", C2), 36: ("G", G1), 40: ("Am", A1), 44: ("E", E1)}
+    for k in range(16, 48):
+        root = prog[max(b for b in prog if b <= k)][1]
+        pos = k % 8
+        if k < 40:
+            if pos % 2 == 0:
+                kick(k, 1.1)
+            if pos in (2, 6):
+                add("drums", T(k), ses.clap(), 0.72, 0.25)
+            add("drums", T(k), ses.hat(open_=pos % 2 == 1), 0.2 if pos % 2 else 0.14)
+            add("drums", T(k + 0.5), ses.hat(), 0.09)
+            if pos % 2 == 1:
+                add("music", T(k), ses.bass(root * 2, E * 0.85), 0.95)
+        if k in prog:
+            name, _ = prog[k]
+            length = T(8 if k in (16, 24) else 4)
+            add("music", T(k), ses.pad(CHORDS[name], length + 0.2, 1500), 3.0, 0.35)
+            add("music", T(k), ses.bass(prog[k][1], length), 0.55)
+    add("fx", T(36), ses.impact(0.6), 0.75, 0.35)              # "büyüme"
+    add("music", T(36), ses.stab([f / 2 for f in CHORDS["G"]] + list(CHORDS["G"]), 0.6), 1.6, 0.3)
+
+    # bar 6: "tekrar" x4 - every one a hard hit with a glitch, then a roll and a riser into the logo
+    for j, k in enumerate((40, 42, 44, 46)):
+        kick(k, 1.0)
+        boom(k, 0.7)
+        add("drums", T(k), ses.clap(), 0.7, 0.3)
+        add("fx", T(k), ses.digital(), 0.45)
+        add("fx", T(k), click(), 0.8)
+        add("music", T(k), ses.stab(CHORDS["Am" if j < 2 else "E"], 0.35), 1.8, 0.25)
+        for h in range(4):
+            add("drums", T(k + h * 0.5), ses.hat(), 0.08 + 0.03 * h)
+    add("fx", T(44.5), ses.snare_roll(T(3.2)), 0.55, 0.25)
+    add("fx", T(48) - 1.0, ses.riser(1.0), 1.0, 0.3)
+
+    # logo: breath, deep hit, drone and pen strokes; the arrow lands on the next bar with a braam
+    lo = WORDS_END
+    boom(48, 1.0, 62, 27, 1.5)
+    add("fx", T(48), ses.impact(0.75), 0.85, 0.4)
+    add("music", T(48), ses.pad((55.0, 82.41, 110.0, 164.81), T(20) + 0.3, 650), 2.2, 0.4)
+    for s0, dur, *_ in L.STROKES:
+        at = lo + max(0.0, (s0 - LOGO_FROM) / LOGO_SPEED)
         d = dur / LOGO_SPEED
-        n = ses.noise(d)
-        add(at, ses.fft_filter(n, lo=2500, hi=9000) * ses.decay(d, d * 0.7, 0.01)[:, None], 0.22)
-    arrow = lo + (L.ARROW_AT - LOGO_FROM) / LOGO_SPEED
-    land = arrow + L.ARROW_DUR / LOGO_SPEED
-    add(arrow - 0.05, ses.whoosh(L.ARROW_DUR / LOGO_SPEED + 0.1, True), 0.9)
-    add(land, ses.impact(0.55), 0.55)
-    add(land + 0.02, ses.shimmer(1.6), 1.5)
-    add(lo + (L.TAG_AT - LOGO_FROM) / LOGO_SPEED, ses.shimmer(1.2), 0.9)
-    en = WORDS_END + LOGO_DUR
-    add(en, ses.whoosh(0.25, False), 0.6)
-    add(en + 0.08, ses.kick(), 0.45)
-    add(en + 0.15, ses.shimmer(1.4), 1.1)
-    wet = ses.reverb(mix, 1.6) * 0.22
-    return np.tanh((mix + wet)[: int(TOTAL * ses.SR)] * 1.15)
+        add("fx", at, ses.fft_filter(ses.noise(d), lo=2500, hi=9000) * ses.decay(d, d * 0.7, 0.01)[:, None], 0.3)
+    add("fx", T(56) - 0.4, ses.whoosh(0.4, True), 1.0)
+    add("fx", T(56), ses.impact(1.0), 1.1, 0.45)
+    kick(56, 1.0)
+    boom(56, 1.0, 70, 30, 1.2)
+    add("music", T(56), braam((55.0, 110.0, 164.81, 220.0, 261.63)), 1.1, 0.4)
+    add("fx", T(56), ses.shimmer(1.8), 1.7, 0.5)
+    add("fx", lo + (L.TAG_AT - LOGO_FROM) / LOGO_SPEED, ses.shimmer(1.2), 1.0, 0.4)
+    for k in range(58, 68):                                    # half-time pulse keeps it moving
+        if k % 4 == 0:
+            kick(k, 0.55)
+        if k % 8 == 4:
+            add("drums", T(k), ses.clap(), 0.35, 0.35)
+        add("drums", T(k), ses.hat(), 0.1)
+    add("fx", T(68) - 0.5, ses.riser(0.5), 0.5, 0.2)
+
+    # end card: last hit, then the chord rings out
+    kick(68, 1.0)
+    boom(68, 0.9, 66, 30, 1.3)
+    add("drums", T(68), ses.clap(), 0.6, 0.4)
+    add("music", T(68), braam(tuple(CHORDS["Am"]) + (110.0,), 2.2), 0.9, 0.45)
+    add("music", T(68), ses.pad((110.0, 164.81, 220.0, 246.94, 329.63), T(16) + 0.5, 1300), 1.8, 0.5)
+    add("fx", T(68) + 0.15, ses.shimmer(1.6), 1.3, 0.5)
+    for k in range(70, 80, 2):
+        add("drums", T(k), ses.hat(), 0.07)
+
+    # sidechain pump, a breath of silence before "BİZ" and before the logo, fade at the very end
+    t = np.arange(n) / SR
+    duck = np.ones(n)
+    for ht in hits:
+        i = int(ht * SR)
+        seg = t[i:i + int(0.4 * SR)] - ht
+        duck[i:i + len(seg)] = np.minimum(duck[i:i + len(seg)], 1 - 0.55 * np.exp(-seg / 0.11))
+    out = bus["music"] * duck[:, None] + bus["drums"] + bus["fx"] + ses.reverb(bus["send"], 1.8) * 0.5
+    for k in (12, 48):
+        g = (t >= T(k) - 0.11) & (t < T(k))
+        out[g] *= 0.04
+    fade = np.clip((TOTAL - t) / (4 * E), 0, 1)
+    out *= fade[:, None]
+    out = out[: int(TOTAL * SR)]
+    return np.tanh(out * 0.95 / np.percentile(np.abs(out), 99.9))     # gentle saturation on the peaks only
 
 
 # ── main ─────────────────────────────────────────────────────────────────────────────────────────────

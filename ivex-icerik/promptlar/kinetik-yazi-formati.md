@@ -22,7 +22,7 @@ Referans: instagram.com/reel/DbVHTDDxQNI (yüklenen ekran kaydı IMG_1570, 13,4 
 
 ## 2. IVEX uyarlaması (tamamen Türkçe)
 
-**Video:** `ivex-kinetik-yazi-reels.mp4` (17 sn). Kapak, çizgi logonun kapağıyla aynı: `ivex-kinetik-yazi-kapak.jpg`.
+**Video:** `ivex-kinetik-yazi-reels.mp4` (18 sn). Kapak, çizgi logonun kapağıyla aynı: `ivex-kinetik-yazi-kapak.jpg`.
 
 **Ekrandaki metin (her karede tek kelime):**
 ```
@@ -44,14 +44,20 @@ tekrar. · tekrar · tekrar. · tekrar.
 **Renkler ve yazı:**
 - **Zemin:** Koyu yeşil (#1E2E20, logo zeminiyle aynı) ve IVEX lime (#DAFF2E).
 - **Yazı:** Montserrat SemiBold, hafif harf aralıklı, küçük harf. Vurgu için yalnızca "BİZ" büyük harf ve iri.
-- **Filigran:** Sağ üstte yalnızca küçük "@ivex.tr" yazısı; Instagram logosu yok.
-- **Ses:** Kesmelere oturan vuruşlar, giriş sesleri, "tekrar" için klavye tıkları, sonra logonun kendi kalem ve ok sesleri. Müzik yok.
+- **Filigran:** Yok. Videoda Instagram logosu ya da hesap etiketi bulunmuyor.
+- **Müzik:** Kodla üretilmiş özgün parça, telifsiz, 140 BPM, la minör. Bütün kesmeler bu ritme oturur (1 kelime = 2 ya da 4 sekizlik nota).
+  - **Giriş:** Her kelimede derin 808 vuruşu, ardından trampet rulosu ve yükseliş.
+  - **"BİZ":** Kısa sessizlikten sonra en sert vuruş ve kalın bir akor.
+  - **Kelime listesi:** Ritim tam girer; davul, pompalayan bas ve akorlar.
+  - **"tekrar" ×4:** Her biri sert vuruş ve dijital efekt.
+  - **Logo:** Sessizlik, derin vuruş ve kalem sesleri. Ok inerken en büyük vuruş gelir.
+  - **Son kart:** Akor yavaşça söner.
 
 ## 3. Prompt (yapay zekâ ya da kurgucu için)
 
 **Türkçe (CapCut, Canva ya da kurgucuya brif):**
 ```
-9:16 dikey, 1080x1920, 30 fps, 17 sn kinetik tipografi Reels'i.
+9:16 dikey, 1080x1920, 30 fps, 18 sn kinetik tipografi Reels'i, 140 BPM vuruşlu müzik.
 Zemin her kesmede koyu yeşil (#1E2E20) ile lime (#DAFF2E) arasında değişsin; zeminde hafif toz zerreleri olsun.
 Her karede tek kelime, ortada. Yazı Montserrat SemiBold, hafif harf aralıklı, küçük harf.
 Koyu zeminde lime, lime zeminde koyu yeşil yazı.
@@ -59,11 +65,13 @@ Her kelime bulanık ve %10 büyük girsin, 0,1 sn'de netleşsin; ekranda kalırk
 Sıra: biz → sadece (iri) → post → atmıyoruz (iri) → BİZ (çok iri, büyük harf) → üretiyoruz (kurdele gibi
 bükülerek açılsın) → strateji, çekim, kurgu, enerji, tasarım, reklam, fikir, duygu, büyüme →
 tekrar. / tekrar / tekrar. / tekrar. (nokta yanıp sönsün, zemin her seferinde değişsin).
-Kesmeler önce 0,7 sn, sonra 0,4–0,5 sn; her kesme bir vuruşa denk gelsin.
+Kesmeler önce 0,64 sn, sonra 0,43 sn (140 BPM, sekizlik nota ızgarası); her kesme bir vuruşa denk gelsin.
 Sonra koyu yeşil zeminde IVEX logosu ince çizgilerle çizilsin, X'in içinden yukarı ok çıksın, altta "& CO" ve
 "CREATE · TRANSFORM · GROW". En sonda zemin neredeyse siyaha dönsün, logo arkada çok soluk kalsın; ortada
 "www.ivex.com.tr" ve altında lime renkli "takip et" belirsin.
-Sağ üstte yalnızca küçük "@ivex.tr" yazısı dursun. Hiçbir yerde Instagram logosu olmasın.
+Videoda filigran, hesap etiketi ya da Instagram logosu olmasın.
+Müzik: 140 BPM, karanlık ve vurgulu. Her kesme bir vuruşa otursun; "BİZ" ve logodan önce yarım vuruşluk
+sessizlik, ardından sert vuruş gelsin. Kelime listesinde ritim tam girsin (davul, bas, akor).
 ```
 
 **İngilizce (Higgsfield, Kling ya da Seedance gibi modeller için):**

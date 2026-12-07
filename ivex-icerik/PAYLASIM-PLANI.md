@@ -737,3 +737,14 @@ Sonra ölçüyoruz, geliştiriyoruz ve tekrar ediyoruz. 🔁
 
 #IVEXMedya #sosyalmedyaajansı #reklamajansı #içerikstratejisi #dijitalpazarlama
 ```
+
+## Ek: Cumartesi hikâye planı (5 hikâye, 18:00–20:00)
+
+Ayrıntılar, çekim listesi ve DM yanıtları: `hikaye-plani-cumartesi/CEKIM-VE-PAYLASIM.md`.
+
+- **Hazır:**
+  - 2. hikâye: 9,4 sn sesli video.
+  - 3. hikâye: yazılı "3 adım".
+  - 4. hikâye: paketler, DM'den "PAKET".
+- **Toplanacak:** 1. hikâye için gerçek önce/sonra istatistik ekran görüntüleri ve müşteri izni.
+- **Çekilecek:** 5. hikâye, ön kamerayla yaklaşık 25 sn konuşma ve anket. Okuma kartı ile yerleşim rehberi hazır.

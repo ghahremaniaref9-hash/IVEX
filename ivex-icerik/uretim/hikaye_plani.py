@@ -8,6 +8,7 @@ Metinler ayarlar/hikaye-plani-cumartesi.json'da.
   1: önce/sonra istatistik. Gerçek ekran görüntüleri gelene kadar "ÖRNEK" yazılı yerleşim üretir.
   2: 9,4 sn sesli video (Harrison, müzik yok).
   3: yazılı hikâye.  4: hizmet paketleri, DM'den "PAKET".
+     3 ve 4, yeşil zeminli JPG'nin yanında şeffaf zeminli PNG olarak da kaydedilir (fotoğraf ya da video üstüne).
   5: selfie çekimi için yerleşim rehberi ve okuma kartı (video ekipte çekilir).
 Instagram'ın üst 250 ve alt 340 piksellik alanına yazı konmaz.
 """
@@ -243,15 +244,38 @@ def story2(cfg, out):
     print("kaydedildi:", os.path.relpath(name + ".mp4", repo()), f"{total} sn")
 
 
-# ── 3. hikâye: yazılı ────────────────────────────────────────────────────────────────────────────────
+# ── 3. ve 4. hikâye: yeşil zeminli JPG ve şeffaf zeminli PNG ───────────────────────────────────────
+GLASS = (6, 26, 14, 185)                       # tinted glass: text stays readable over any photo or video
+GLASS_EDGE = (255, 255, 255, 46)
+
+
+def compose(content, boxes, out, name):
+    """Save a story twice: on the IVEX green background (.jpg) and on a transparent background (-seffaf.png).
+    boxes: (box, radius, solid fill or None for a card, only on the transparent version)."""
+    c = background((W, H)).convert("RGBA")
+    for box, r, fill, png_only in boxes:
+        if not png_only:
+            panel(c, box, r, fill or CARD)
+    c.alpha_composite(content)
+    save(c, name + ".jpg", out)
+    t = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for box, r, fill, _ in boxes:
+        panel(t, box, r, fill or GLASS, None if fill else GLASS_EDGE, 2)
+    t.alpha_composite(content)
+    path = os.path.join(out, name + "-seffaf.png")
+    t.save(path, optimize=True)
+    print("kaydedildi:", os.path.relpath(path, repo()))
+
+
 def story3(cfg, out):
     s = cfg["hikaye3"]
-    c = background((W, H)).convert("RGBA")
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     head(c, s["etiket"])
     text_lines(c, s["baslik"], 452, 72, "Black")
+    boxes = [((80, 256, 1000, 640), 44, None, True)]
     y = 660
     for i, (title, desc) in enumerate(s["maddeler"]):
-        panel(c, (80, y, 1000, y + 244), 40)
+        boxes.append(((80, y, 1000, y + 244), 40, None, False))
         d = ImageDraw.Draw(c)
         d.text((128, y + 44), f"0{i + 1}", font=font("Black", 64), fill=LIME)
         d.text((270, y + 48), title, font=font("ExtraBold", 44), fill=WHITE)
@@ -260,30 +284,29 @@ def story3(cfg, out):
         y += 268
     pill(ImageDraw.Draw(c), W / 2, y + 20, s["alt"], font("Bold", 30), LIME, INK, pad_x=34, h=68, tracking=0,
          anchor="m")
-    save(c, "3-yazili.jpg", out)
+    compose(c, boxes, out, "3-yazili")
 
 
-# ── 4. hikâye: paketler ──────────────────────────────────────────────────────────────────────────────
 def story4(cfg, out):
     s = cfg["hikaye4"]
-    c = background((W, H)).convert("RGBA")
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     head(c, s["etiket"])
     text_lines(c, s["baslik"], 446, 64, "Black")
+    boxes = [((80, 256, 1000, 606), 44, None, True)]
     y = 620
     for i, (name, items) in enumerate(s["paketler"]):
-        panel(c, (80, y, 1000, y + 176), 36)
+        boxes.append(((80, y, 1000, y + 176), 36, None, False))
         d = ImageDraw.Draw(c)
         d.text((120, y + 30), f"0{i + 1}", font=font("Black", 44), fill=LIME)
         d.text((212, y + 32), name, font=font("ExtraBold", 40), fill=WHITE)
         for k, line in enumerate(wrap(items, font("SemiBold", 28), 750)[:2]):
             d.text((212, y + 92 + k * 38), line, font=font("SemiBold", 28), fill=SOFT)
         y += 192
-    box = (80, y + 6, 1000, y + 160)
-    panel(c, box, 40, LIME + (255,))
+    boxes.append(((80, y + 6, 1000, y + 160), 40, LIME + (255,), False))
     d = ImageDraw.Draw(c)
     d.text((W / 2, y + 52), s["cagri"][0], font=font("Bold", 34), fill=INK, anchor="mm")
     d.text((W / 2, y + 112), s["cagri"][1], font=font("Black", 50), fill=INK, anchor="mm")
-    save(c, "4-paketler.jpg", out)
+    compose(c, boxes, out, "4-paketler")
 
 
 # ── 5. hikâye: selfie yerleşim rehberi ve okuma kartı ───────────────────────────────────────────────

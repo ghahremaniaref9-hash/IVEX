@@ -88,6 +88,10 @@ Değişen bir şey varsa söyleyin; görsel `ayarlar/hikaye-plani-cumartesi.json
   - **Başlık ve adımlar:** "İzlenmeyi müşteriye çeviren 3 adım" başlığı altında üç adım ve kısa açıklamaları.
   - **Bağlantı:** Altta 19:20'deki paket hikâyesine çağrı var.
 - **4. hikâye · `4-paketler.jpg`:** 4 paket ve "Fiyatları öğrenmek için DM'den “PAKET” yaz" çağrısı.
+- **Şeffaf zeminli sürümler:** `3-yazili-seffaf.png` ve `4-paketler-seffaf.png`.
+  - **Görünüm:** Arka plan tamamen şeffaf. Yazılar yarı saydam koyu yeşil cam kartların üstünde, bu yüzden her fotoğraf ya da videonun üstünde okunur.
+  - **Kullanım:** PNG'yi CapCut ya da Canva'da istediğiniz fotoğrafın veya videonun üstüne koyup hikâye olarak dışa aktarın. Örneğin ofis, çekim anı ya da ekip görüntüsü kullanılabilir.
+  - **Dikkat:** PNG'yi Instagram'a doğrudan yüklerseniz şeffaf kısımlar düz renk görünebilir.
 
 ---
 
@@ -139,6 +143,7 @@ Merhaba! Ankete cevap verdiğin için teşekkürler. 🙌 Bu durum genelde ilk 3
 | `2-video.mp4` | 2. hikâye |
 | `3-yazili.jpg` | 3. hikâye |
 | `4-paketler.jpg` | 4. hikâye |
+| `3-yazili-seffaf.png`, `4-paketler-seffaf.png` | Aynı hikâyeler, şeffaf zeminli; fotoğraf ya da video üstüne koymak için |
 | `5-selfie-yerlesim-rehberi.jpg` | Çekim rehberi. Paylaşılmaz. |
 | `5-selfie-okuma-karti.jpg` | Okuma kartı. Paylaşılmaz. |
 

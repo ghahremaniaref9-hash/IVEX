@@ -8,8 +8,8 @@ Kaynak: `Hikaye-1_1-Gun_Cumartesi.xlsx`. Paylaşım saatleri 18:00–20:00. **İ
 |---|---|---|---|---|
 | 1 | 18:00 | Önce / sonra istatistik | Şablon hazır | **Toplanacak:** 2 ekran görüntüsü, rakamlar, müşteri izni |
 | 2 | 18:08 | 9,4 sn video: "Bu sonuçlar tesadüf değil" | **Hazır** · `2-video.mp4` | – |
-| 3 | 18:16 | Yazılı: "İzlenmeyi müşteriye çeviren 3 adım" | **Hazır** · `3-yazili.jpg` | – |
-| 4 | 19:20 | Hizmet paketleri, DM'den "PAKET" | **Hazır** · `4-paketler.jpg` | **Onay:** paket içerikleri doğru mu? |
+| 3 | 18:16 | Yazılı: "İzlenmeyi müşteriye çeviren 3 adım" | **Hazır** · `3-yazili-mavi.jpg` | – |
+| 4 | 19:20 | Hizmet paketleri, DM'den "PAKET" | **Hazır** · `4-paketler-mavi.jpg` | **Onay:** paket içerikleri doğru mu? |
 | 5 | 20:00 | Selfie video + anket | Metin ve rehber hazır | **Çekilecek:** ön kamera, yaklaşık 25 sn |
 
 ---

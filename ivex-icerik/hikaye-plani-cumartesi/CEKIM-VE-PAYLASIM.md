@@ -88,6 +88,9 @@ Değişen bir şey varsa söyleyin; görsel `ayarlar/hikaye-plani-cumartesi.json
   - **Başlık ve adımlar:** "İzlenmeyi müşteriye çeviren 3 adım" başlığı altında üç adım ve kısa açıklamaları.
   - **Bağlantı:** Altta 19:20'deki paket hikâyesine çağrı var.
 - **4. hikâye · `4-paketler.jpg`:** 4 paket ve "Fiyatları öğrenmek için DM'den “PAKET” yaz" çağrısı.
+- **Paylaşılacak sürümler (mavi zemin):** `3-yazili-mavi.jpg` ve `4-paketler-mavi.jpg`.
+  - **Zemin:** IVEX tanıtım videosunun mavi ışıklı karesi, yarı saydam cam kartların arkasında.
+  - **Kullanım:** Doğrudan hikâye olarak paylaşılır. Yeşil zeminli JPG'ler yedek olarak duruyor.
 - **Şeffaf zeminli sürümler:** `3-yazili-seffaf.png` ve `4-paketler-seffaf.png`.
   - **Görünüm:** Arka plan tamamen şeffaf. Yazılar yarı saydam koyu yeşil cam kartların üstünde, bu yüzden her fotoğraf ya da videonun üstünde okunur.
   - **Kullanım:** PNG'yi CapCut ya da Canva'da istediğiniz fotoğrafın veya videonun üstüne koyup hikâye olarak dışa aktarın. Örneğin ofis, çekim anı ya da ekip görüntüsü kullanılabilir.
@@ -101,8 +104,8 @@ Değişen bir şey varsa söyleyin; görsel `ayarlar/hikaye-plani-cumartesi.json
 |---|---|---|
 | 18:00 | `1-istatistik.jpg` | – |
 | 18:08 | `2-video.mp4` | – |
-| 18:16 | `3-yazili.jpg` | – |
-| 19:20 | `4-paketler.jpg` | – |
+| 18:16 | `3-yazili-mavi.jpg` | – |
+| 19:20 | `4-paketler-mavi.jpg` | – |
 | 20:00 | Selfie video | **Anket** etiketi, alt üçte bire |
 
 - **İlk 20 dakika:** İlk üç hikâye bu süre içinde gider. Hikâyeler arka arkaya izlenir, merak zinciri kopmaz.
@@ -143,7 +146,8 @@ Merhaba! Ankete cevap verdiğin için teşekkürler. 🙌 Bu durum genelde ilk 3
 | `2-video.mp4` | 2. hikâye |
 | `3-yazili.jpg` | 3. hikâye |
 | `4-paketler.jpg` | 4. hikâye |
-| `3-yazili-seffaf.png`, `4-paketler-seffaf.png` | Aynı hikâyeler, şeffaf zeminli; fotoğraf ya da video üstüne koymak için |
+| `3-yazili-mavi.jpg`, `4-paketler-mavi.jpg` | **Paylaşılacak sürüm:** mavi ışıklı zemin, cam kartlar |
+| `3-yazili-seffaf.png`, `4-paketler-seffaf.png` | Aynı hikâyeler, şeffaf zeminli; başka fotoğraf ya da video üstüne koymak için |
 | `5-selfie-yerlesim-rehberi.jpg` | Çekim rehberi. Paylaşılmaz. |
 | `5-selfie-okuma-karti.jpg` | Okuma kartı. Paylaşılmaz. |
 

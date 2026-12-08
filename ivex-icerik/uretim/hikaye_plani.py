@@ -8,7 +8,8 @@ Metinler ayarlar/hikaye-plani-cumartesi.json'da.
   1: önce/sonra istatistik. Gerçek ekran görüntüleri gelene kadar "ÖRNEK" yazılı yerleşim üretir.
   2: 9,4 sn sesli video (Harrison, müzik yok).
   3: yazılı hikâye.  4: hizmet paketleri, DM'den "PAKET".
-     3 ve 4, yeşil zeminli JPG'nin yanında şeffaf zeminli PNG olarak da kaydedilir (fotoğraf ya da video üstüne).
+     3 ve 4, yeşil zeminli JPG'nin yanında şeffaf zeminli PNG ve tanıtım videosunun mavi ışıklı karesi
+     üstünde JPG (-mavi.jpg) olarak da kaydedilir.
   5: selfie çekimi için yerleşim rehberi ve okuma kartı (video ekipte çekilir).
 Instagram'ın üst 250 ve alt 340 piksellik alanına yazı konmaz.
 """
@@ -25,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ses  # noqa: E402
-from hikayeler import COLORS, head, text_lines  # noqa: E402
+from hikayeler import COLORS, clip_frame, head, text_lines  # noqa: E402
 from marka import INK, LIME, SOFT, WHITE, background, font, logo, pill, repo  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -249,8 +250,17 @@ GLASS = (6, 26, 14, 185)                       # tinted glass: text stays readab
 GLASS_EDGE = (255, 255, 255, 46)
 
 
-def compose(content, boxes, out, name):
-    """Save a story twice: on the IVEX green background (.jpg) and on a transparent background (-seffaf.png).
+def backdrop(cfg):
+    """A frame of IVEX's own footage (blue light) to put behind the glass cards, if the settings name one."""
+    b = cfg.get("arka_plan")
+    if not b:
+        return None
+    return clip_frame(b["video"], b["an"]).resize((W, H), Image.LANCZOS).convert("RGBA")
+
+
+def compose(content, boxes, out, name, behind=None):
+    """Save a story on the IVEX green background (.jpg), on a transparent background (-seffaf.png) and, when a
+    backdrop is given, the transparent version laid over it (-mavi.jpg).
     boxes: (box, radius, solid fill or None for a card, only on the transparent version)."""
     c = background((W, H)).convert("RGBA")
     for box, r, fill, png_only in boxes:
@@ -265,6 +275,10 @@ def compose(content, boxes, out, name):
     path = os.path.join(out, name + "-seffaf.png")
     t.save(path, optimize=True)
     print("kaydedildi:", os.path.relpath(path, repo()))
+    if behind is not None:
+        m = behind.copy()
+        m.alpha_composite(t)
+        save(m, name + "-mavi.jpg", out)
 
 
 def story3(cfg, out):
@@ -284,7 +298,7 @@ def story3(cfg, out):
         y += 268
     pill(ImageDraw.Draw(c), W / 2, y + 20, s["alt"], font("Bold", 30), LIME, INK, pad_x=34, h=68, tracking=0,
          anchor="m")
-    compose(c, boxes, out, "3-yazili")
+    compose(c, boxes, out, "3-yazili", backdrop(cfg))
 
 
 def story4(cfg, out):
@@ -306,7 +320,7 @@ def story4(cfg, out):
     d = ImageDraw.Draw(c)
     d.text((W / 2, y + 52), s["cagri"][0], font=font("Bold", 34), fill=INK, anchor="mm")
     d.text((W / 2, y + 112), s["cagri"][1], font=font("Black", 50), fill=INK, anchor="mm")
-    compose(c, boxes, out, "4-paketler")
+    compose(c, boxes, out, "4-paketler", backdrop(cfg))
 
 
 # ── 5. hikâye: selfie yerleşim rehberi ve okuma kartı ───────────────────────────────────────────────

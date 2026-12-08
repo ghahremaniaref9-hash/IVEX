@@ -1,5 +1,6 @@
 {
   "klasor": "ivex-icerik/hikaye-plani-cumartesi",
+  "arka_plan": {"video": "ivex-icerik/kaynak/ivex-tanitim-ham.mp4", "an": 12},
   "hikaye1": {
     "etiket": "ÖNCE · SONRA",
     "once": null,

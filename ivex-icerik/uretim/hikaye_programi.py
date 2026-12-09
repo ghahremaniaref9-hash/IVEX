@@ -240,9 +240,9 @@ def table_md(cfg, out_md):
             iran_day, m = 1, IRAN_AYLARI[IRAN_AYLARI.index(m) + 1]
     lines += ["", "**Paylaşım türleri:**",
               "- **Toplu:** O günün hikâyeleri belirtilen saatte hepsi birlikte paylaşılır.",
-              "- **Zaman aralığında:** Hikâyeler verilen saat aralığına yayılarak paylaşılır.",
+              "- **Saat aralığında:** Hikâyeler verilen saat aralığına yayılarak paylaşılır.",
               "- **Tek hikâye:** O gün yalnızca bir hikâye paylaşılır.",
-              "- **Kapalı:** O gün hikâye paylaşılmaz.", ""]
+              "- **Kapalı (paylaşım yok):** O gün hikâye paylaşılmaz.", ""]
     open(out_md, "w", encoding="utf-8").write("\n".join(lines))
     print("kaydedildi:", os.path.relpath(out_md, repo()))
 

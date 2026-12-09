@@ -29,6 +29,6 @@ Kaynak: Farsça 'برنامه استوری' görseli: 10 Azer – 1 Dey 1405 (İ
 
 **Paylaşım türleri:**
 - **Toplu:** O günün hikâyeleri belirtilen saatte hepsi birlikte paylaşılır.
-- **Zaman aralığında:** Hikâyeler verilen saat aralığına yayılarak paylaşılır.
+- **Saat aralığında:** Hikâyeler verilen saat aralığına yayılarak paylaşılır.
 - **Tek hikâye:** O gün yalnızca bir hikâye paylaşılır.
-- **Kapalı:** O gün hikâye paylaşılmaz.
+- **Kapalı (paylaşım yok):** O gün hikâye paylaşılmaz.

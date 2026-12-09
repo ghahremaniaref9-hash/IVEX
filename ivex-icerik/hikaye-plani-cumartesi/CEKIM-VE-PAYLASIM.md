@@ -86,7 +86,6 @@ Değişen bir şey varsa söyleyin; görsel `ayarlar/hikaye-plani-cumartesi.json
   - **Not:** Seslendirme yapay zekâyla üretildi. Instagram'da yapay zekâ etiketi seçeneği çıkarsa açın.
 - **3. hikâye · `3-yazili.jpg`:**
   - **Başlık ve adımlar:** "İzlenmeyi müşteriye çeviren 3 adım" başlığı altında üç adım ve kısa açıklamaları.
-  - **Bağlantı:** Altta 19:20'deki paket hikâyesine çağrı var.
 - **4. hikâye · `4-paketler.jpg`:** 4 paket ve "Fiyatları öğrenmek için DM'den “PAKET” yaz" çağrısı.
 - **Paylaşılacak sürümler (mavi zemin):** `3-yazili-mavi.jpg` ve `4-paketler-mavi.jpg`.
   - **Zemin:** IVEX tanıtım videosunun mavi ışıklı karesi, yarı saydam cam kartların arkasında.

@@ -296,8 +296,9 @@ def story3(cfg, out):
         for k, line in enumerate(wrap(desc, font("SemiBold", 34), 680)):
             d.text((270, y + 118 + k * 46), line, font=font("SemiBold", 34), fill=SOFT)
         y += 268
-    pill(ImageDraw.Draw(c), W / 2, y + 20, s["alt"], font("Bold", 30), LIME, INK, pad_x=34, h=68, tracking=0,
-         anchor="m")
+    if s.get("alt"):
+        pill(ImageDraw.Draw(c), W / 2, y + 20, s["alt"], font("Bold", 30), LIME, INK, pad_x=34, h=68, tracking=0,
+             anchor="m")
     compose(c, boxes, out, "3-yazili", backdrop(cfg))
 
 

@@ -1,0 +1,29 @@
+{
+  "baslik": "Gönderi Takvimi",
+  "aralik": "5 – 22 Aralık 2026",
+  "ozet_baslik": "İçerik Takvimi Özeti",
+  "taban": "ivex-icerik/kaynak/takvim/gonderi-takvimi-farsca.jpg",
+  "cikti": "ivex-icerik/hikaye-programi/gonderi-takvimi-aralik-2026.jpg",
+  "kaynak": "Farsça 'تقویم پست‌گذاری' görseli: 14 Azer – 1 Dey 1405 (İran takvimi) = 5–22 Aralık 2026",
+  "ilk_iran_gunu": [14, "Azer"],
+  "gunler": [
+    ["2026-12-05", "reels", "18:30"],
+    ["2026-12-06", "reels", "21:00"],
+    ["2026-12-07", "reels", "19:30"],
+    ["2026-12-08", "reels", "12:30"],
+    ["2026-12-09", "kapali"],
+    ["2026-12-10", "karusel", "13:00"],
+    ["2026-12-11", "kapali"],
+    ["2026-12-12", "reels", "13:30"],
+    ["2026-12-13", "reels", "11:30"],
+    ["2026-12-14", "kapali"],
+    ["2026-12-15", "reels", "21:00"],
+    ["2026-12-16", "kapali"],
+    ["2026-12-17", "karusel", "12:30"],
+    ["2026-12-18", "kapali"],
+    ["2026-12-19", "reels", "20:30"],
+    ["2026-12-20", "reels", "12:30"],
+    ["2026-12-21", "kapali"],
+    ["2026-12-22", "reels", "18:00"]
+  ]
+}

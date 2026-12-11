@@ -32,9 +32,9 @@ Farsça senaryonun Türkçe çevirisi. Ekranda yazacak metinler ve seslendirmele
 
 ---
 
-## Hikâye 4 · Önce: istatistikler
+## Hikâye 4 · Önce ve sonra: istatistikler
 
-**Görüntü:** Bir projenin Instagram istatistiklerinin (Insights) "önce" ekran görüntüsü.
+**Görüntü:** Bir projenin önceki ve sonraki istatistiklerinin (Insights) ekran görüntüsü.
 
 **Ekrandaki metin:**
 > Bu sayfa, stratejimizi uygulamadan önce 30 günde bu rakamlardaydı…

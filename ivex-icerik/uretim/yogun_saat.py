@@ -1,6 +1,7 @@
 """'Yoğun saat' hikâyesi: Farsça örnek görselin Türkçesi, IVEX renkleriyle, aynı arka plan fotoğrafı üstünde.
 
-Kullanım:  python3 yogun_saat.py
+Kullanım:  python3 yogun_saat.py            # orijinal koyu ofis fotoğrafıyla
+           python3 yogun_saat.py mor        # arka plan: IVEX tanıtım videosunun mavi-mor ışıklı karesi
 Taban: kaynak/takvim/yogun-saat-farsca.jpg (1290x2293 ekran görüntüsü). Eski yazı şeritleri yeni şeritlerin
 altında kalır: her yeni şerit, eskisinin kapladığı alandan büyük çizilir. Alttaki düz ekran şeridi atılır,
 sonuç 1080x1920 hikâye boyutuna getirilir.
@@ -14,10 +15,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hikayeler import clip_frame  # noqa: E402
 from marka import GREEN, GREEN_DARK, LIME, WHITE, font, repo  # noqa: E402
 
 SRC = repo("ivex-icerik", "kaynak", "takvim", "yogun-saat-farsca.jpg")
 OUT = repo("ivex-icerik", "hikayeler", "ivex-hikaye-yogun-saat.jpg")
+PURPLE = ("ivex-icerik/kaynak/ivex-tanitim-ham.mp4", 12)   # same frame as the -mavi stories
 STORY_H = 2219                                   # below this the screenshot has a flat UI band
 
 TAPE = "ÇOOOOK ÖNEMLİ"
@@ -100,7 +103,17 @@ def tape(c):
 
 
 def main():
-    src = ImageOps.exif_transpose(Image.open(SRC)).convert("RGB").crop((0, 0, 1290, STORY_H))
+    mor = len(sys.argv) > 1 and sys.argv[1] == "mor"
+    if mor:
+        frame = clip_frame(*PURPLE)                            # 1080x1920
+        s0 = 1290 / frame.width
+        frame = frame.resize((1290, round(frame.height * s0)), Image.LANCZOS)
+        top = (frame.height - STORY_H) // 2
+        src = frame.crop((0, top, 1290, top + STORY_H))
+        # push the photo back a little so the strips read first: soft blur, slightly darker
+        src = Image.eval(src.filter(ImageFilter.GaussianBlur(3)), lambda v: round(v * 0.85))
+    else:
+        src = ImageOps.exif_transpose(Image.open(SRC)).convert("RGB").crop((0, 0, 1290, STORY_H))
     c = src.convert("RGBA")
     tape(c)
     f = font("Bold", 46)
@@ -112,8 +125,9 @@ def main():
     s = 1920 / STORY_H
     img = c.convert("RGB").resize((round(1290 * s), 1920), Image.LANCZOS)
     left = (img.width - 1080) // 2
-    img.crop((left, 0, left + 1080, 1920)).save(OUT, quality=94)
-    print("kaydedildi:", os.path.relpath(OUT, repo()))
+    out = OUT.replace(".jpg", "-mor.jpg") if mor else OUT
+    img.crop((left, 0, left + 1080, 1920)).save(out, quality=94)
+    print("kaydedildi:", os.path.relpath(out, repo()))
 
 
 if __name__ == "__main__":

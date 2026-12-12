@@ -4,6 +4,12 @@
 
 İki yol var. Birincisi tek promptla her şeyi Higgsfield'e yaptırmak. İkincisi, daha garantili olanı, temiz videoyu Higgsfield'de üretip donmayı ve yazıyı kurguda eklemek.
 
+## Kısa prompt
+
+```
+Vertical 9:16, 8 s, cinematic. Coffee pours in slow motion into a white cup in a studio with a burgundy wall. At 2 s the video freezes, coffee stream frozen in mid-air. Bold white text pops up in the centre: "Sence neden bunu izliyorsun?" ("neden" in lime green). At 4.5 s the text disappears and the video continues. No other text, no logos.
+```
+
 ## Yol 1 · Tek prompt (her şeyi Higgsfield yapar)
 
 **Ayar:** Kling 3.0 ya da Seedance 2.5, 9:16. Süre modelde varsa 8–10 sn, yoksa en uzun seçenek. Ses kapalı.

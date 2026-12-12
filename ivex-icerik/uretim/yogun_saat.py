@@ -2,6 +2,8 @@
 
 Kullanım:  python3 yogun_saat.py            # orijinal koyu ofis fotoğrafıyla
            python3 yogun_saat.py mor        # arka plan: IVEX tanıtım videosunun mavi-mor ışıklı karesi
+           python3 yogun_saat.py studyo     # arka plan: IVEX stüdyo fotoğrafı (gölgeli, koyu)
+           python3 yogun_saat.py yesil      # arka plan: IVEX'in koyu yeşil marka zemini
 Taban: kaynak/takvim/yogun-saat-farsca.jpg (1290x2293 ekran görüntüsü). Eski yazı şeritleri yeni şeritlerin
 altında kalır: her yeni şerit, eskisinin kapladığı alandan büyük çizilir. Alttaki düz ekran şeridi atılır,
 sonuç 1080x1920 hikâye boyutuna getirilir.
@@ -16,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hikayeler import clip_frame  # noqa: E402
-from marka import GREEN, GREEN_DARK, LIME, WHITE, font, repo  # noqa: E402
+from marka import GREEN, GREEN_DARK, LIME, WHITE, background, font, repo  # noqa: E402
 
 SRC = repo("ivex-icerik", "kaynak", "takvim", "yogun-saat-farsca.jpg")
 OUT = repo("ivex-icerik", "hikayeler", "ivex-hikaye-yogun-saat.jpg")
@@ -102,9 +104,23 @@ def tape(c):
     c.alpha_composite(lay, (px, py))
 
 
+def fill_crop(img, w, h):
+    s0 = max(w / img.width, h / img.height)
+    img = img.resize((round(img.width * s0), round(img.height * s0)), Image.LANCZOS)
+    x, y = (img.width - w) // 2, (img.height - h) // 2
+    return img.crop((x, y, x + w, y + h))
+
+
 def main():
-    mor = len(sys.argv) > 1 and sys.argv[1] == "mor"
-    if mor:
+    kind = sys.argv[1] if len(sys.argv) > 1 else ""
+    mor = kind == "mor"
+    if kind == "studyo":
+        src = fill_crop(Image.open(repo("ivex-icerik", "fotograf", "studyo-golgeli-koyu.jpg")).convert("RGB"), 1290,
+                        STORY_H)
+        src = src.filter(ImageFilter.GaussianBlur(2))
+    elif kind == "yesil":
+        src = background((1290, STORY_H), seed=11)
+    elif mor:
         frame = clip_frame(*PURPLE)                            # 1080x1920
         s0 = 1290 / frame.width
         frame = frame.resize((1290, round(frame.height * s0)), Image.LANCZOS)
@@ -125,7 +141,7 @@ def main():
     s = 1920 / STORY_H
     img = c.convert("RGB").resize((round(1290 * s), 1920), Image.LANCZOS)
     left = (img.width - 1080) // 2
-    out = OUT.replace(".jpg", "-mor.jpg") if mor else OUT
+    out = OUT.replace(".jpg", f"-{kind}.jpg") if kind else OUT
     img.crop((left, 0, left + 1080, 1920)).save(out, quality=94)
     print("kaydedildi:", os.path.relpath(out, repo()))
 

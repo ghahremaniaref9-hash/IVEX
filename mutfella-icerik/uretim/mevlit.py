@@ -4,6 +4,7 @@ Kullanım:  python3 mevlit.py
 Ayarlar ve metinler: mutfella-icerik/mevlit/ayarlar.json. Fotoğraflar Mutfella'nın kendi çekimlerinden (Drive stoku).
 Tasarım, gönderilen örnek görsellerin düzenini izler: üstte fotoğraf, solda kırmızı etiket, altta koyu zeminde
 büyük başlık (kırmızı nokta), maddeler, not, kırmızı çağrı şeridi, WhatsApp satırı ve alt bilgi.
+Görseller: iki menü (Beyaz Et, Kırmızı Et), teklif, menü seçenekleri ve "3 adımda" sipariş.
 Çıktı: mutfella-icerik/mevlit/{gonderi,hikaye}/*.jpg
 """
 import json
@@ -190,6 +191,128 @@ def offer(cfg, kind):
     return c.convert("RGB")
 
 
+def lower_block(c, cfg, W, H, story, sc, cta, features):
+    """Footer, WhatsApp line, CTA pill and the features row; returns the baseline of the features row."""
+    bottom = H - (300 if story else 54)
+    foot_y = bottom - round(72 * sc)
+    footer(c, cfg, W, foot_y, sc)
+    d = ImageDraw.Draw(c)
+    wa_y = foot_y - round(38 * sc)
+    wa_line(d, cfg, wa_y, sc)
+    cf = font("Bold", round(26 * sc))
+    ch = round(cf.size * 2.1)
+    cta_y = wa_y - round(52 * sc) - ch
+    pill(d, 58, cta_y, cta, cf, padx=28, h=ch)
+    ff = font("Bold", round(19 * sc))
+    fy = cta_y - round(30 * sc)
+    x = 64
+    for k, txt in enumerate(features):
+        if k:
+            d.ellipse((x + 8, fy - 12, x + 16, fy - 4), fill=RED)
+            x += 26
+        d.text((x, fy), txt, font=ff, fill=GREY, anchor="ls")
+        x += d.textlength(txt, font=ff) + 10
+    return fy
+
+
+def heading(c, t, top_of_block, sc, size=70):
+    d = ImageDraw.Draw(c)
+    sf = font("Medium", round(25 * sc))
+    sub_y = top_of_block - round(30 * sc)
+    d.text((64, sub_y), t["alt_baslik"], font=sf, fill=(225, 225, 228), anchor="ls")
+    size = round(size * sc)
+    while d.textlength(t["baslik"], font=font("ExtraBold", size)) + size * 0.4 > c.width - 130:
+        size -= 2                                       # keep the title and its red dot inside the margins
+    title(d, 60, sub_y - sf.size - round(30 * sc), t["baslik"], font("ExtraBold", size))
+
+
+def glass(c, box, sc):
+    lay = Image.new("RGBA", c.size, (0, 0, 0, 0))
+    ImageDraw.Draw(lay).rounded_rectangle(box, radius=round(22 * sc), fill=(255, 255, 255, 18),
+                                          outline=(255, 255, 255, 40), width=2)
+    c.alpha_composite(lay)
+
+
+def wrap(d, text, fnt, width):
+    lines, cur = [], ""
+    for w in text.split():
+        trial = (cur + " " + w).strip()
+        if d.textlength(trial, font=fnt) <= width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    return lines + [cur]
+
+
+def choices(cfg, kind):
+    """Menu options in four cards: main dish, side, dessert and what comes with every menu."""
+    W, H = SIZES[kind]
+    story = kind == "hikaye"
+    sc = 1.08 if story else 1.0
+    t = cfg["secenekler"]
+    c = base(W, H, t["foto"], t["merkez"], round(H * (0.56 if story else 0.56)))
+    d = ImageDraw.Draw(c)
+    pill(d, 64, 270 if story else 58, cfg["etiket"], font("Bold", round(23 * sc)))
+    fy = lower_block(c, cfg, W, H, story, sc, t["cagri"], t["ozellikler"])
+    gap, card_h = 18, round(150 * sc)
+    cw = (W - 128 - gap) / 2
+    y1 = fy - round(30 * sc)
+    y0 = y1 - 2 * card_h - gap
+    lf, of = font("Bold", round(18 * sc)), font("Medium", round(23 * sc))
+    for k, (label, opts) in enumerate(t["gruplar"]):
+        x0 = 64 + (k % 2) * (cw + gap)
+        cy0 = y0 + (k // 2) * (card_h + gap)
+        glass(c, (x0, cy0, x0 + cw, cy0 + card_h), sc)
+        d = ImageDraw.Draw(c)
+        pad = round(22 * sc)
+        d.text((x0 + pad, cy0 + pad + lf.size), " ".join(label), font=lf, fill=(255, 92, 110), anchor="ls")
+        yy = cy0 + pad + lf.size + round(36 * sc)
+        for o in opts:
+            d.text((x0 + pad, yy), o, font=of, fill=WHITE, anchor="ls")
+            yy += round(of.size * 1.35)
+    heading(c, t, y0, sc)
+    return c.convert("RGB")
+
+
+def steps(cfg, kind):
+    """How to order in three numbered steps."""
+    W, H = SIZES[kind]
+    story = kind == "hikaye"
+    sc = 1.08 if story else 1.0
+    t = cfg["adimlar"]
+    c = base(W, H, t["foto"], t["merkez"], round(H * (0.56 if story else 0.56)))
+    d = ImageDraw.Draw(c)
+    pill(d, 64, 270 if story else 58, cfg["etiket"], font("Bold", round(23 * sc)))
+    fy = lower_block(c, cfg, W, H, story, sc, t["cagri"], t["ozellikler"])
+    tf, df, nf = font("ExtraBold", round(28 * sc)), font("Medium", round(21 * sc)), font("ExtraBold", round(30 * sc))
+    gap, r, pad = 12, round(28 * sc), round(20 * sc)
+    x = 64 + round(24 * sc) + 2 * r + round(24 * sc)
+    rows = []
+    for head, desc in t["liste"]:
+        lines = wrap(d, desc, df, W - 64 - round(24 * sc) - x)
+        block = tf.size + round(10 * sc) + len(lines) * round(df.size * 1.3)
+        rows.append((head, lines, block, max(round(104 * sc), block + 2 * pad)))
+    y1 = fy - round(30 * sc)
+    y0 = y1 - sum(row[3] for row in rows) - gap * (len(rows) - 1)
+    ry = y0
+    for k, (head, lines, block, row_h) in enumerate(rows):
+        glass(c, (64, ry, W - 64, ry + row_h), sc)
+        d = ImageDraw.Draw(c)
+        cx, cy = 64 + round(24 * sc) + r, ry + row_h / 2
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=RED)
+        d.text((cx, cy + 1), str(k + 1), font=nf, fill=WHITE, anchor="mm")
+        ty = cy - block / 2 + tf.size
+        d.text((x, ty), head, font=tf, fill=WHITE, anchor="ls")
+        yy = ty + round(10 * sc) + round(df.size * 1.3)
+        for line in lines:
+            d.text((x, yy), line, font=df, fill=(210, 210, 214), anchor="ls")
+            yy += round(df.size * 1.3)
+        ry += row_h + gap
+    heading(c, t, y0, sc)
+    return c.convert("RGB")
+
+
 def main():
     cfg = json.load(open(CONF, encoding="utf-8"))
     for kind in SIZES:
@@ -198,9 +321,10 @@ def main():
             path = os.path.join(OUT, kind, f"{item['ad']}-{kind}.jpg")
             menu(cfg, item, kind).save(path, quality=94)
             print("kaydedildi:", os.path.relpath(path, ROOT))
-        path = os.path.join(OUT, kind, f"{cfg['teklif']['ad']}-{kind}.jpg")
-        offer(cfg, kind).save(path, quality=94)
-        print("kaydedildi:", os.path.relpath(path, ROOT))
+        for key, fn in (("teklif", offer), ("secenekler", choices), ("adimlar", steps)):
+            path = os.path.join(OUT, kind, f"{cfg[key]['ad']}-{kind}.jpg")
+            fn(cfg, kind).save(path, quality=94)
+            print("kaydedildi:", os.path.relpath(path, ROOT))
 
 
 if __name__ == "__main__":

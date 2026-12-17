@@ -2,8 +2,12 @@
   "ad": "bu-menu-kirmizi-et",
   "baslik": "Bu menü 299 TL'den!",
   "etiket": "KIRMIZI ET MENÜ",
-  "foto": "mutfella-icerik/mevlit/kaynak/IMG_0573.jpg",
-  "merkez": [0.5, 0.64],
+  "fotolar": [
+    {"dosya": "mutfella-icerik/bu-menu/kaynak/tepsi-4-kirmizi-zemin.png", "merkez": [0.5, 0.52], "bas": 0},
+    {"dosya": "mutfella-icerik/bu-menu/kaynak/tepsi-2-yakin.png", "merkez": [0.5, 0.55], "bas": 3.3},
+    {"dosya": "mutfella-icerik/bu-menu/kaynak/tepsi-3-paketler.png", "merkez": [0.5, 0.55], "bas": 6.0,
+     "etiket": "KİŞİYE ÖZEL AMBALAJ"}
+  ],
   "liste": ["Kavurma & Pilav", "Çorba • Su Böreği", "2 Dilim Baklava", "Ayran • Ekmek • Servis Seti"],
   "alt": "Min. 50 Kişi • WhatsApp 0534 876 56 86",
   "sure": 9.0

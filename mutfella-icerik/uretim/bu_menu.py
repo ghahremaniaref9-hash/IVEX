@@ -2,8 +2,9 @@
 
 Kullanım:  python3 bu_menu.py [ayar.json]
 Varsayılan ayar: mutfella-icerik/bu-menu/ayarlar.json
-Akış (referans: fiyat odaklı menü Reels'i): kırmızı zemin, Mutfella logosu; fiyat başlığı "pat" diye gelir, menü
-fotoğrafı kartın içinde yavaşça yakınlaşır, menü listesi daktilo gibi yazılır, altta "Min. 50 kişi · WhatsApp".
+Akış (referans: fiyat odaklı menü Reels'i): kırmızı zemin, Mutfella logosu; fiyat başlığı "pat" diye gelir, kartta
+tepsi fotoğrafları ("fotolar", her biri "bas" saniyesinde) yavaşça yakınlaşarak sırayla geçer, menü listesi
+daktilo gibi yazılır, altta "Min. 50 kişi · WhatsApp".
 Ses: hafif efektler (geçiş, pat, daktilo tıkları); müzik yok, Instagram'dan popüler ses eklenebilir.
 Çıktı: <ad>-reels.mp4 ve <ad>-kapak.jpg (ayar dosyasının klasörüne).
 """
@@ -34,6 +35,7 @@ BOTTOM_Y = 1565
 T_CARD, T_TITLE, T_LIST, T_BOTTOM = 0.05, 0.45, 1.25, 3.7
 CHAR = 0.035                                     # typewriter speed per character
 LINE_GAP = 0.18
+FADE = 0.22                                      # photo cross-fade
 
 
 def ease(x):
@@ -57,20 +59,19 @@ def background():
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def photo_frames(cfg):
-    """Returns f(t) -> RGBA card with a slow zoom on the photo."""
+def photo_card(path, centre, dur):
+    """Returns f(t) -> RGBA card of one photo, slowly zooming in over dur seconds."""
     x0, y0, x1, y1 = CARD
     w, h = x1 - x0, y1 - y0
-    src = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, cfg["foto"]))).convert("RGB")
+    src = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, path))).convert("RGB")
     s = max(w / src.width, h / src.height) * 1.12   # room for the zoom
     big = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
-    fx, fy = cfg["merkez"]
+    fx, fy = centre
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=38, fill=255)
-    total = cfg["sure"]
 
     def card(t):
-        z = 1.0 + 0.10 * (t / total)                  # 1.12 headroom covers a 1.10 zoom
+        z = 1.0 + 0.10 * min(max(t / dur, 0.0), 1.0)   # 1.12 headroom covers a 1.10 zoom
         cw, ch = w * 1.12 / z, h * 1.12 / z
         cx = min(max(big.width * fx, cw / 2), big.width - cw / 2)
         cy = min(max(big.height * fy, ch / 2), big.height - ch / 2)
@@ -79,6 +80,34 @@ def photo_frames(cfg):
         im.putalpha(mask)
         return im
     return card
+
+
+def photo_frames(cfg):
+    """Card photos in order. cfg["fotolar"]: [{"dosya", "merkez", "bas", "etiket"?}], or one cfg["foto"].
+    Returns (card(t) -> RGBA, label(t) -> str, cut times)."""
+    items = cfg.get("fotolar") or [{"dosya": cfg["foto"], "merkez": cfg.get("merkez", [0.5, 0.5]), "bas": 0}]
+    segs = []
+    for k, it in enumerate(items):
+        start = it["bas"]
+        end = items[k + 1]["bas"] if k + 1 < len(items) else cfg["sure"]
+        segs.append((start, photo_card(it["dosya"], it.get("merkez", [0.5, 0.5]), end - start + FADE),
+                     it.get("etiket", cfg["etiket"])))
+
+    def index(t):
+        return max(k for k, (st, _, _) in enumerate(segs) if st <= t or k == 0)
+
+    def card(t):
+        k = index(t)
+        st, fn, _ = segs[k]
+        im = fn(t - st)
+        if k > 0 and t - st < FADE:                  # quick cross-fade from the previous photo
+            pst, pfn, _ = segs[k - 1]
+            im = Image.blend(pfn(t - pst), im, ease((t - st) / FADE))
+        return im
+
+    def label(t):
+        return segs[index(t)][2]
+    return card, label, [st for st, _, _ in segs[1:]]
 
 
 def text_layer(text, fnt, fill):
@@ -111,7 +140,7 @@ def list_times(cfg):
 
 def render(cfg):
     bg = background()
-    card = photo_frames(cfg)
+    card, label, cuts = photo_frames(cfg)
     logo = Image.open(LOGO).convert("RGBA").resize((170, 170), Image.LANCZOS)
     title = text_layer(cfg["baslik"], ImageFont.truetype(OSWALD, 112), (255, 255, 255, 255))
     mono = ImageFont.truetype(MONO, 44)
@@ -132,16 +161,18 @@ def render(cfg):
             sh = shadow.copy()
             sh.putalpha(sh.getchannel("A").point(lambda v: round(v * p)))
             f.alpha_composite(sh)
-            put(f, card(t), (x0 + x1) / 2, (y0 + y1) / 2, 0.94 + 0.06 * p, p)
+            bump = sum(0.025 * math.exp(-((t - c - 0.08) / 0.1) ** 2) for c in cuts)   # small punch on each cut
+            put(f, card(t), (x0 + x1) / 2, (y0 + y1) / 2, (0.94 + 0.06 * p) * (1 + bump), p)
             d = ImageDraw.Draw(f)
-            tw = d.textlength(cfg["etiket"], font=tag_f)
+            tag = label(t)
+            tw = d.textlength(tag, font=tag_f)
             ta = ease((t - T_CARD - 0.35) / 0.3)
             if ta > 0:
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 ld = ImageDraw.Draw(lay)
                 ld.rounded_rectangle((x0 + 28, y0 + 28, x0 + 28 + tw + 48, y0 + 28 + 54), radius=27,
                                      fill=(18, 18, 20, round(235 * ta)))
-                ld.text((x0 + 52, y0 + 55), cfg["etiket"], font=tag_f, fill=(255, 255, 255, round(255 * ta)),
+                ld.text((x0 + 52, y0 + 55), tag, font=tag_f, fill=(255, 255, 255, round(255 * ta)),
                         anchor="lm")
                 f.alpha_composite(lay)
         # price title: pops in, then a small pulse
@@ -178,10 +209,10 @@ def render(cfg):
             ld.text((W / 2, yb + 1), cfg["alt"], font=bot_f, fill=(170, 12, 38, round(255 * ba)), anchor="mm")
             f.alpha_composite(lay)
         return f.convert("RGB")
-    return frame, starts
+    return frame, starts, cuts
 
 
-def sound(cfg, starts):
+def sound(cfg, starts, cuts=()):
     total = cfg["sure"]
     mix = np.zeros((int((total + 1) * ses.SR), 2))
 
@@ -190,6 +221,8 @@ def sound(cfg, starts):
         sig = sig[: len(mix) - i] * gain
         mix[i:i + len(sig)] += sig
     add(T_CARD, ses.whoosh(0.35, False), 0.35)
+    for c in cuts:
+        add(c - 0.12, ses.whoosh(0.3, True), 0.25)
     add(T_TITLE + 0.05, ses.kick(), 0.35)
     add(T_TITLE + 0.05, ses.blip(990, 0.25), 0.3)
     rng = np.random.default_rng(3)
@@ -212,9 +245,9 @@ def main():
     cfg = json.load(open(conf, encoding="utf-8"))
     out_dir = os.path.dirname(os.path.abspath(conf))
     out = os.path.join(out_dir, f"{cfg['ad']}-reels.mp4")
-    frame, starts = render(cfg)
+    frame, starts, cuts = render(cfg)
     tmp = out.replace(".mp4", "")
-    sf.write(tmp + ".wav", sound(cfg, starts).astype(np.float32), ses.SR)
+    sf.write(tmp + ".wav", sound(cfg, starts, cuts).astype(np.float32), ses.SR)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp + ".wav", "-c:a", "aac", "-b:a", "192k",
                     tmp + ".m4a"], check=True)
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",

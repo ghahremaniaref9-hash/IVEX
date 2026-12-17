@@ -12,7 +12,7 @@ Referans: instagram.com/reel/DfWyDG0lV3H. Meal Box'ın fiyat odaklı menü video
 
 | # | Başlık | Fotoğraf | Liste | Gereken |
 |---|---|---|---|---|
-| 1 | "Bu menü 299 TL'den!" (Kırmızı Et Menü) | Kavurma (Çekim 3 · IMG_0573) | Kavurma & Pilav · Çorba • Su Böreği · 2 Dilim Baklava · Ayran • Ekmek • Servis Seti | Hazır; bilgiler mevcut |
+| 1 | "Bu menü 299 TL'den!" (Kırmızı Et Menü) | Kavurma (Çekim 3 · IMG_0573) | Kavurma & Pilav · Çorba • Su Böreği · 2 Dilim Baklava · Ayran • Ekmek • Servis Seti | **Üretildi:** `bu-menu-kirmizi-et-reels.mp4` (9 sn) ve kapak `bu-menu-kirmizi-et-kapak.jpg` |
 | 2 | "Sence bu menü kaç TL?" (Beyaz Et Menü) | Tavuk ve pilav paketleme | Tavuk & Pilav · Su Böreği · 2 Dilim Baklava · Ayran • Ekmek • Servis Seti | Fiyat yazılmaz; cevap "WhatsApp'tan yazın". Yorumları artırır. |
 | 3 | "50 kişilik hayır yemeği, kişiye özel paketlerde" | Paket kaplar ve termokutu | 1 Menüyü seçin · 2 Kişi sayısını yazın · 3 Paketler hazırlansın | Bilgiler mevcut |
 

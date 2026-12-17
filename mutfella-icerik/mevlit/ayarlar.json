@@ -1,0 +1,48 @@
+{
+  "etiket": "MEVLİT & HAYIR YEMEĞİ",
+  "not": "Menü içerikleri ihtiyaç halinde değişebilir.",
+  "whatsapp": "0534 876 56 86",
+  "alt_sol": ["MUTFELLA CATERING", "Kurumsal Yemek Hizmeti"],
+  "alt_sag": "mutfella.com.tr",
+  "menuler": [
+    {
+      "ad": "beyaz-et-menu",
+      "baslik": "Beyaz Et Menü",
+      "foto": "mutfella-icerik/mevlit/kaynak/tavuk-pilav.jpg",
+      "merkez": [0.42, 0.56],
+      "maddeler": [
+        "Tavuk & Pilav • Ayran • Ekmek • Servis Seti",
+        "Su Böreği (Elma Patates / Salata opsiyonu)",
+        "2 Dilim Baklava (Tulumba / Revani opsiyonu)",
+        "Kişiye Özel Premium Vakumlu Ambalaj"
+      ],
+      "cagri": "Min. 50 Kişi • Hemen Fiyat Teklifi Alın",
+      "kart": ["Tavuk & Pilav", "Su Böreği", "2 Dilim Baklava", "Ayran • Ekmek • Servis Seti"],
+      "fiyat": "Fiyat için yazın"
+    },
+    {
+      "ad": "kirmizi-et-menu",
+      "baslik": "Kırmızı Et Menü",
+      "foto": "mutfella-icerik/mevlit/kaynak/IMG_0573.jpg",
+      "merkez": [0.5, 0.66],
+      "maddeler": [
+        "Kavurma & Pilav • Çorba • Ayran • Ekmek • Servis Seti",
+        "Su Böreği (Elma Patates / Salata opsiyonu)",
+        "2 Dilim Baklava (Tulumba / Revani opsiyonu)",
+        "Kişiye Özel Premium Vakumlu Ambalaj"
+      ],
+      "cagri": "299 TL'den Başlayan Fiyatlarla • Min. 50 Kişi",
+      "kart": ["Kavurma & Pilav", "Çorba • Su Böreği", "2 Dilim Baklava", "Ayran • Ekmek • Servis Seti"],
+      "fiyat": "299 TL'den başlayan"
+    }
+  ],
+  "teklif": {
+    "ad": "mevlit-teklif",
+    "baslik": "Mevlit Yemeği Teklifi",
+    "alt_baslik": "Hayır yemeğiniz için iki menü, kişiye özel paketlerde.",
+    "foto": "mutfella-icerik/feed-9-gun/kaynak/IMG_0547.jpg",
+    "merkez": [0.5, 0.42],
+    "ozellikler": ["Min. 50 Kişi", "Kişiye Özel Vakumlu Ambalaj", "Menü İhtiyaca Göre Değişebilir"],
+    "cagri": "Hemen Fiyat Teklifi Alın"
+  }
+}

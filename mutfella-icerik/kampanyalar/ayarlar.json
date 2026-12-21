@@ -1,0 +1,47 @@
+{
+  "cikti": "mutfella-icerik/kampanyalar",
+  "kampanyalar": [
+    {
+      "seri": "ÜCRETSİZ TADIM",
+      "rozet": [["1 GÜN", "ExtraBold", 70], ["ÜCRETSİZ", "Bold", 30], ["TADIM", "Bold", 30]],
+      "not": "Mutfella ile ilk kez çalışacak firmalara • Min. 15 kişi",
+      "gonderi": {"ad": "1-sali-22-aralik-ucretsiz-tadim",
+                  "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0562.jpg", "merkez": [0.5, 0.58],
+                  "baslik": ["Önce tadın,", "sonra karar verin."],
+                  "alt": "Firmanıza 1 gün ücretsiz tadım yemeği gönderelim. DM'den “TADIM” yazın."},
+      "hikaye": {"ad": "1-sali-22-aralik-ucretsiz-tadim",
+                 "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0574.jpg", "merkez": [0.5, 0.55],
+                 "baslik": ["Önce tadın,", "sonra karar", "verin."],
+                 "alt": "Firmanıza 1 gün ücretsiz tadım yemeği gönderelim.",
+                 "not": "İlk kez çalışacak firmalara • Min. 15 kişi"}
+    },
+    {
+      "seri": "KİŞİ BAŞI FİYAT",
+      "rozet": [["KİŞİ BAŞI", "Bold", 27], ["220₺", "ExtraBold", 78], ["'DEN BAŞLAYAN", "Bold", 22]],
+      "not": "Min. 15 kişi • Fiyat menüye ve kişi sayısına göre değişir",
+      "gonderi": {"ad": "2-persembe-24-aralik-kisi-basi-220",
+                  "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0547.jpg", "merkez": [0.5, 0.5],
+                  "baslik": ["Kurumsal yemekte", "net fiyat."],
+                  "alt": "Kişi başı 220₺'den başlayan fiyatlarla. Teklif için DM'den “MENÜ” yazın."},
+      "hikaye": {"ad": "2-persembe-24-aralik-kisi-basi-220",
+                 "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0581.jpg", "merkez": [0.5, 0.5],
+                 "baslik": ["Kurumsal", "yemekte", "net fiyat."],
+                 "alt": "Kişi başı 220₺'den başlayan fiyatlarla.",
+                 "not": "Min. 15 kişi • Teklif için DM'den “MENÜ” yazın"}
+    },
+    {
+      "seri": "MİN. 15 KİŞİ",
+      "rozet": [["MİN.", "Bold", 30], ["15", "ExtraBold", 104], ["KİŞİ", "Bold", 30]],
+      "not": "Kişi başı 220₺'den başlayan fiyatlarla • DM'den “MENÜ” yazın",
+      "gonderi": {"ad": "3-pazartesi-28-aralik-min-15-kisi",
+                  "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0582.jpg", "merkez": [0.5, 0.5],
+                  "baslik": ["Ekibiniz 15 kişi", "veya üzeri mi?"],
+                  "alt": "Günlük öğle yemeğiniz bizden. 15 kişiden itibaren hizmet veriyoruz."},
+      "hikaye": {"ad": "3-pazartesi-28-aralik-min-15-kisi",
+                 "kaynak": "mutfella-icerik/feed-9-gun/kaynak/IMG_0553.jpg", "merkez": [0.5, 0.5],
+                 "baslik": ["Ekibiniz", "15 kişi veya", "üzeri mi?"],
+                 "alt": "Günlük öğle yemeğiniz bizden. 15 kişiden itibaren hizmet veriyoruz.",
+                 "not": "Kişi başı 220₺'den başlayan fiyatlarla"}
+    }
+  ]
+}

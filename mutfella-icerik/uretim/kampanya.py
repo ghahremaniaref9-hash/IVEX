@@ -1,6 +1,8 @@
 """Mutfella - teklif kampanyaları: her kampanya için 1 gönderi (1080x1440) ve 1 hikâye (1080x1920).
 
-Kullanım:  python3 kampanya.py [../kampanyalar/ayarlar.json]
+Kullanım:  python3 kampanya.py [../kampanyalar/ayarlar.json] [metinsiz]
+           "metinsiz": gönderilerin aynı kadraj ve renk ayarıyla yazısız hâli; köşede yalnızca küçük yuvarlak
+           logo (çıktı: kampanyalar/metinsiz/gonderiler).
 Görsel dil feed.py ile aynı (kırmızı etiket, kalın beyaz başlık, altta logo bandı); ek olarak sağ üstte teklifi
 taşıyan kırmızı yuvarlak bir rozet ve başlığın altında küçük bir koşul satırı ("not") var.
 """
@@ -11,8 +13,8 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from feed import (MARGIN, RED, SH, W, H, WHITE, crop_to, font, footer, grade, headline, headline_size,  # noqa: E402
-                  pill, repo, shade, with_shadow, wrap_lines, wrapped)
+from feed import (LOGO, MARGIN, RED, SH, W, H, WHITE, crop_to, font, footer, grade, headline,  # noqa: E402
+                  headline_size, pill, repo, shade, with_shadow, wrap_lines, wrapped)
 
 BADGE = 290                                       # rozet çapı (gönderi); hikâyede 1.15 kat
 
@@ -87,11 +89,29 @@ def story(item, size):
     return with_shadow(img, ink)
 
 
+def clean(item, size, logo_d, logo_bottom):
+    """Text-free version: the same crop and grade, only a small round logo in the lower right corner."""
+    img = grade(crop_to(Image.open(repo(item["kaynak"])).convert("RGB"), size, tuple(item.get("merkez", (0.5, 0.5)))))
+    ink = Image.new("RGBA", size, (0, 0, 0, 0))
+    logo = Image.open(LOGO).convert("RGBA").resize((logo_d, logo_d), Image.LANCZOS)
+    ink.alpha_composite(logo, (size[0] - 48 - logo_d, logo_bottom - logo_d))
+    return with_shadow(img, ink)
+
+
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else repo("mutfella-icerik/kampanyalar/ayarlar.json")
+    args = [a for a in sys.argv[1:] if a != "metinsiz"]
+    path = args[0] if args else repo("mutfella-icerik/kampanyalar/ayarlar.json")
     cfg = json.load(open(path, encoding="utf-8"))
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     items = cfg["kampanyalar"]
+    if "metinsiz" in sys.argv[1:]:
+        out = repo(os.path.join(cfg["cikti"], "metinsiz", "gonderiler"))
+        os.makedirs(out, exist_ok=True)
+        for it in items:
+            p = os.path.join(out, it["gonderi"]["ad"] + "-metinsiz.jpg")
+            clean(it["gonderi"], (W, H), 120, H - 48).save(p, quality=93, subsampling=0)
+            print("kaydedildi:", os.path.relpath(p, repo("")))
+        return
     for kind, fn, top in (("gonderi", post, 104), ("hikaye", story, 112)):
         out = repo(os.path.join(cfg["cikti"], {"gonderi": "gonderiler", "hikaye": "hikayeler"}[kind]))
         os.makedirs(out, exist_ok=True)

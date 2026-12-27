@@ -1,0 +1,60 @@
+{
+  "klasor": "ivex-icerik/gonderiler/mentor-yilbasi",
+  "sablon": "ivex-icerik/kaynak/teklif-sablon-grow.png",
+  "etiket": "YENİ YIL · 2027",
+  "slaytlar": [
+    {
+      "tip": "kapak",
+      "ad": "1-kampanya-1-kapak",
+      "ust": "YILBAŞINA ÖZEL FIRSAT",
+      "baslik": ["Yeni yıla", "tek ekiple", "girin."],
+      "alt": ["Sayfa, reklam ve mağaza yönetimi", "tek ekipten, tek plandan."],
+      "kart_ust": "MENTÖR PAKETİ",
+      "hizmetler": [["01", "SAYFA YÖNETİMİ"], ["02", "META REKLAM YÖNETİMİ"], ["03", "WEB SİTE PANEL YÖNETİMİ"]],
+      "cagri": "Yılbaşına özel fiyat için DM'den yazın",
+      "rozet": ["YILBAŞINA", "ÖZEL", "FIRSAT"],
+      "kaydir": "KİMLER İÇİN"
+    },
+    {
+      "tip": "sektorler",
+      "ad": "1-kampanya-2-sektorler",
+      "ust": "YILBAŞI FIRSATI",
+      "baslik": ["Bu fırsat", "kimler için?"],
+      "alt": "Mentör Paketi'nin yılbaşı fırsatı bu altı sektöre özel.",
+      "liste": [
+        {"ikon": "sepet", "ad": "E-ticaret", "not": "Katalog reklamları ve sepet hatırlatma"},
+        {"ikon": "aski", "ad": "Giyim mağazaları", "not": "Koleksiyon ve sezon kampanyaları"},
+        {"ikon": "fincan", "ad": "Kafe ve restoranlar", "not": "Menü, mekân ve yakın çevre reklamı"},
+        {"ikon": "araba", "ad": "Otomobil galerileri", "not": "Araç tanıtımı ve talep toplama"},
+        {"ikon": "pirlanta", "ad": "Kuyumcular", "not": "Vitrin ürünleri ve özel gün kampanyaları"},
+        {"ikon": "yatak", "ad": "Oteller", "not": "Tanıtım ve rezervasyon odaklı reklam"}
+      ],
+      "cagri": "Fiyat ve detaylar için DM'den yazın"
+    },
+    {
+      "tip": "surec",
+      "ad": "2-surec-1",
+      "ust": "MENTÖR PAKETİ",
+      "baslik": ["Süreç nasıl", "ilerliyor?"],
+      "alt": "Tanışmadan rapora 5 adım.",
+      "adimlar": [0, 1, 2],
+      "kaydir": "DEVAMI"
+    },
+    {
+      "tip": "surec_son",
+      "ad": "2-surec-2",
+      "ust": "SÜRECİN DEVAMI",
+      "adimlar": [3, 4],
+      "dongu": {"baslik": "HER AY YENİDEN", "akis": ["Plan", "Yayın", "Rapor", "İyileştirme"],
+                "not": "Her ayın sonunda sonuçlara bakar, bir sonraki ayın planını buna göre yaparız."},
+      "cagri": "Yeni yıla planlı başlamak için DM'den yazın"
+    }
+  ],
+  "adimlar": [
+    ["01", "Tanışma ve analiz", "Hesabınızı, reklam geçmişinizi ve web sitenizi inceliyor, hedefleri birlikte belirliyoruz."],
+    ["02", "Strateji ve aylık plan", "Aylık paylaşım takvimini, kampanya kurgusunu ve hedef kitleyi planlıyoruz."],
+    ["03", "Kurulum", "Pixel ve Dönüşüm API, katalog, profil düzeni ve mağaza paneli hazır hâle gelir."],
+    ["04", "Yayın ve yönetim", "Paylaşımlar, yorum ve DM'ler, reklamlar ve mağaza güncellemeleri bizde."],
+    ["05", "Rapor ve iyileştirme", "Haftalık reklam ve aylık performans raporlarıyla bütçeyi ve kreatifleri iyileştiriyoruz."]
+  ]
+}

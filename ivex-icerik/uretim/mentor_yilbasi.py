@@ -145,6 +145,52 @@ def sticker(r, big, small, angle=10):
     return im.rotate(-angle, resample=Image.BICUBIC, expand=True)
 
 
+def confetti(deco, busy, count, y_range, seed=2027):
+    """Scatter paper strips, dots and sparkles on the 2x layer `deco`, clear of the `busy` boxes (1x px)."""
+    rnd = random.Random(seed)
+    g = ImageDraw.Draw(deco)
+    width = deco.width // S
+    palette = [ORANGE, TEAL, BROWN, BLACK, (255, 255, 255), (232, 170, 20)]
+    dots = []
+
+    def free(x, y, pad):
+        clear = all(not (b[0] - pad < x < b[2] + pad and b[1] - pad < y < b[3] + pad) for b in busy)
+        return clear and all(math.hypot(x - px, y - py) > 46 for px, py in dots)
+
+    placed = 0
+    for _ in range(4000):
+        if placed >= count:
+            break
+        x, y = rnd.uniform(20, width - 20), rnd.uniform(*y_range)
+        if not free(x, y, 26):
+            continue
+        placed += 1
+        dots.append((x, y))
+        c = rnd.choice(palette) + (255,)
+        kind = rnd.random()
+        if kind < 0.55:  # paper strip
+            w, h, a = rnd.uniform(9, 17) * S, rnd.uniform(4, 7) * S, rnd.uniform(0, math.pi)
+            pts = [(x * S + dx * math.cos(a) - dy * math.sin(a), y * S + dx * math.sin(a) + dy * math.cos(a))
+                   for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+            g.polygon(pts, fill=c)
+        elif kind < 0.8:  # dot
+            r = rnd.uniform(3, 6) * S
+            g.ellipse((x * S - r, y * S - r, x * S + r, y * S + r), fill=c)
+        else:  # sparkle
+            sparkle(g, x * S, y * S, rnd.uniform(8, 15) * S, BLACK + (255,) if rnd.random() < 0.6 else c)
+
+
+def finish(im, deco):
+    """Scale the 2x ornament layer down and lay it, with a soft drop shadow, over the flat design."""
+    deco = deco.resize(im.size, Image.LANCZOS)
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    shadow.putalpha(deco.getchannel("A").filter(ImageFilter.GaussianBlur(8)).point(lambda v: v * 0.28))
+    base = im.convert("RGBA")
+    base.alpha_composite(shadow, (6, 10))
+    base.alpha_composite(deco)
+    return base
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else repo("ivex-icerik/ayarlar/mentor-paketi-yilbasi.json")
     with open(path, encoding="utf-8") as fh:
@@ -278,46 +324,11 @@ def main():
         deco.alpha_composite(tag_img, (sx * S - tag_img.width // 2, sy * S - tag_img.height // 2))
         busy.append((sx - sr - 10, sy - sr - 10, sx + sr + 10, sy + sr + 10))
 
-    rnd = random.Random(2027)
+    confetti(deco, busy, 60, (70, 1790))
     g = ImageDraw.Draw(deco)
-    palette = [ORANGE, TEAL, BROWN, BLACK, (255, 255, 255), (232, 170, 20)]
-
-    dots = []
-
-    def free(x, y, pad):
-        clear = all(not (b[0] - pad < x < b[2] + pad and b[1] - pad < y < b[3] + pad) for b in busy)
-        return clear and all(math.hypot(x - px, y - py) > 46 for px, py in dots)
-
-    placed = 0
-    for _ in range(4000):
-        if placed >= 60:
-            break
-        x, y = rnd.uniform(20, W - 20), rnd.uniform(70, 1790)
-        if not free(x, y, 26):
-            continue
-        placed += 1
-        dots.append((x, y))
-        c = rnd.choice(palette) + (255,)
-        kind = rnd.random()
-        if kind < 0.55:  # paper strip
-            w, h, a = rnd.uniform(9, 17) * S, rnd.uniform(4, 7) * S, rnd.uniform(0, math.pi)
-            pts = [(x * S + dx * math.cos(a) - dy * math.sin(a), y * S + dx * math.sin(a) + dy * math.cos(a))
-                   for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
-            g.polygon(pts, fill=c)
-        elif kind < 0.8:  # dot
-            r = rnd.uniform(3, 6) * S
-            g.ellipse((x * S - r, y * S - r, x * S + r, y * S + r), fill=c)
-        else:  # sparkle
-            sparkle(g, x * S, y * S, rnd.uniform(8, 15) * S, BLACK + (255,) if rnd.random() < 0.6 else c)
     for sx, sy, sr in ((712, 262, 18), (1010, 520, 14), (690, 470, 11)):
         sparkle(g, sx * S, sy * S, sr * S, BLACK + (255,))
-
-    deco = deco.resize((W, H), Image.LANCZOS)
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    shadow.putalpha(deco.getchannel("A").filter(ImageFilter.GaussianBlur(8)).point(lambda v: v * 0.28))
-    base = im.convert("RGBA")
-    base.alpha_composite(shadow, (6, 10))
-    base.alpha_composite(deco)
+    base = finish(im, deco)
     out = repo(cfg["cikti"])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     base.convert("RGB").save(out, quality=94, subsampling=0)

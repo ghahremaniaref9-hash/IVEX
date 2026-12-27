@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from marka import LIME, font, repo, tracked  # noqa: E402
-from mentor_yilbasi import (BLACK, ORANGE, RULE, S, TEAL, bauble, bow, confetti, finish, sparkle,  # noqa: E402
-                            vgradient, wrap)
-from teklif import gradient, gradient_text, logo_from_template, sans  # noqa: E402
+from mentor_yilbasi import (BLACK, ORANGE, RULE, S, TEAL, bauble, bow, confetti, finish, ivex_mark,  # noqa: E402
+                            sparkle, vgradient, wrap)
+from teklif import gradient, gradient_text, sans  # noqa: E402
 
 W, H = 1080, 1350
 X0, X1 = 72, 1008
@@ -43,7 +43,7 @@ class Slide:
         return w
 
     def header(self):
-        mark = logo_from_template(self.cfg["sablon"])
+        mark = ivex_mark(self.cfg["sablon"])
         mark = mark.resize((round(mark.width * 42 / mark.height), 42), Image.LANCZOS)
         self.im.paste(mark, (X0, 74), mark)
         self.busy.append((X0, 74, X0 + mark.width, 116))

@@ -145,6 +145,14 @@ def sticker(r, big, small, angle=10):
     return im.rotate(-angle, resample=Image.BICUBIC, expand=True)
 
 
+def ivex_mark(path):
+    """The template's IVEX & CO wordmark cut down to IVEX: keeps the first four letters, drops "& CO"."""
+    mark = logo_from_template(path)
+    ink = np.asarray(mark.getchannel("A")).max(axis=0) > 40
+    edges = np.flatnonzero(np.diff(ink.astype(np.int8)) == -1)  # last column of each letter
+    return mark.crop((0, 0, int(edges[3]) + 3, mark.height))
+
+
 def confetti(deco, busy, count, y_range, seed=2027):
     """Scatter paper strips, dots and sparkles on the 2x layer `deco`, clear of the `busy` boxes (1x px)."""
     rnd = random.Random(seed)
@@ -204,7 +212,7 @@ def main():
         busy.append(d.textbbox(xy, s, font=fnt))
 
     # header: wordmark, New Year tag, gradient rule
-    mark = logo_from_template(cfg["sablon"])
+    mark = ivex_mark(cfg["sablon"])
     mark = mark.resize((round(mark.width * 46 / mark.height), 46), Image.LANCZOS)
     im.paste(mark, (X0, 96), mark)
     busy.append((X0, 96, X0 + mark.width, 142))

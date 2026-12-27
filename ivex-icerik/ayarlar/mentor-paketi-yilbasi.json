@@ -8,6 +8,7 @@
     "Paketi"
   ],
   "slogan": "Sayfa, reklam ve mağaza tek ekipten, tek plandan.",
+  "hizmet_detayi": false,
   "hizmetler": [
     {
       "no": "01",
@@ -51,6 +52,7 @@
   ],
   "fiyat": {
     "ust": "TÜM HİZMETLER TOPLAM",
+    "eski_tutar": "44.000 TL",
     "tutar": "25.000 TL",
     "birim": "/ ay"
   },

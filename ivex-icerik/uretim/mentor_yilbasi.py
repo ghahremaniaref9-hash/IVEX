@@ -128,6 +128,23 @@ def bow(cx, cy, scale):
     return out, (round(cx * S - ox), round(cy * S - oy))
 
 
+def sticker(r, big, small, angle=10):
+    """A round orange sale sticker (radius r, at 2x) with a white inner ring, tilted by `angle` degrees."""
+    n = 2 * r + 8
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = n / 2
+    d.ellipse((c - r, c - r, c + r, c + r), fill=ORANGE + (255,), outline=BLACK + (255,), width=max(3, r // 26))
+    ring = r * 0.86
+    d.ellipse((c - ring, c - ring, c + ring, c + ring), outline=(255, 255, 255, 255), width=max(2, r // 34))
+    bf = sans(round(r * 0.62))
+    d.text((c, c - r * 0.1), big, font=bf, fill=BLACK + (255,), anchor="mm")
+    sf = font("ExtraBold", round(r * 0.21))
+    sw = sum(d.textlength(ch, font=sf) for ch in small) + 3 * (len(small) - 1)
+    tracked(d, (c - sw / 2, c + r * 0.28), small, sf, BLACK + (255,), 3)
+    return im.rotate(-angle, resample=Image.BICUBIC, expand=True)
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else repo("ivex-icerik/ayarlar/mentor-paketi-yilbasi.json")
     with open(path, encoding="utf-8") as fh:
@@ -171,27 +188,34 @@ def main():
         text((X0 + 26, y), line, slogan_f, BLACK)
         y += 42
 
-    # the three services
-    y += 34
+    # the three services: number and title only, unless the settings ask for the details too
+    y += 40
     item_f, ix = font("Medium", 25), X0 + 132
     for i, part in enumerate(cfg["hizmetler"]):
         d.line((X0, y, X1, y), fill=RULE, width=2)
         block_top = y
-        y += 22
+        y += 24 if cfg.get("hizmet_detayi", True) else 32
         gradient_text(im, (X0 - 3, y - 4), part["no"], sans(78))
         busy.append((X0, y, X0 + 110, y + 70))
-        text((ix, y + 2), part["ad"], sans(32), BLACK)
-        y += 45
-        for line in wrap(d, "\u00a0· ".join(part["maddeler"]), item_f, X1 - ix):
-            text((ix, y), line, item_f, BLACK)
-            y += 33
-        y += 14
+        if cfg.get("hizmet_detayi", True):
+            text((ix, y + 2), part["ad"], sans(32), BLACK)
+            y += 45
+            for line in wrap(d, "\u00a0· ".join(part["maddeler"]), item_f, X1 - ix):
+                text((ix, y), line, item_f, BLACK)
+                y += 33
+            y += 14
+        else:
+            text((ix, y + 12), part["ad"], sans(40), BLACK)
+            y += 102
         busy.append((X0, block_top, ix, y))  # no confetti dot in the number gutter: it would read as a bullet
+    d.line((X0, y, X1, y), fill=RULE, width=2)
 
     # the total as a gift box: black card, gradient ribbon, bow on the lid
-    top = y + 60
+    top = y + 100
     fee, extra = cfg["fiyat"], cfg["icerik_eki"]
-    card = (X0, top, X1, top + 338)
+    old = fee.get("eski_tutar")
+    head = 318 if old else 178  # where the content add-on starts inside the card
+    card = (X0, top, X1, top + head + 166)
     d.rounded_rectangle(card, radius=36, fill=BLACK)
     busy.append((card[0], card[1] - 60, card[2], card[3]))
     rx = X1 - 132
@@ -199,13 +223,24 @@ def main():
     inner_r = rx - 30
     cx = (X0 + inner_r) / 2
     lab = sans(30)
-    d.text((cx - d.textlength(fee["ust"], font=lab) / 2, top + 24), fee["ust"], font=lab, fill=LIME)
-    price, per = sans(98), font("Medium", 34)
+    d.text((cx - d.textlength(fee["ust"], font=lab) / 2, top + 30), fee["ust"], font=lab, fill=LIME)
+    price, per = sans(118 if old else 98), font("Medium", 36 if old else 34)
+    py = top + 58
+    if old:  # the earlier price, crossed out above the new one
+        of = sans(56)
+        ow = d.textlength(old, font=of)
+        ox = cx - ow / 2
+        d.text((ox, top + 82), old, font=of, fill=(150, 150, 150))
+        l, t, r, b = d.textbbox((ox, top + 82), old, font=of)
+        mid = (t + b) / 2
+        d.line((l - 10, mid + 9, r + 10, mid - 9), fill=ORANGE, width=6)
+        py = top + 154
     pw, qw = d.textlength(fee["tutar"], font=price), d.textlength(fee["birim"], font=per)
     px = cx - (pw + 16 + qw) / 2
-    d.text((px, top + 58), fee["tutar"], font=price, fill=LIME)
-    d.text((px + pw + 16, top + 108), fee["birim"], font=per, fill=LIME)
-    ry = top + 178
+    d.text((px, py), fee["tutar"], font=price, fill=LIME)
+    asc = price.getmetrics()[0]
+    d.text((px + pw + 16, py + asc - per.getmetrics()[0]), fee["birim"], font=per, fill=LIME)
+    ry = top + head
     d.line((X0 + 36, ry, inner_r, ry), fill=(58, 58, 58), width=2)
     hf = font("Bold", 23)
     d.text((X0 + 36, ry + 14), extra["baslik"], font=hf, fill=LIME)
@@ -220,7 +255,7 @@ def main():
         yy += 33
 
     note_f = sans(21, italic=True)
-    ny = card[3] + 18
+    ny = card[3] + 22
     for line in wrap(d, cfg["not"], note_f, X1 - X0):
         text((X0, ny), line, note_f, NOTE)
         ny += 28
@@ -235,6 +270,13 @@ def main():
         busy.append((bx - br - 30, rule_y, bx + br + 30, by + br + 20))
     ribbon_bow, at = bow(rx + 24, top - 4, 0.8 * S)
     deco.alpha_composite(ribbon_bow, at)
+    if old:  # discount sticker on the lid's left corner
+        digits = [int("".join(ch for ch in v if ch.isdigit())) for v in (old, fee["tutar"])]
+        pct = round((digits[0] - digits[1]) / digits[0] * 100)
+        sx, sy, sr = X0 + 84, top + 6, 78
+        tag_img = sticker(sr * S, f"%{pct}", cfg.get("indirim_yazisi", "İNDİRİM"))
+        deco.alpha_composite(tag_img, (sx * S - tag_img.width // 2, sy * S - tag_img.height // 2))
+        busy.append((sx - sr - 10, sy - sr - 10, sx + sr + 10, sy + sr + 10))
 
     rnd = random.Random(2027)
     g = ImageDraw.Draw(deco)

@@ -1,0 +1,79 @@
+{
+  "cikti": "ivex-icerik/hikayeler/ivex-hikaye-mentor-paketi-yilbasi.jpg",
+  "sablon": "ivex-icerik/kaynak/teklif-sablon-grow.png",
+  "etiket": "YENİ YIL · 2027",
+  "ust_baslik": "YENİ YILA YENİ PLAN",
+  "baslik": [
+    "Mentör",
+    "Paketi"
+  ],
+  "slogan": "Sayfa, reklam ve mağaza tek ekipten, tek plandan.",
+  "hizmetler": [
+    {
+      "no": "01",
+      "ad": "SAYFA YÖNETİMİ",
+      "maddeler": [
+        "Instagram hesap yönetimi",
+        "Aylık paylaşım planı ve takvimi",
+        "Açıklama ve hashtag yazımı",
+        "Paylaşım saati ve algoritma takibi",
+        "Yorum ve DM yönetimi",
+        "Profil, bio ve öne çıkanlar düzeni",
+        "Aylık performans raporu"
+      ]
+    },
+    {
+      "no": "02",
+      "ad": "META REKLAM YÖNETİMİ",
+      "maddeler": [
+        "Pixel ve Dönüşüm API kurulumu",
+        "Dinamik katalog reklamları",
+        "Kampanya kurgusu ve hedef kitle",
+        "Yeniden pazarlama (retargeting)",
+        "Kreatif A/B testleri",
+        "Bütçe ve ROAS optimizasyonu",
+        "Haftalık reklam raporu"
+      ]
+    },
+    {
+      "no": "03",
+      "ad": "WEB SİTE PANEL YÖNETİMİ",
+      "maddeler": [
+        "Ürün, beden ve renk yükleme",
+        "Stok ve koleksiyon düzeni",
+        "Ürün açıklamaları ve SEO",
+        "İndirim ve kampanya kurulumu",
+        "Ana sayfa ve sezon güncellemeleri",
+        "Sepet hatırlatma e-postaları",
+        "Satış ve dönüşüm raporu"
+      ]
+    }
+  ],
+  "fiyat": {
+    "ust": "TÜM HİZMETLER TOPLAM",
+    "tutar": "25.000 TL",
+    "birim": "/ ay"
+  },
+  "icerik_eki": {
+    "baslik": "İÇERİK EKİ",
+    "alt": "isteğe bağlı · aylık",
+    "satirlar": [
+      [
+        "5 Reels video + 10 fotoğraf",
+        "+7.000 TL",
+        "Toplam 32.000 TL / ay"
+      ],
+      [
+        "8 Reels video + 15 fotoğraf",
+        "+10.000 TL",
+        "Toplam 35.000 TL / ay"
+      ],
+      [
+        "10 Reels video + 20 fotoğraf",
+        "+13.000 TL",
+        "Toplam 38.000 TL / ay"
+      ]
+    ]
+  },
+  "not": "* Fiyat aylıktır. Reklam bütçesi, web site abonelik ve uygulama ücretleri hizmet bedeline dahil değildir."
+}

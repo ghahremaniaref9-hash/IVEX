@@ -1,0 +1,16 @@
+{
+  "cikti": "ivex-icerik/hikayeler/ivex-hikaye-haftalik-program.jpg",
+  "arka_plan": "ivex-icerik/kaynak/studyo/studyo-kamera-arkasi.jpg",
+  "odak_x": 0.47,
+  "logo_bulanik": [630, 470, 800, 700],
+  "baslik": "Yeni haftanın hikâye programı",
+  "gunler": [
+    {"gun": "Pazartesi", "saat": "Başlangıç: sabah 10:00", "renk": [250, 204, 21], "yazi": [18, 18, 18]},
+    {"gun": "Salı", "saat": "Başlangıç: sabah 11:00", "renk": [22, 150, 238], "yazi": [255, 255, 255]},
+    {"gun": "Çarşamba", "saat": "Başlangıç: öğlen 12:00", "renk": [204, 228, 250], "yazi": [18, 18, 18]},
+    {"gun": "Perşembe", "saat": "Başlangıç: akşam 19:00", "renk": [252, 242, 196], "yazi": [18, 18, 18]},
+    {"tek": "Cuma: hikâye paylaşmıyoruz", "renk": [240, 42, 140], "yazi": [255, 255, 255], "aci": 3},
+    {"gun": "Cumartesi", "saat": "Başlangıç: sabah 10:00", "renk": [190, 250, 40], "yazi": [18, 18, 18]},
+    {"tek": "Pazar: tek hikâye, saat 13:30", "renk": [255, 255, 255], "yazi": [18, 18, 18], "orta": true}
+  ]
+}

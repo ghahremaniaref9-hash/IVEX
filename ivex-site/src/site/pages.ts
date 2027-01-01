@@ -11,7 +11,7 @@ const PROVIDER = { "@type": "ProfessionalService", name: "IVEX Medya", url: `${S
 function page(meta: Meta, nav: NavKey, main: string) {
   return `<!doctype html>
 <!-- Generated from src/site/pages.ts; edit the content there, not this file. -->
-<html lang="tr" data-theme="light">
+<html lang="tr">
   ${head(meta)}
   <body>
     ${header(nav)}
@@ -118,7 +118,7 @@ function servicesIndex(): GeneratedPage {
       <section id="liste" class="ivx-chapter ivx-chapter--fit" data-shape="helix" data-side="right" data-x="0.55" aria-labelledby="list-title">
         <div class="ivx-wrap">
           <h2 id="list-title" class="ivx-h2">Hizmetlerimiz</h2>
-          ${serviceList()}
+          ${serviceList(SERVICES, true)}
         </div>
       </section>
 
@@ -138,7 +138,7 @@ function servicesIndex(): GeneratedPage {
 
 // Çalışmalarımız: every client's full gallery, opened into a lightbox.
 function worksPage(): GeneratedPage {
-  const shapes: Shape[] = ["ring", "helix"];
+  const shapes: Shape[] = ["ring", "helix", "chat"];
   const cases = CASES.map(
     (c, i) => `      <section id="${c.slug}" class="ivx-chapter ivx-chapter--fit ivx-case-sec" data-shape="${shapes[i % shapes.length]}" data-side="right" data-x="0.72" data-scale="0.6" data-dim="true" aria-labelledby="case-${c.slug}">
         <div class="ivx-wrap">

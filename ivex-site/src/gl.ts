@@ -20,7 +20,7 @@ const SHAPE_SWAY: Record<Shape, number> = {
   helix: 0, cloud: 0, ring: 0.3, stairs: 0.28, mark: 0.3,
   aperture: 0.32, target: 0.34, browser: 0.26, play: 0.3, network: 0.32, chat: 0.3,
 };
-const MAX_SLOTS = 8;
+const MAX_SLOTS = 9;
 
 const FOV = 45;
 const CAM_Z = 10;
@@ -448,6 +448,7 @@ const vertexShader = /* glsl */ `
   attribute vec3 aS5;
   attribute vec3 aS6;
   attribute vec3 aS7;
+  attribute vec3 aS8;
   attribute float aRand;
   attribute float aSize;
   attribute float aTone;
@@ -463,7 +464,8 @@ const vertexShader = /* glsl */ `
     if (i == 4) return aS4;
     if (i == 5) return aS5;
     if (i == 6) return aS6;
-    return aS7;
+    if (i == 7) return aS7;
+    return aS8;
   }
 
   vec3 rotY(vec3 p, float a) {
@@ -536,7 +538,7 @@ export function startScene(canvas: HTMLCanvasElement): boolean {
   const light = document.documentElement.dataset.theme === "light";
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const small = Math.min(window.innerWidth, window.innerHeight) < 700;
-  const count = small ? 9000 : 20000;
+  const count = small ? 11000 : 26000;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
@@ -598,11 +600,11 @@ export function startScene(canvas: HTMLCanvasElement): boolean {
     uToSway: { value: 0 },
     uMouse: { value: new THREE.Vector3(99, 99, 0) },
     uMouseForce: { value: 0 },
-    uSize: { value: small ? 4.4 : 3.9 },
+    uSize: { value: small ? 4.6 : 4.2 },
     uPixelRatio: { value: 1 },
-    uColorA: { value: new THREE.Color(light ? "#0f4f27" : "#1f7a3f") },
-    uColorB: { value: new THREE.Color(light ? "#3d8a10" : "#b6ef2a") },
-    uColorC: { value: new THREE.Color(light ? "#8cc400" : "#f3ffd2") },
+    uColorA: { value: new THREE.Color(light ? "#0f4f27" : "#2e9a3c") },
+    uColorB: { value: new THREE.Color(light ? "#3d8a10" : "#daff2e") },
+    uColorC: { value: new THREE.Color(light ? "#8cc400" : "#f8ffe0") },
     uOpacity: { value: 0.85 },
   };
 
@@ -619,7 +621,7 @@ export function startScene(canvas: HTMLCanvasElement): boolean {
   const chapters: Chapter[] = sections.map((el) => {
     const shape = isShape(el.dataset.shape) && used.includes(el.dataset.shape) ? el.dataset.shape : used[0];
     const side = el.dataset.side === "right" ? 1 : el.dataset.side === "left" ? -1 : 0;
-    const opacity = el.dataset.dim === "true" ? 0.6 : 0.95;
+    const opacity = el.dataset.dim === "true" ? (light ? 0.6 : 0.72) : 0.95;
     // optional per-section placement: data-x (fraction of half width), data-y (world units), data-scale (cap)
     const num = (v: string | undefined, fallback: number) => (v !== undefined && Number.isFinite(Number(v)) ? Number(v) : fallback);
     return { el, shape, slot: used.indexOf(shape), side, opacity, x: num(el.dataset.x, 0.42), y: num(el.dataset.y, 0), scaleCap: num(el.dataset.scale, 1.1) };

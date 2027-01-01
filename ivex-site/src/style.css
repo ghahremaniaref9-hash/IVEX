@@ -1828,3 +1828,435 @@ ol {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Brand refresh, 2027: IVEX's identity from its own posts. Forest green with
+   soft light and grain, lime pills, heavy Montserrat headlines whose key phrase
+   turns lime, rounded glass cards and numbered lime discs.
+   ========================================================================== */
+:root {
+  --ivx-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --ivx-radius: 1.5rem;
+  --ivx-ground: #052411;
+  --ivx-surface: #0a3318;
+  --ivx-line: #1d4d28;
+  --ivx-text: #ffffff;
+  --ivx-muted: #a9c4b0;
+  --ivx-body: #d4e5d9;
+  --ivx-note: #87a892;
+  --ivx-placeholder: #7d9b86;
+  --ivx-nav-bg: rgb(4 30 14 / 0.72);
+  --ivx-nav-border: rgb(218 255 46 / 0.1);
+  --ivx-vignette:
+    linear-gradient(90deg, rgb(5 36 17 / 0.86) 0%, rgb(5 36 17 / 0.5) 34%, rgb(5 36 17 / 0) 62%),
+    radial-gradient(120% 90% at 70% 50%, rgb(5 36 17 / 0) 40%, rgb(5 36 17 / 0.6) 100%);
+  --ivx-vignette-mobile: linear-gradient(180deg, rgb(5 36 17 / 0.25) 0%, rgb(5 36 17 / 0.55) 100%);
+  --ivx-row-hover: rgb(218 255 46 / 0.08);
+  --ivx-panel-bg: rgb(7 42 19 / 0.62);
+  --ivx-panel-border: rgb(218 255 46 / 0.14);
+  --ivx-panel-shadow: 0 30px 80px -34px rgb(0 0 0 / 0.65);
+  --ivx-field-bg: rgb(3 26 12 / 0.75);
+  --ivx-glow: 0 14px 44px -12px rgb(218 255 46 / 0.55);
+}
+:root[data-theme="light"] {
+  --ivx-panel-border: rgb(11 26 18 / 0.1);
+  --ivx-glow: 0 14px 40px -16px rgb(74 133 0 / 0.5);
+}
+
+/* Ground: deep green lit from the top right, like IVEX's post backgrounds, with film grain */
+body {
+  background:
+    radial-gradient(70rem 48rem at 88% -12%, rgb(52 150 58 / 0.42), transparent 62%),
+    radial-gradient(56rem 42rem at -12% 108%, rgb(28 112 42 / 0.34), transparent 62%),
+    var(--ivx-ground);
+  background-attachment: fixed;
+}
+:root[data-theme="light"] body {
+  background: var(--ivx-ground);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+:root[data-theme="light"] body::after {
+  display: none;
+}
+
+/* Type: heavy display headlines, the key phrase in lime */
+.ivx-hero__title,
+.ivx-sub-hero__title,
+.ivx-h2,
+.ivx-closing,
+.ivx-approach__title,
+.ivx-apply__title,
+.ivx-services__head h2,
+.ivx-case-sec .ivx-case__brand,
+.ivx-story-hero h1,
+.ivx-story-close__title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.ivx-hero__title {
+  font-size: clamp(2.5rem, 4.4vw, 4.9rem);
+  line-height: 1.02;
+}
+.ivx-h2 em,
+.ivx-closing em,
+.ivx-sub-hero__title em {
+  font-style: normal;
+  color: var(--ivx-accent-ink);
+}
+.ivx-about__statement {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ivx-kicker,
+.ivx-cap,
+.ivx-case__sector,
+.ivx-ref__sector {
+  font-family: var(--ivx-display);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* Pills: lime badge, lime primary button, outlined secondary */
+.ivx-pill,
+.ivx-sub-hero .ivx-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-family: var(--ivx-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivx-on-accent);
+  background: var(--ivx-accent);
+}
+:root[data-theme="light"] .ivx-pill,
+:root[data-theme="light"] .ivx-sub-hero .ivx-kicker {
+  color: var(--ivx-text);
+}
+.ivx-pill + .ivx-h2 {
+  margin-top: 1.25rem;
+}
+.ivx-helix-cta {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 1rem 1.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ivx-on-accent);
+  background: var(--ivx-accent);
+  transition: transform 0.2s var(--ivx-ease), box-shadow 0.3s var(--ivx-ease);
+}
+.ivx-helix-cta:hover,
+.ivx-helix-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--ivx-glow);
+}
+.ivx-helix-cta__label {
+  color: inherit;
+}
+.ivx-helix-cta__wave {
+  display: none;
+}
+.ivx-hero__ctas .ivx-textlink,
+.ivx-sub-hero .ivx-hero__ctas .ivx-textlink {
+  padding: 0.95rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--ivx-text);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+:root[data-theme="light"] .ivx-hero__ctas .ivx-textlink {
+  border-color: var(--ivx-line);
+}
+.ivx-hero__ctas .ivx-textlink:hover {
+  border-color: var(--ivx-accent-ink);
+  background: var(--ivx-hover-tint);
+}
+.ivx-scramble,
+.ivx-nav__end .ivx-nav__wa,
+.ivx-wa-slab,
+.ivx-submit,
+.ivx-wa-send {
+  border-radius: 999px;
+}
+.ivx-scramble {
+  padding-inline: 1.25rem;
+}
+.ivx-wa-slab:hover,
+.ivx-submit:hover,
+.ivx-scramble:hover {
+  box-shadow: var(--ivx-glow);
+}
+.ivx-arrowlink__icon {
+  border-radius: 50%;
+}
+
+/* Hero facts */
+.ivx-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+.ivx-hero__stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--ivx-panel-border);
+  border-radius: 999px;
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.88rem;
+  color: var(--ivx-muted);
+}
+.ivx-hero__stats strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ivx-accent-ink);
+}
+
+/* Cards: rounded glass, thin lime-tinted border */
+.ivx-why__col,
+.ivx-apply__panel,
+.ivx-contact__cell,
+.ivx-legal,
+.ivx-scope__list li {
+  border-radius: var(--ivx-radius);
+}
+.ivx-field input,
+.ivx-field textarea {
+  border-radius: 0.85rem;
+}
+.ivx-work,
+.ivx-lightbox__img {
+  border-radius: var(--ivx-radius);
+}
+.ivx-why__col {
+  border-color: var(--ivx-panel-border);
+}
+.ivx-why__col--ivex {
+  border-color: var(--ivx-accent-ink);
+  box-shadow: 0 0 0 1px rgb(218 255 46 / 0.12), 0 30px 80px -40px rgb(218 255 46 / 0.35);
+}
+
+/* Numbered lime discs (IVEX Yöntemi, services) */
+.ivx-num,
+.ivx-svc__idx {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  font-family: var(--ivx-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ivx-on-accent);
+  background: var(--ivx-accent);
+}
+:root[data-theme="light"] .ivx-num,
+:root[data-theme="light"] .ivx-svc__idx {
+  color: var(--ivx-text);
+}
+
+/* IVEX Yöntemi */
+.ivx-method__list {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 46rem;
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+.ivx-method__item {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding: clamp(1.15rem, 2.4vw, 1.6rem) clamp(1.15rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--ivx-panel-border);
+  border-radius: var(--ivx-radius);
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ivx-ease), border-color 0.3s;
+}
+.ivx-method__item:hover {
+  transform: translateX(6px);
+  border-color: var(--ivx-accent-ink);
+}
+.ivx-method__item h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ivx-method__item p {
+  margin-top: 0.3rem;
+  color: var(--ivx-body);
+}
+
+/* Services as a grid of glass cards */
+.ivx-svc {
+  max-width: 50rem;
+  display: grid;
+  gap: 0.9rem;
+  border-top: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .ivx-svc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.ivx-svc > li {
+  display: flex;
+}
+.ivx-svc__row {
+  flex: 1;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--ivx-panel-border);
+  border-radius: var(--ivx-radius);
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ivx-ease), border-color 0.3s, box-shadow 0.3s;
+}
+.ivx-svc__row:hover,
+.ivx-svc__row:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--ivx-accent-ink);
+  box-shadow: 0 24px 60px -30px rgb(218 255 46 / 0.35);
+}
+.ivx-svc__idx {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 0.92rem;
+}
+.ivx-svc__name {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+}
+.ivx-svc__desc {
+  grid-column: 1 / -1;
+  margin-top: 0.85rem;
+  font-size: 0.93rem;
+}
+.ivx-svc__cta {
+  grid-template-columns: 1fr auto;
+  border-color: transparent;
+  color: var(--ivx-on-accent);
+  background: var(--ivx-accent);
+}
+.ivx-svc__cta .ivx-svc__desc,
+.ivx-svc__cta .ivx-svc__name {
+  color: inherit;
+}
+:root[data-theme="light"] .ivx-svc__cta {
+  color: var(--ivx-text);
+}
+
+/* FAQ rows become cards */
+.ivx-faq {
+  display: grid;
+  gap: 0.7rem;
+  border-top: 0;
+}
+.ivx-faq__item {
+  padding-inline: 1.25rem;
+  border: 1px solid var(--ivx-panel-border);
+  border-radius: 1.1rem;
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ivx-faq__item[open] {
+  border-color: var(--ivx-accent-ink);
+}
+
+/* Works, references, planning steps */
+.ivx-case__tags li {
+  border-color: var(--ivx-panel-border);
+  font-weight: 600;
+}
+.ivx-refs {
+  border-color: var(--ivx-panel-border);
+}
+.ivx-refs__list li {
+  font-weight: 800;
+}
+.ivx-refs-grid {
+  gap: 0.8rem;
+  border: 0;
+}
+.ivx-ref {
+  border: 1px solid var(--ivx-panel-border);
+  border-radius: var(--ivx-radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ivx-ref__name {
+  font-weight: 800;
+}
+.ivx-step__n {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-family: var(--ivx-display);
+  font-weight: 800;
+  color: var(--ivx-on-accent);
+  background: var(--ivx-accent);
+}
+:root[data-theme="light"] .ivx-step__n {
+  color: var(--ivx-text);
+}
+.ivx-step {
+  border-top-color: var(--ivx-panel-border);
+}
+.ivx-step h3 {
+  font-weight: 800;
+}
+
+/* Footer: a quiet band on the green */
+.ivx-footer {
+  background: rgb(3 24 11 / 0.85);
+  border-top-color: var(--ivx-panel-border);
+}
+:root[data-theme="light"] .ivx-footer {
+  background: var(--ivx-ground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ivx-helix-cta,
+  .ivx-method__item,
+  .ivx-svc__row {
+    transition: none;
+  }
+  .ivx-helix-cta:hover,
+  .ivx-method__item:hover,
+  .ivx-svc__row:hover {
+    transform: none;
+  }
+}

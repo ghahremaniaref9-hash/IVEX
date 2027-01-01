@@ -204,6 +204,18 @@ export const CASES: Case[] = [
     featured: ["mutfella-post-et-sote", "mutfella-reel", "mutfella-post-biber", "mutfella-sos"],
   },
   {
+    slug: "mekan-sizin",
+    brand: "Mekan Sizin",
+    sector: "Meyhane",
+    summary: "Maç günü gönderileri ve meze fotoğraflarıyla yenilenen Instagram profili; her mezeyi mevkisi ve forma numarasıyla tanıtan Meze Kadrosu serisi.",
+    tags: ["Sosyal medya yönetimi", "Gönderi tasarımı", "İçerik serisi"],
+    works: [
+      { file: "mekan-sizin-profil", alt: "Mekan Sizin Instagram profilinin yeni hâli: maç gönderileri ve meze fotoğrafları" },
+      { file: "mekan-sizin-meze-kadrosu", alt: "Mekan Sizin Meze Kadrosu serisinden bir gönderi: Enginar" },
+    ],
+    featured: [],
+  },
+  {
     slug: "minah-tekstil",
     brand: "Minah Tekstil",
     sector: "Giyim, Trendyol mağazası",
@@ -232,4 +244,11 @@ export const REFERENCES: { name: string; sector: string }[] = [
   { name: "Mekan Sizin", sector: "Meyhane" },
   { name: "Godiva", sector: "Pastane" },
   { name: "Pencel Art", sector: "Kırtasiye" },
+];
+
+// IVEX Yöntemi, as IVEX tells it on its own Instagram.
+export const METHOD: { title: string; text: string }[] = [
+  { title: "Güçlü senaryo", text: "Durduran, izleten içerik." },
+  { title: "Organik izlenme", text: "Reklam vermeden gelen müşteri." },
+  { title: "Doğru Meta reklamı", text: "Bütçe, işe yarayana gider." },
 ];

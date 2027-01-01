@@ -3,7 +3,7 @@
 // <!--ivx:...--> placeholders (see vite.config.ts); generated pages call them directly.
 
 import { LOGO_WHITE_D, LOGO_X_D, WAVE_A_D, WAVE_B_D } from "./art";
-import { ADDRESS_HTML, CASES, EMAIL, FAQ, INSTAGRAM, REFERENCES, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Case, type Service, type Work } from "./content";
+import { ADDRESS_HTML, CASES, EMAIL, FAQ, INSTAGRAM, METHOD, REFERENCES, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Case, type Service, type Work } from "./content";
 
 export type NavKey = "home" | "hizmetler" | "calismalar" | "hakkimizda" | "iletisim";
 
@@ -39,7 +39,7 @@ export function head({ title, description, path, jsonLd }: Meta) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${t}</title>
     <meta name="description" content="${d}" />
-    <meta name="theme-color" content="#F6F8F3" />
+    <meta name="theme-color" content="#052411" />
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IVEX Medya" />
@@ -63,7 +63,7 @@ export function head({ title, description, path, jsonLd }: Meta) {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400..900&display=swap" />
     <script type="module" src="/src/main.ts"></script>${jsonLd ? `\n    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
   </head>`;
 }
@@ -115,7 +115,7 @@ export function waSlab(href = waUrl(), label = "WhatsApp'tan Yaz") {
 }
 
 /** Numbered service rows linking to each service page. */
-export function serviceList(services: Service[] = SERVICES) {
+export function serviceList(services: Service[] = SERVICES, withCta = false) {
   const rows = services
     .map((s) => {
       const n = String(SERVICES.indexOf(s) + 1).padStart(2, "0");
@@ -129,8 +129,19 @@ export function serviceList(services: Service[] = SERVICES) {
             </li>`;
     })
     .join("\n            ");
+  // The full list ends with a WhatsApp card, so seven services fill an even grid.
+  const cta = withCta
+    ? `
+            <li class="ivx-svc__cta-item">
+              <a class="ivx-svc__row ivx-svc__cta" href="${waUrl("Merhaba, markam için hangi hizmetin uygun olduğunu konuşmak istiyorum.")}" target="_blank" rel="noopener noreferrer">
+                <span class="ivx-svc__name">Hangisi size uygun?</span>
+                <span class="ivx-svc__go" aria-hidden="true">↗</span>
+                <span class="ivx-svc__desc">WhatsApp'tan yazın, birlikte karar verelim.</span>
+              </a>
+            </li>`
+    : "";
   return `<ol class="ivx-svc">
-            ${rows}
+            ${rows}${cta}
           </ol>`;
 }
 
@@ -268,10 +279,23 @@ const caseHead = (c: Case, level: "h2" | "h3", id?: string) => `<div class="ivx-
               <ul class="ivx-case__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
             </div>`;
 
+/** IVEX Yöntemi: three numbered cards, as on IVEX's Instagram. */
+export function methodList() {
+  return `<ol class="ivx-method__list">
+            ${METHOD.map((m, i) => `<li class="ivx-method__item">
+              <span class="ivx-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>${m.title}</h3>
+                <p>${m.text}</p>
+              </div>
+            </li>`).join("\n            ")}
+          </ol>`;
+}
+
 /** Home page preview: each client with four featured pieces in a row (a swipe strip on phones). */
 export function worksPreview() {
   return `<div class="ivx-cases">
-          ${CASES.map((c) => {
+          ${CASES.filter((c) => c.featured.length).map((c) => {
             const picks = c.featured.map((f) => c.works.find((w) => w.file === f)).filter((w): w is Work => Boolean(w));
             return `<article class="ivx-case">
             ${caseHead(c, "h3")}
@@ -322,15 +346,16 @@ export const lightbox = () => `<dialog class="ivx-lightbox" data-lightbox-dialog
       <button type="button" class="ivx-lightbox__btn ivx-lightbox__next" data-lightbox-step="1" aria-label="Sonraki">›</button>
     </dialog>`;
 
-/** Pages ship with the light theme; ?tema=koyu shows the dark one for the rest of the visit, ?tema=beyaz switches back. */
-export const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("tema");if(q)sessionStorage.setItem("ivx-tema",q);if((q||sessionStorage.getItem("ivx-tema"))==="koyu")delete document.documentElement.dataset.theme}catch(e){}`;
+/** Pages ship with the dark brand theme; ?tema=beyaz shows the light one for the rest of the visit, ?tema=koyu switches back. */
+export const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("tema");if(q)sessionStorage.setItem("ivx-tema",q);if((q||sessionStorage.getItem("ivx-tema"))==="beyaz")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 /** Swap <!--ivx:name--> / <!--ivx:header=key--> placeholders in a hand-written page. */
 export function fillPlaceholders(html: string) {
   return html
     .replace(/<!--ivx:header=(\w+)-->/g, (_, key: NavKey) => header(key))
     .replace(/<!--ivx:footer-->/g, () => footer())
-    .replace(/<!--ivx:services-->/g, () => serviceList())
+    .replace(/<!--ivx:services-->/g, () => serviceList(SERVICES, true))
+    .replace(/<!--ivx:method-->/g, () => methodList())
     .replace(/<!--ivx:contact-->/g, () => contactGrid())
     .replace(/<!--ivx:form-->/g, () => applyForm())
     .replace(/<!--ivx:why-->/g, () => whyCompare())

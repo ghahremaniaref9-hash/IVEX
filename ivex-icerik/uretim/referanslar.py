@@ -138,15 +138,17 @@ def render(cfg, size, kind):
     n = len(cfg["logolar"])
     cols = 2 if n <= 8 else 4
     story = kind == "hikaye"
-    block = centre_block(cfg, w, 1.12 if story else 1.0)
-    cy = h * (0.50 if story else 0.5)
-    by = int(cy - block.height / 2)
-
+    half_rows = math.ceil(math.ceil(n / 2) / cols)  # logo rows above the centre block (below has at most as many)
+    block = centre_block(cfg, w, (1.12 if story else 1.0) * (1.0 if half_rows == 1 else 0.86))
+    gap = (90 if story else 70) if half_rows == 1 else (60 if story else 44)
+    # content band: the story stays clear of the top bar and the reply bar, the post leaves room for the handle
+    band = (250, 1560) if story else (50, h - 120)
+    by = int((band[0] + band[1]) / 2 - block.height / 2)  # centre the whole composition in the band
+    room = min(by - gap - band[0], band[1] - (by + block.height) - gap)
     cell_w = (w - 2 * 90) / cols
-    cell_h = 330 if story else 230
-    gap = 90 if story else 70
+    cell_h = min(330 if story else 230, room / half_rows)
     area = (cell_w * 0.62) * (cell_h * 0.30) if cols == 2 else (cell_w * 0.7) * (cell_h * 0.3)
-    logos = [fit_logo(Image.open(repo(p)).convert("RGBA"), cell_w * 0.78, cell_h * 0.56, area) for p in cfg["logolar"]]
+    logos = [fit_logo(Image.open(repo(p)).convert("RGBA"), cell_w * 0.78, cell_h * 0.86, area) for p in cfg["logolar"]]
     spots = grid(logos, by, by + block.height, 90, w - 90, cols, cell_h, gap)
 
     # soft dark halo behind the centre block so the title stays readable over the brightest part of the curtain
@@ -166,7 +168,7 @@ def render(cfg, size, kind):
 
     if cfg.get("alt"):
         d = ImageDraw.Draw(canvas)
-        d.text((w / 2, h - (300 if story else 70)), cfg["alt"], font=font("Medium", 30), fill=(200, 190, 190), anchor="mb")
+        d.text((w / 2, h - (300 if story else 46)), cfg["alt"], font=font("Medium", 30), fill=(200, 190, 190), anchor="mb")
 
     top = min(y - img.height / 2 for img, _, y in spots)
     bottom = max(y + img.height / 2 for img, _, y in spots)

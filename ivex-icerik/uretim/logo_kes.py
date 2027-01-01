@@ -4,6 +4,8 @@ Kullanım:  python3 logo_kes.py
 Kaynak: kaynak/logolar/<marka>-profil.png (ekran görüntüsünden kesilmiş profil yuvarlağı, yaklaşık 160 px).
 Logo yazısı zeminden ayrılır (açık zeminde koyu yazı ya da koyu zeminde açık yazı), 8 kat büyütülür ve kenarlar
 keskinleştirilir. Kaynak küçük olduğu için sonuç baskı kalitesinde değildir; resmî logo dosyası her zaman daha iyidir.
+Markanın kendi logo dosyası varsa (kaynak/logolar/<marka>-kaynak.*) o kullanılır: FILES listesindeki her marka
+için logoyu zeminden ayıran küçük bir fonksiyon var; sonuç aynı tek renk beyaz / siyah şeffaf PNG'dir.
 Çıktı: logolar/markalar/<marka>-<renk>.png ve önizleme sayfası logolar/markalar/onizleme.png.
 """
 import os
@@ -65,6 +67,79 @@ def crisp(cov):
     return img
 
 
+def smooth(a, lo, hi):
+    t = np.clip((a - lo) / (hi - lo), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def upscale(cov, k, blur=0.35):
+    h, w = cov.shape
+    big = Image.fromarray((np.clip(cov, 0, 1) * 255).astype(np.uint8)).resize((w * k, h * k), Image.BICUBIC)
+    if blur:
+        big = big.filter(ImageFilter.GaussianBlur(k * blur))
+    return np.asarray(big).astype(np.float32) / 255
+
+
+def trim(a, pad):
+    img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    box = img.getbbox()
+    return img.crop((box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad))
+
+
+def mekan_sizin(img):
+    """White letters, a thin white frame and the red anarchy A on a black plate, inside an outer red line.
+
+    Everything lighter than the plate inside the white frame is ink (the red A too); the outer red line is left
+    out, so the one-colour logo is the framed plate with its lettering."""
+    a = np.asarray(img).astype(np.float32)
+    mn, mx = a.min(2), a.max(2)
+    ys, xs = np.nonzero(mn > 200)  # the white frame is the outermost white
+    inside = np.zeros(mn.shape, bool)
+    inside[ys.min() - 1:ys.max() + 2, xs.min() - 1:xs.max() + 2] = True
+    cov = np.clip((mx - 20) / (230 - 20), 0, 1) * inside
+    return trim(smooth(upscale(cov, 5), 0.32, 0.62), 30)
+
+
+def mutfella(img):
+    """Line art and lettering on a black disc: everything lighter than the disc is ink; the red ring is left out."""
+    a = np.asarray(img).astype(np.float32)
+    mx, mn = a.max(2), a.min(2)
+    ys, xs = np.nonzero(mx < 60)
+    cx, cy, r = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min()) / 2
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    d = np.hypot(xx - cx, yy - cy) / r
+    ground = np.median(mx[d < 0.3][mx[d < 0.3] < 60])
+    cov = np.clip((mx - ground - 8) / (np.percentile(mx[d < 0.85], 99.7) - ground - 8), 0, 1)
+    cov *= d < 0.935  # the disc's own bevelled rim is not part of the logo
+    ring = (d > 0.86) & ((mx - mn) > 35)  # the red ring near the edge
+    cov[ring] = 0
+    band = d > 0.86  # in the ring band keep only the white arm line, which enters from the upper left
+    cov[band] *= (mn[band] > 120) & (xx[band] < cx - 0.5 * r) & (yy[band] < cy)
+    cov[cov < 0.1] = 0
+    return trim(smooth(upscale(cov, 2, 0.3), 0.2, 0.7), 40)
+
+
+def versa_aurelia(img):
+    """Gold script over a light grey VA monogram on cream: script solid, monogram kept as a faint layer."""
+    a = np.asarray(img).astype(np.float32)
+    chroma, lum = a.max(2) - a.min(2), a.mean(2)
+    bg_c, bg_l = np.median(chroma), np.median(lum)
+    script = np.clip((chroma - bg_c - 4) / (np.percentile(chroma, 99.5) - bg_c - 4), 0, 1)
+    dark = np.clip((bg_l - lum - 3) / (bg_l - np.percentile(lum[chroma < 6], 2) - 3), 0, 1)
+    mono = dark * (1 - script) * (chroma < bg_c + 2)
+    script = smooth(upscale(script, 3, 0.25), 0.18, 0.62)
+    mono = smooth(upscale(mono, 3, 0.4), 0.3, 0.8)
+    return trim(np.maximum(script, mono * 0.24), 30)
+
+
+# brands that sent their own logo file: kaynak/logolar/<name>-kaynak.<ext>
+FILES = [
+    ("mekan-sizin", "png", mekan_sizin),
+    ("mutfella", "jpg", mutfella),
+    ("versa-aurelia", "png", versa_aurelia),
+]
+
+
 def main():
     src_dir, out_dir = repo("ivex-icerik", "kaynak", "logolar"), repo("ivex-icerik", "logolar", "markalar")
     os.makedirs(out_dir, exist_ok=True)
@@ -79,6 +154,10 @@ def main():
             continue
         save_all(out_dir, name, alpha, extra)
         previews.append((name, alpha, extra))
+    for name, ext, cut in FILES:
+        alpha = cut(Image.open(os.path.join(src_dir, f"{name}-kaynak.{ext}")).convert("RGB"))
+        save_all(out_dir, name, alpha, {})
+        previews.append((name, alpha, {}))
     sheet_out(out_dir, previews)
 
 

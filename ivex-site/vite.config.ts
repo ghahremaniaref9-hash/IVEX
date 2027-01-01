@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
-import { THEME_SCRIPT, fillPlaceholders } from "./src/site/layout";
+import { JS_FLAG, fillPlaceholders } from "./src/site/layout";
 import { generatedPages } from "./src/site/pages";
 
 const root = import.meta.dirname;
@@ -17,12 +17,12 @@ for (const { file, html } of generated) {
 }
 
 // Shared menu, footer, service list and form for the hand-written pages, and the
-// theme switch every page needs before first paint.
+// flag that marks the page as scripted before first paint.
 const layout = (): Plugin => ({
   name: "ivx-layout",
   transformIndexHtml: {
     order: "pre",
-    handler: (html) => ({ html: fillPlaceholders(html), tags: [{ tag: "script", children: THEME_SCRIPT, injectTo: "head-prepend" }] }),
+    handler: (html) => ({ html: fillPlaceholders(html), tags: [{ tag: "script", children: JS_FLAG, injectTo: "head-prepend" }] }),
   },
 });
 

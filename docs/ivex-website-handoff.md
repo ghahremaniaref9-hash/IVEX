@@ -57,7 +57,7 @@ WhatsApp notifications for the form (2026-10-03, approved by the user):
   through CallMeBot. The consent checkbox names the service.
 - `ivex-site/netlify/functions/submission-created.mts` sends each verified
   `basvuru` entry (env `CALLMEBOT_APIKEY`, optional `WHATSAPP_PHONE`, default
-  +905010623794). E-mail notifications are not used.
+  +905559647534). E-mail notifications are not used.
 - Functions do not ship with drag-and-drop deploys: link the Netlify project to
   this repo (base directory `ivex-site`, branch `claude/cool-faraday-i465fk`).
 
@@ -156,7 +156,7 @@ product terms (no repo/commit/deploy jargon).
 
 Contact (all visible on the site):
 
-- Phone and WhatsApp: `+90 501 062 37 94` (`tel:+905010623794`, `https://wa.me/905010623794`)
+- Phone and WhatsApp: `+90 555 964 75 34` (`tel:+905559647534`, `https://wa.me/905559647534`)
 - E-mail: `ivex.co.tr@gmail.com`
 - Instagram: `@ivex.tr` (`https://www.instagram.com/ivex.tr/`)
 - Address: `Fulya Mah., Mecidiyeköy, İstanbul, Türkiye`

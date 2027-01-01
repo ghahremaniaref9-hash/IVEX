@@ -1,8 +1,8 @@
 // Pages rendered from content.ts: the services index, one page per service, the
 // works gallery, the contact page and the KVKK notice. vite.config.ts writes them to disk before Vite reads its inputs.
 
-import { ADDRESS_HTML, CASES, EMAIL, SERVICES, SITE_URL, servicePath, type Service, type Shape } from "./content";
-import { applyForm, caseGallery, contactGrid, refsGrid, footer, head, header, helixCta, lightbox, serviceList, serviceWaText, waSlab, waUrl, type Meta, type NavKey } from "./layout";
+import { ADDRESS_HTML, EMAIL, SERVICES, SITE_URL, servicePath, type Service } from "./content";
+import { applySection, contactGrid, cta, footer, ghost, head, header, lightbox, refsGrid, serviceArt, serviceBento, serviceLinks, serviceWaText, waUrl, worksGrid, type Meta, type NavKey } from "./layout";
 
 export type GeneratedPage = { file: string; html: string };
 
@@ -30,70 +30,86 @@ const STEPS = [
   ["Başlayalım.", "Uygulamaya geçer, sonuçları düzenli takip eder ve size raporlarız."],
 ];
 
-// Each service page walks through four shapes; keep neighbours distinct.
-function shapeTrail(own: Shape): Shape[] {
-  const second: Shape = own === "cloud" ? "helix" : "cloud";
-  const third: Shape = own === "ring" ? "helix" : "ring";
-  return [own, second, third, "mark"];
-}
-
-function servicePage(s: Service, i: number): GeneratedPage {
-  const n = String(i + 1).padStart(2, "0");
-  const [heroShape, scopeShape, flowShape, closeShape] = shapeTrail(s.shape);
-  const others = SERVICES.filter((o) => o !== s);
-  const items = s.items.map((item, k) => `<li><span class="ivx-scope__n" aria-hidden="true">${String(k + 1).padStart(2, "0")}</span>${item}</li>`).join("\n              ");
-  const steps = STEPS.map(
-    ([title, text], k) => `<li class="ivx-step">
+const steps = (list: string[][]) =>
+  `<ol class="ivx-steps">
+            ${list
+              .map(
+                ([title, text], k) => `<li class="ivx-step" data-reveal style="--i: ${k}">
               <span class="ivx-step__n">0${k + 1}</span>
               <h3>${title}</h3>
               <p>${text}</p>
             </li>`,
-  ).join("\n            ");
+              )
+              .join("\n            ")}
+          </ol>`;
+
+/** Section heading: a chip, the title (its <em> turns lime) and an optional lead. */
+const secHead = (chip: string, id: string, title: string, lead = "") => `<div class="ivx-sec__head" data-reveal>
+            <p class="ivx-chip">${chip}</p>
+            <h2 id="${id}" class="ivx-h2">${title}</h2>${lead ? `\n            <p class="ivx-sec__lead">${lead}</p>` : ""}
+          </div>`;
+
+/** A centred page hero: chip, title, lead and optional CTAs or extra content. */
+const subHero = (id: string, chip: string, title: string, lead: string, extra = "", cls = "") => `      <section class="ivx-hero ivx-sub-hero${cls}" aria-labelledby="${id}">
+        <div class="ivx-wrap ivx-sub-hero__inner">
+          <p class="ivx-chip ivx-rise">${chip}</p>
+          <h1 id="${id}" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">${title}</h1>
+          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 160ms">${lead}</p>${extra ? `\n          <div class="ivx-rise" style="--d: 240ms">${extra}</div>` : ""}
+        </div>
+      </section>`;
+
+const closing = (line1: string, line2: string, href: string, extra = "") => `      <section class="ivx-sec ivx-close" aria-labelledby="close-title">
+        <div class="ivx-wrap ivx-close__inner">
+          <h2 id="close-title" class="ivx-closing" data-reveal><span>${line1}</span><span>${line2}</span></h2>
+          <div class="ivx-close__cta" data-reveal style="--i: 1">${cta("WhatsApp'tan Yaz", href, "lg")}</div>${extra}
+        </div>
+      </section>`;
+
+function servicePage(s: Service, i: number): GeneratedPage {
+  const n = String(i + 1).padStart(2, "0");
+  const others = SERVICES.filter((o) => o !== s);
+  const items = s.items.map((item, k) => `<li data-reveal style="--i: ${k % 3}"><span class="ivx-scope__n" aria-hidden="true">${String(k + 1).padStart(2, "0")}</span>${item}</li>`).join("\n            ");
   const wa = waUrl(serviceWaText(s));
-  const main = `      <section class="ivx-hero ivx-sub-hero" data-shape="${heroShape}" data-side="right" data-x="0.5" aria-labelledby="svc-title">
-        <div class="ivx-wrap ivx-hero__content">
-          <nav class="ivx-crumbs ivx-rise" aria-label="Sayfa konumu"><a href="/hizmetler/">Hizmetler</a><span aria-hidden="true">/</span><span>${n}</span></nav>
-          <h1 id="svc-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">${s.name}</h1>
-          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">${s.lead}</p>
-          <div class="ivx-hero__ctas ivx-rise" style="--d: 280ms">
-            ${helixCta("WhatsApp'tan Bilgi Al", wa)}
-            <a href="#kapsam" class="ivx-textlink">Neler yapıyoruz <span aria-hidden="true">↓</span></a>
+  const main = `      <section class="ivx-hero ivx-svc-hero" aria-labelledby="svc-title">
+        <div class="ivx-wrap ivx-svc-hero__inner">
+          <div class="ivx-svc-hero__copy">
+            <nav class="ivx-crumbs ivx-rise" aria-label="Sayfa konumu"><a href="/hizmetler/">Hizmetler</a><span aria-hidden="true">/</span><span>${n}</span></nav>
+            <h1 id="svc-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">${s.name}</h1>
+            <p class="ivx-sub-hero__lead ivx-rise" style="--d: 160ms">${s.lead}</p>
+            <div class="ivx-hero__ctas ivx-rise" style="--d: 240ms">
+              ${cta("WhatsApp'tan Bilgi Al", wa, "lg")}
+              ${ghost("Neler yapıyoruz", "#kapsam")}
+            </div>
           </div>
+          <div class="ivx-svc-hero__art ivx-rise" style="--d: 200ms">${serviceArt(s.visual)}</div>
         </div>
       </section>
 
-      <section id="kapsam" class="ivx-chapter ivx-chapter--fit ivx-scope" data-shape="${scopeShape}" data-side="right" data-x="0.62" data-scale="0.8" data-dim="true" aria-labelledby="scope-title">
+      <section id="kapsam" class="ivx-sec ivx-scope" aria-labelledby="scope-title">
         <div class="ivx-wrap">
-          <h2 id="scope-title" class="ivx-h2">Neler yapıyoruz?</h2>
+          ${secHead("Kapsam", "scope-title", "Neler <em>yapıyoruz?</em>")}
           <ul class="ivx-scope__list">
-              ${items}
+            ${items}
           </ul>
-          <div class="ivx-scope__for">
+          <div class="ivx-scope__for" data-reveal>
             <span class="ivx-cap">Kimler için</span>
             <p>${s.audience}</p>
           </div>
         </div>
       </section>
 
-      <section class="ivx-chapter ivx-chapter--fit ivx-flow" data-shape="${flowShape}" data-side="right" data-x="0.62" data-scale="0.8" data-dim="true" aria-labelledby="flow-title">
+      <section class="ivx-sec ivx-flow" aria-labelledby="flow-title">
         <div class="ivx-wrap">
-          <h2 id="flow-title" class="ivx-h2">Nasıl çalışıyoruz?</h2>
-          <ol class="ivx-steps ivx-steps--flat">
-            ${steps}
-          </ol>
+          ${secHead("Süreç", "flow-title", "Nasıl <em>çalışıyoruz?</em>")}
+          ${steps(STEPS)}
         </div>
       </section>
 
-      <section class="ivx-chapter ivx-chapter--fit ivx-svc-close" data-shape="${closeShape}" data-side="right" data-x="0.66" data-scale="0.8" aria-labelledby="close-title">
-        <div class="ivx-wrap">
-          <h2 id="close-title" class="ivx-closing"><span>${s.name}</span><span>için konuşalım.</span></h2>
-          <div class="ivx-svc-close__cta">${waSlab(wa)}</div>
-          <div class="ivx-others">
+${closing(s.name, "için <em>konuşalım.</em>", wa, `
+          <div class="ivx-others" data-reveal style="--i: 2">
             <span class="ivx-cap">Diğer hizmetlerimiz</span>
-            ${serviceList(others)}
-          </div>
-        </div>
-      </section>`;
+            ${serviceLinks(others)}
+          </div>`)}`;
   const meta: Meta = {
     title: `${s.name} | IVEX Medya`,
     description: s.lead,
@@ -104,77 +120,56 @@ function servicePage(s: Service, i: number): GeneratedPage {
 }
 
 function servicesIndex(): GeneratedPage {
-  const main = `      <section class="ivx-hero ivx-sub-hero" data-shape="ring" data-side="right" data-x="0.5" aria-labelledby="services-title">
-        <div class="ivx-wrap ivx-hero__content">
-          <p class="ivx-kicker ivx-rise">Hizmetler</p>
-          <h1 id="services-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">Markanız için uçtan uca dijital hizmetler.</h1>
-          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">Tek bir hizmet ya da uçtan uca yönetim: ihtiyacınıza göre birlikte planlıyoruz. Detayları görmek için bir hizmet seçin.</p>
-          <div class="ivx-hero__ctas ivx-rise" style="--d: 280ms">
-            <a href="#liste" class="ivx-textlink">Hizmetlerimiz <span aria-hidden="true">↓</span></a>
-          </div>
+  const main = `${subHero(
+    "services-title",
+    "Hizmetler",
+    "Markanız için <em>uçtan uca</em> dijital hizmetler.",
+    "Tek bir hizmet ya da uçtan uca yönetim: ihtiyacınıza göre birlikte planlıyoruz. Detayları görmek için bir hizmet seçin.",
+    `<div class="ivx-hero__ctas">${cta("WhatsApp'tan Bilgi Al", waUrl(), "lg")}${ghost("Hizmetlerimiz", "#liste")}</div>`,
+  )}
+
+      <section id="liste" class="ivx-sec" aria-labelledby="list-title">
+        <div class="ivx-wrap">
+          ${secHead(`${SERVICES.length} hizmet, tek ekip`, "list-title", "Tüm işlemler <em>tek ekipten.</em>")}
+          ${serviceBento()}
         </div>
       </section>
 
-      <section id="liste" class="ivx-chapter ivx-chapter--fit" data-shape="helix" data-side="right" data-x="0.55" aria-labelledby="list-title">
-        <div class="ivx-wrap">
-          <h2 id="list-title" class="ivx-h2">Hizmetlerimiz</h2>
-          ${serviceList(SERVICES, true)}
-        </div>
-      </section>
-
-      <section class="ivx-chapter ivx-chapter--fit ivx-svc-close" data-shape="mark" data-side="right" data-x="0.66" data-scale="0.8" aria-labelledby="close-title">
-        <div class="ivx-wrap">
-          <h2 id="close-title" class="ivx-closing"><span>Hangisi size uygun?</span><span>Birlikte karar verelim.</span></h2>
-          <div class="ivx-svc-close__cta">${waSlab()}</div>
-        </div>
-      </section>`;
+${closing("Hangisi size uygun?", "Birlikte <em>karar verelim.</em>", waUrl())}`;
   const meta: Meta = {
     title: "Hizmetler | IVEX Medya",
-    description: "Sosyal medya yönetimi, içerik üretimi, reklam, marka stratejisi, web tasarım, video ve TikTok, influencer marketing.",
+    description: "Sosyal medya yönetimi, dijital pazarlama ve reklam, AI destekli e-ticaret, Shopify mağaza kurulumu, içerik üretimi, video ve TikTok, web tasarım, marka stratejisi ve influencer marketing.",
     path: "/hizmetler/",
   };
   return { file: "hizmetler/index.html", html: page(meta, "hizmetler", main) };
 }
 
-// Çalışmalarımız: every client's full gallery, opened into a lightbox.
+// Çalışmalarımız: one reference piece per brand, then every reference brand.
 function worksPage(): GeneratedPage {
-  const shapes: Shape[] = ["ring", "helix", "chat"];
-  const cases = CASES.map(
-    (c, i) => `      <section id="${c.slug}" class="ivx-chapter ivx-chapter--fit ivx-case-sec" data-shape="${shapes[i % shapes.length]}" data-side="right" data-x="0.72" data-scale="0.6" data-dim="true" aria-labelledby="case-${c.slug}">
-        <div class="ivx-wrap">
-            ${caseGallery(c)}
-        </div>
-      </section>`,
-  ).join("\n\n");
   const wa = waUrl("Merhaba, çalışmalarınızı inceledim. Markam için bilgi almak istiyorum.");
-  const main = `      <section class="ivx-hero ivx-sub-hero" data-shape="aperture" data-side="right" data-x="0.55" data-scale="0.9" aria-labelledby="works-title">
-        <div class="ivx-wrap ivx-hero__content">
-          <p class="ivx-kicker ivx-rise">Çalışmalarımız</p>
-          <h1 id="works-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">Markalar için ürettiklerimiz.</h1>
-          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">Fotoğraf ve video çekimlerinden sosyal medya tasarımlarına, müşterilerimiz için hazırladığımız işlerden örnekler.</p>
-          <div class="ivx-hero__ctas ivx-rise" style="--d: 280ms">
-            ${helixCta("WhatsApp'tan Bilgi Al", wa)}
-            <a href="#${CASES[0].slug}" class="ivx-textlink">Çalışmaları gör <span aria-hidden="true">↓</span></a>
-          </div>
+  const main = `${subHero(
+    "works-title",
+    "Çalışmalarımız",
+    "Markalar için <em>ürettiklerimiz.</em>",
+    "Fotoğraf ve video çekimlerinden sosyal medya tasarımlarına, müşterilerimiz için hazırladığımız işlerden örnekler.",
+    `<div class="ivx-hero__ctas">${cta("WhatsApp'tan Bilgi Al", wa, "lg")}${ghost("Çalışmaları gör", "#isler")}</div>`,
+  )}
+
+      <section id="isler" class="ivx-sec" aria-labelledby="cases-title">
+        <div class="ivx-wrap">
+          ${secHead("Seçili işler", "cases-title", "Her markadan <em>bir çalışma.</em>")}
+          ${worksGrid("h3")}
         </div>
       </section>
 
-      <section id="referanslar" class="ivx-chapter ivx-chapter--fit ivx-refs-sec" data-shape="network" data-side="right" data-x="0.72" data-scale="0.6" data-dim="true" aria-labelledby="refs-title">
+      <section id="referanslar" class="ivx-sec" aria-labelledby="refs-grid-title">
         <div class="ivx-wrap">
-          <p class="ivx-kicker">Referanslar</p>
-          <h2 id="refs-title" class="ivx-h2">Birlikte çalıştığımız markalar</h2>
+          ${secHead("Referanslar", "refs-grid-title", "Birlikte çalıştığımız <em>markalar.</em>")}
           ${refsGrid()}
         </div>
       </section>
 
-${cases}
-
-      <section class="ivx-chapter ivx-chapter--fit ivx-svc-close" data-shape="mark" data-side="right" data-x="0.66" data-scale="0.8" aria-labelledby="close-title">
-        <div class="ivx-wrap">
-          <h2 id="close-title" class="ivx-closing"><span>Sıradaki çalışma</span><span>sizin markanız olsun.</span></h2>
-          <div class="ivx-svc-close__cta">${waSlab(wa)}</div>
-        </div>
-      </section>
+${closing("Sıradaki çalışma", "sizin markanız <em>olsun.</em>", wa)}
       ${lightbox()}`;
   const meta: Meta = {
     title: "Çalışmalarımız | IVEX Medya",
@@ -185,27 +180,16 @@ ${cases}
 }
 
 function contactPage(): GeneratedPage {
-  const main = `      <section class="ivx-hero ivx-sub-hero ivx-contact-hero" data-shape="chat" data-side="right" data-x="0.62" data-scale="0.9" aria-labelledby="contact-page-title">
-        <div class="ivx-wrap ivx-hero__content ivx-contact__inner">
-          <p class="ivx-kicker ivx-rise">İletişim</p>
-          <h1 id="contact-page-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">Markanız için konuşalım.</h1>
-          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">WhatsApp'tan yazın, formu doldurun ya da e-posta gönderin; en kısa sürede dönüş yapalım.</p>
-          <div class="ivx-rise" style="--d: 280ms">
-          ${contactGrid()}
-          </div>
-        </div>
-      </section>
+  const main = `${subHero(
+    "contact-page-title",
+    "İletişim",
+    "Markanız için <em>konuşalım.</em>",
+    "WhatsApp'tan yazın, formu doldurun ya da e-posta gönderin; en kısa sürede dönüş yapalım.",
+    contactGrid(),
+    " ivx-contact-hero",
+  )}
 
-      <section id="basvuru" class="ivx-chapter ivx-chapter--fit ivx-apply" data-shape="ring" data-side="right" data-x="0.5" data-scale="0.9" aria-labelledby="apply-title">
-        <div class="ivx-wrap">
-          <div class="ivx-apply__col">
-            <p class="ivx-kicker">Başvuru</p>
-            <h2 id="apply-title" class="ivx-apply__title">Sizi arayalım.</h2>
-            <p class="ivx-apply__lead">Adınızı ve iletişim bilgilerinizi bırakın, ekibimiz en kısa sürede size dönsün.</p>
-            ${applyForm()}
-          </div>
-        </div>
-      </section>`;
+${applySection()}`;
   const meta: Meta = {
     title: "İletişim | IVEX Medya",
     description: "IVEX Medya ile WhatsApp, e-posta ya da form üzerinden iletişime geçin. Fulya Mah., Şişli, İstanbul.",
@@ -228,15 +212,14 @@ function kvkkPage(): GeneratedPage {
     "Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme,",
     "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.",
   ];
-  const main = `      <section class="ivx-hero ivx-sub-hero ivx-legal-hero" data-shape="cloud" data-side="right" data-x="0.6" data-scale="0.8" data-dim="true" aria-labelledby="kvkk-title">
-        <div class="ivx-wrap ivx-hero__content">
-          <p class="ivx-kicker ivx-rise">KVKK</p>
-          <h1 id="kvkk-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">Kişisel Verilerin Korunması Aydınlatma Metni</h1>
-          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">IVEX Medya olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla, web sitemiz ve iletişim kanallarımız aracılığıyla bize ilettiğiniz kişisel verileri aşağıda açıklandığı şekilde işliyoruz.</p>
-        </div>
-      </section>
+  const main = `${subHero(
+    "kvkk-title",
+    "KVKK",
+    "Kişisel Verilerin Korunması <em>Aydınlatma Metni</em>",
+    "IVEX Medya olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla, web sitemiz ve iletişim kanallarımız aracılığıyla bize ilettiğiniz kişisel verileri aşağıda açıklandığı şekilde işliyoruz.",
+  )}
 
-      <section class="ivx-chapter ivx-chapter--fit" data-shape="mark" data-side="right" data-x="0.66" data-scale="0.7" data-dim="true" aria-label="Aydınlatma metni">
+      <section class="ivx-sec ivx-sec--tight" aria-label="Aydınlatma metni">
         <div class="ivx-wrap">
           <article class="ivx-legal">
             <h2>1. Veri sorumlusu</h2>
@@ -279,7 +262,7 @@ function kvkkPage(): GeneratedPage {
             <p>Taleplerinizi <a href="mailto:${EMAIL}">${EMAIL}</a> adresine e-posta ile ya da yukarıdaki adresimize yazılı olarak iletebilirsiniz. Başvurunuz, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
 
             <h2>10. Çerezler ve üçüncü taraf hizmetler</h2>
-            <p>Sitemiz çerez kullanmaz. Açık ya da koyu tema tercihiniz yalnızca o ziyaret süresince tarayıcınızda saklanır ve kişisel veri içermez. Yazı tipleri Google Fonts'tan yüklendiği için bu sırada tarayıcınızın IP adresi Google'a iletilir. Sitemiz GitHub Pages üzerinde barındırılır; GitHub güvenlik amacıyla ziyaretçi IP adreslerini kaydedebilir.</p>
+            <p>Sitemiz çerez kullanmaz ve tarayıcınızda hiçbir bilgi saklamaz. Yazı tipleri Google Fonts'tan yüklendiği için bu sırada tarayıcınızın IP adresi Google'a iletilir. Sitemiz GitHub Pages üzerinde barındırılır; GitHub güvenlik amacıyla ziyaretçi IP adreslerini kaydedebilir.</p>
 
             <p class="ivx-legal__date">Son güncelleme: 1 Ocak 2027</p>
           </article>

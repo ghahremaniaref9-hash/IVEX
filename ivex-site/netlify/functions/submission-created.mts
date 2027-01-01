@@ -14,7 +14,7 @@ type Submission = {
 
 export default async (req: Request, _context: Context) => {
   const apikey = Netlify.env.get("CALLMEBOT_APIKEY");
-  const phone = Netlify.env.get("WHATSAPP_PHONE") ?? "+905010623794";
+  const phone = Netlify.env.get("WHATSAPP_PHONE") ?? "+905559647534";
   if (!apikey) {
     console.warn("CALLMEBOT_APIKEY is not set; WhatsApp notification skipped.");
     return;

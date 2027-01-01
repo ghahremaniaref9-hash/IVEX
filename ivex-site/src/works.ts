@@ -1,7 +1,5 @@
-// Çalışmalarımız: work tiles open into a full-size viewer, and video tiles loop
-// muted only while on screen. Without JS the tiles are plain links to the image.
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Çalışmalarımız: work cards open into a full-size viewer. Without JS the cards
+// are plain links to the image.
 
 const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox-dialog]");
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]"));
@@ -36,22 +34,4 @@ if (dialog && typeof dialog.showModal === "function" && links.length) {
     if (event.key === "ArrowLeft") show(index - 1);
   });
   dialog.addEventListener("close", () => links[index]?.focus());
-}
-
-const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-work-video]"));
-if (videos.length) {
-  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-    videos.forEach((v) => (v.controls = true));
-  } else {
-    const seen = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(({ target, isIntersecting }) => {
-          const v = target as HTMLVideoElement;
-          if (isIntersecting) v.play().catch(() => (v.controls = true));
-          else v.pause();
-        }),
-      { threshold: 0.4 },
-    );
-    videos.forEach((v) => seen.observe(v));
-  }
 }

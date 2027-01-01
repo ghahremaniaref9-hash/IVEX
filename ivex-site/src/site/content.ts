@@ -2,14 +2,13 @@
 // pages, the home/about service lists and the menus are all rendered from here.
 
 export const SITE_URL = "https://ivexco.com.tr";
-export const WHATSAPP = "905010623794";
+export const WHATSAPP = "905559647534";
 export const EMAIL = "ivex.co.tr@gmail.com";
 export const INSTAGRAM = "https://www.instagram.com/ivex.tr/";
 export const ADDRESS_HTML = "Fulya Mah., Şişli,<br />İstanbul, Türkiye";
 
-// Particle shapes drawn by src/gl.ts.
-export const SHAPES = ["helix", "cloud", "ring", "stairs", "mark", "aperture", "target", "browser", "play", "network", "chat"] as const;
-export type Shape = (typeof SHAPES)[number];
+// Animated card art for each service (see serviceArt in layout.ts).
+export type Visual = "social" | "ads" | "ai" | "shop" | "content" | "video" | "web" | "strategy" | "influencer";
 
 export type Service = {
   slug: string;
@@ -20,7 +19,9 @@ export type Service = {
   lead: string;
   items: string[];
   audience: string;
-  shape: Shape;
+  visual: Visual;
+  /** Takes two columns in the services grid. */
+  wide?: boolean;
 };
 
 export const SERVICES: Service[] = [
@@ -38,7 +39,8 @@ export const SERVICES: Service[] = [
       "Aylık performans raporu ve öneriler",
     ],
     audience: "Düzenli paylaşım yapmak isteyen ama buna zaman ayıramayan işletmeler ve hesabını profesyonel bir görünüme kavuşturmak isteyen markalar.",
-    shape: "ring",
+    visual: "social",
+    wide: true,
   },
   {
     slug: "icerik-uretimi",
@@ -54,15 +56,15 @@ export const SERVICES: Service[] = [
       "Marka diline uygun görsel şablonlar",
     ],
     audience: "Sosyal medyada kaliteli ve tutarlı içerikle görünmek isteyen; ürününü, mekânını ya da hizmetini doğru anlatmak isteyen markalar.",
-    shape: "aperture",
+    visual: "content",
   },
   {
     slug: "reklam",
-    name: "Reklam",
-    short: "Hedef kitlenize göre kurgulanan ve düzenli takip edilen reklam kampanyaları.",
-    lead: "Instagram, Facebook, Google ve TikTok'ta hedef kitlenize göre kurgulanan reklam kampanyaları hazırlıyoruz. Bütçenizi düzenli takip ediyor, işe yarayanı büyütüyoruz.",
+    name: "Dijital Pazarlama · Reklam",
+    short: "Meta, Google ve TikTok'ta hedefe göre kurgulanan, düzenli takip edilen kampanyalar.",
+    lead: "Dijital pazarlama planınızı kuruyor; Instagram, Facebook, Google ve TikTok'ta hedef kitlenize göre kurgulanan reklam kampanyaları hazırlıyoruz. Bütçenizi düzenli takip ediyor, işe yarayanı büyütüyoruz.",
     items: [
-      "Hedef kitle ve bütçe planlaması",
+      "Dijital pazarlama planı, hedef kitle ve bütçe",
       "Instagram ve Facebook (Meta) reklamları",
       "Google Arama ve Haritalar reklamları",
       "TikTok reklamları",
@@ -70,7 +72,7 @@ export const SERVICES: Service[] = [
       "WhatsApp, arama ve form dönüşümlerinin takibi, raporlama",
     ],
     audience: "Daha fazla müşteriye ulaşmak, WhatsApp ya da telefondan daha çok talep almak isteyen işletmeler.",
-    shape: "target",
+    visual: "ads",
   },
   {
     slug: "marka-stratejisi",
@@ -86,7 +88,7 @@ export const SERVICES: Service[] = [
       "Uygulanabilir iletişim planı",
     ],
     audience: "Yeni kurulan, yenilenmek isteyen ya da rakiplerinden net biçimde ayrışmak isteyen markalar.",
-    shape: "helix",
+    visual: "strategy",
   },
   {
     slug: "web-tasarim",
@@ -102,7 +104,7 @@ export const SERVICES: Service[] = [
       "Google Ads etiketi ve dönüşüm takibi kurulumu",
     ],
     audience: "İlk web sitesini yaptırmak isteyen ya da mevcut sitesini daha modern ve satış odaklı hale getirmek isteyen işletmeler.",
-    shape: "browser",
+    visual: "web",
   },
   {
     slug: "video-ve-tiktok",
@@ -118,7 +120,7 @@ export const SERVICES: Service[] = [
       "Yayın takvimi ve hesap yönetimi",
     ],
     audience: "Kısa videolarla daha geniş kitlelere ulaşmak ve sosyal medyada etkileşimini artırmak isteyen markalar.",
-    shape: "play",
+    visual: "video",
   },
   {
     slug: "influencer-marketing",
@@ -133,9 +135,46 @@ export const SERVICES: Service[] = [
       "Kampanya sonrası sonuç raporu",
     ],
     audience: "Ürününü ya da hizmetini güvenilir bir tavsiyeyle yeni kitlelere tanıtmak isteyen markalar.",
-    shape: "network",
+    visual: "influencer",
+  },
+  {
+    slug: "ai-destekli-e-ticaret",
+    name: "AI Destekli E-ticaret",
+    short: "Yapay zekâ ile ürün görselleri, açıklamalar ve daha hızlı büyüyen bir online mağaza.",
+    lead: "ChatGPT, Claude ve görsel üretim araçlarını e-ticaret sürecinize yerleştiriyoruz. Ürün görsellerinden açıklamalara, kampanya metinlerinden müşteri mesajlarına kadar işleri hızlandırıyor; mağazanızı daha az emekle daha çok satan bir yapıya kavuşturuyoruz.",
+    items: [
+      "Yapay zekâ destekli ürün ve kampanya görselleri",
+      "Arama motoruna uygun ürün başlığı ve açıklamaları",
+      "Kampanya, e-posta ve sosyal medya metinleri",
+      "Müşteri soruları için hazır yanıtlar ve WhatsApp akışları",
+      "Shopify, Trendyol ve pazar yeri listeleme desteği",
+      "Satış verisine göre ürün ve kampanya önerileri",
+    ],
+    audience: "Online satış yapan ya da yapmaya hazırlanan; ürün sayısı arttıkça görsel, metin ve müşteri iletişimine yetişmekte zorlanan markalar.",
+    visual: "ai",
+  },
+  {
+    slug: "shopify",
+    name: "Shopify Partner",
+    short: "Shopify mağaza kurulumu, tema tasarımı, ödeme ve kargo ayarları.",
+    lead: "Shopify Partner olarak mağazanızı sıfırdan kuruyor ya da mevcut mağazanızı yeniliyoruz. Tema tasarımından ürün yüklemeye, ödeme ve kargo ayarlarından reklam bağlantılarına kadar satışa hazır bir mağaza teslim ediyoruz.",
+    items: [
+      "Shopify mağaza kurulumu ve alan adı bağlantısı",
+      "Markaya özel tema tasarımı ve düzenlemesi",
+      "Ürün, kategori ve koleksiyon yükleme",
+      "Ödeme, kargo ve vergi ayarları",
+      "Meta, Google ve TikTok satış kanalı bağlantıları",
+      "Mağaza yönetimi eğitimi ve teknik destek",
+    ],
+    audience: "Kendi markasıyla online satışa başlamak, pazar yerlerine bağımlılığını azaltmak ya da yurt dışına satış yapmak isteyen markalar.",
+    visual: "shop",
+    wide: true,
   },
 ];
+
+// The grid order: social media and ads first, then the two e-commerce services.
+const ORDER = ["sosyal-medya-yonetimi", "reklam", "ai-destekli-e-ticaret", "shopify", "icerik-uretimi", "video-ve-tiktok", "web-tasarim", "marka-stratejisi", "influencer-marketing"];
+SERVICES.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export const servicePath = (s: Service) => `/hizmetler/${s.slug}/`;
 
@@ -152,7 +191,7 @@ export const WHY: { typical: string; ivex: string }[] = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "Hangi hizmetleri veriyorsunuz?",
-    a: "Sosyal medya yönetimi, içerik üretimi, reklam, marka stratejisi, web tasarım, video ve TikTok, influencer marketing. Tek bir hizmet alabilir ya da hepsini uçtan uca bize bırakabilirsiniz.",
+    a: "Sosyal medya yönetimi, dijital pazarlama ve reklam, AI destekli e-ticaret, Shopify mağaza kurulumu, içerik üretimi, video ve TikTok, web tasarım, marka stratejisi ve influencer marketing. Tek bir hizmet alabilir ya da hepsini uçtan uca tek ekibe bırakabilirsiniz.",
   },
   {
     q: "Fiyatlarınız nasıl belirleniyor?",
@@ -176,11 +215,11 @@ export const FAQ: { q: string; a: string }[] = [
   },
 ];
 
-// Çalışmalarımız: work IVEX made for its clients, from the IVEX Drive folders.
-// Each image lives in public/img/calismalar as <file>-600.webp and <file>-1080.webp
-// (3:4); a video tile also has <file>-600.mp4 with <file>-600.webp as its poster.
-export type Work = { file: string; alt: string; video?: boolean };
-export type Case = { slug: string; brand: string; sector: string; summary: string; tags: string[]; works: Work[]; featured: string[] };
+// Çalışmalarımız: one piece per client, from the IVEX Drive folders. Images live in
+// public/img/calismalar as <file>-600.webp and <file>-1080.webp (3:4); the hero's video
+// also has <file>-600.mp4 with <file>-600.webp as its poster.
+export type Work = { file: string; alt: string };
+export type Case = { slug: string; brand: string; sector: string; summary: string; tags: string[]; cover: Work };
 
 export const CASES: Case[] = [
   {
@@ -188,32 +227,8 @@ export const CASES: Case[] = [
     brand: "Mutfella Catering",
     sector: "Kurumsal yemek hizmeti",
     summary: "Mutfak, ekip ve menü çekimleri; günlük paylaşım planı, gönderi ve hikâye tasarımları, kısa videolar.",
-    tags: ["Fotoğraf ve video çekimi", "Sosyal medya tasarımı", "İçerik planı"],
-    works: [
-      { file: "mutfella-post-et-sote", alt: "Mutfella gönderi tasarımı: Püre yatağında et sote" },
-      { file: "mutfella-reel", alt: "Mutfella için hazırlanan Günün menüsü kısa videosu", video: true },
-      { file: "mutfella-post-biber", alt: "Mutfella gönderi tasarımı: Rengi malzemeden" },
-      { file: "mutfella-sos", alt: "Mutfella mutfağından yakın çekim: tencerede etli sebze sote" },
-      { file: "mutfella-post-teklif", alt: "Mutfella gönderi tasarımı: Ofisiniz kaç kişi?" },
-      { file: "mutfella-post-hijyen", alt: "Mutfella gönderi tasarımı: Hijyen standart, özen ekstra" },
-      { file: "mutfella-biber", alt: "Mutfella mutfağından yakın çekim: doğranmış yeşil biber" },
-      { file: "mutfella-post-et", alt: "Mutfella gönderi tasarımı: Bol etli, bol özenli" },
-      { file: "mutfella-feed-plan", alt: "Mutfella Catering için dokuz günlük paylaşım planı" },
-      { file: "mutfella-tepsi", alt: "Mutfella mutfağından yakın çekim: tepside hazırlanan yemek" },
-    ],
-    featured: ["mutfella-post-et-sote", "mutfella-reel", "mutfella-post-biber", "mutfella-sos"],
-  },
-  {
-    slug: "mekan-sizin",
-    brand: "Mekan Sizin",
-    sector: "Meyhane",
-    summary: "Maç günü gönderileri ve meze fotoğraflarıyla yenilenen Instagram profili; her mezeyi mevkisi ve forma numarasıyla tanıtan Meze Kadrosu serisi.",
-    tags: ["Sosyal medya yönetimi", "Gönderi tasarımı", "İçerik serisi"],
-    works: [
-      { file: "mekan-sizin-profil", alt: "Mekan Sizin Instagram profilinin yeni hâli: maç gönderileri ve meze fotoğrafları" },
-      { file: "mekan-sizin-meze-kadrosu", alt: "Mekan Sizin Meze Kadrosu serisinden bir gönderi: Enginar" },
-    ],
-    featured: [],
+    tags: ["Fotoğraf ve video", "Sosyal medya tasarımı", "İçerik planı"],
+    cover: { file: "mutfella-post-et-sote", alt: "Mutfella gönderi tasarımı: Püre yatağında et sote" },
   },
   {
     slug: "minah-tekstil",
@@ -221,15 +236,30 @@ export const CASES: Case[] = [
     sector: "Giyim, Trendyol mağazası",
     summary: "Trendyol mağazası ve sosyal medya için model ve ürün fotoğraf çekimi.",
     tags: ["Ürün ve model çekimi", "İçerik üretimi"],
-    works: [
-      { file: "minah-sari-ekose", alt: "Minah Tekstil çekimi: sarı ekose gömlek ceket" },
-      { file: "minah-cizgili-polo", alt: "Minah Tekstil çekimi: çizgili polo yaka triko" },
-      { file: "minah-kravat", alt: "Minah Tekstil çekimi: fuşya triko ve fular detayı" },
-      { file: "minah-pembe-ekose", alt: "Minah Tekstil çekimi: pembe ekose fermuarlı gömlek" },
-      { file: "minah-tayt", alt: "Minah Tekstil çekimi: gri tayt" },
-    ],
-    featured: ["minah-sari-ekose", "minah-cizgili-polo", "minah-kravat", "minah-pembe-ekose"],
+    cover: { file: "minah-sari-ekose", alt: "Minah Tekstil çekimi: sarı ekose gömlek ceket" },
   },
+  {
+    slug: "mekan-sizin",
+    brand: "Mekan Sizin",
+    sector: "Meyhane",
+    summary: "Maç günü gönderileri ve meze fotoğraflarıyla yenilenen Instagram profili, Meze Kadrosu serisi.",
+    tags: ["Sosyal medya yönetimi", "Gönderi tasarımı"],
+    cover: { file: "mekan-sizin-profil", alt: "Mekan Sizin Instagram profilinin yeni hâli: maç gönderileri ve meze fotoğrafları" },
+  },
+];
+
+// Home hero: three more pieces floating beside the headline (the middle one is a video).
+export const HERO_WORKS: (Work & { video?: boolean })[] = [
+  { file: "minah-cizgili-polo", alt: "Minah Tekstil çekimi: çizgili polo yaka triko" },
+  { file: "mutfella-reel", alt: "Mutfella için hazırlanan Günün menüsü kısa videosu", video: true },
+  { file: "mekan-sizin-meze-kadrosu", alt: "Mekan Sizin Meze Kadrosu serisinden bir gönderi: Enginar" },
+];
+
+// Experience, as IVEX states it.
+export const STATS: { value: number; suffix: string; label: string }[] = [
+  { value: 6, suffix: " yıl", label: "tecrübe" },
+  { value: 150, suffix: "+", label: "proje deneyimi" },
+  { value: 10, suffix: "", label: "referans marka" },
 ];
 
 // Referanslar: brands IVEX has worked with, as the owner listed them.

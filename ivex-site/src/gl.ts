@@ -20,7 +20,7 @@ const SHAPE_SWAY: Record<Shape, number> = {
   helix: 0, cloud: 0, ring: 0.3, stairs: 0.28, mark: 0.3,
   aperture: 0.32, target: 0.34, browser: 0.26, play: 0.3, network: 0.32, chat: 0.3,
 };
-const MAX_SLOTS = 6;
+const MAX_SLOTS = 8;
 
 const FOV = 45;
 const CAM_Z = 10;
@@ -446,6 +446,8 @@ const vertexShader = /* glsl */ `
   attribute vec3 aS3;
   attribute vec3 aS4;
   attribute vec3 aS5;
+  attribute vec3 aS6;
+  attribute vec3 aS7;
   attribute float aRand;
   attribute float aSize;
   attribute float aTone;
@@ -459,7 +461,9 @@ const vertexShader = /* glsl */ `
     if (i == 2) return aS2;
     if (i == 3) return aS3;
     if (i == 4) return aS4;
-    return aS5;
+    if (i == 5) return aS5;
+    if (i == 6) return aS6;
+    return aS7;
   }
 
   vec3 rotY(vec3 p, float a) {

@@ -1215,6 +1215,202 @@ ol {
   }
 }
 
+/* Neden IVEX?: two columns, the IVEX one outlined in the accent */
+.ivx-why__grid {
+  margin-top: 2.25rem;
+  max-width: 52rem;
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .ivx-why__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ivx-why__col {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--ivx-line);
+  border-radius: var(--ivx-frame);
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.ivx-why__col--ivex {
+  border-color: var(--ivx-accent-ink);
+  box-shadow: var(--ivx-panel-shadow);
+}
+.ivx-why__col h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ivx-why__col--typical h3 {
+  color: var(--ivx-muted);
+}
+.ivx-why__col ul {
+  margin-top: 0.9rem;
+}
+.ivx-why__col li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--ivx-line);
+  line-height: 1.45;
+}
+.ivx-why__col--typical li {
+  color: var(--ivx-muted);
+}
+.ivx-why__mark {
+  flex: none;
+  font-weight: 700;
+}
+.ivx-why__col--ivex .ivx-why__mark {
+  color: var(--ivx-accent-ink);
+}
+
+/* Sık sorulan sorular: native disclosure rows with a plus that turns into a minus */
+.ivx-faq {
+  margin-top: 2rem;
+  max-width: 46rem;
+  border-top: 1px solid var(--ivx-line);
+}
+.ivx-faq__item {
+  border-bottom: 1px solid var(--ivx-line);
+}
+.ivx-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ivx-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.ivx-faq__icon {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ivx-line);
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+.ivx-faq__icon::before,
+.ivx-faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 1.5px;
+  background: var(--ivx-accent-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s var(--ivx-ease);
+}
+.ivx-faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.ivx-faq__item[open] .ivx-faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.ivx-faq__item summary:hover .ivx-faq__icon {
+  border-color: var(--ivx-accent-ink);
+}
+.ivx-faq__item p {
+  max-width: 60ch;
+  padding-bottom: 1.25rem;
+  line-height: 1.65;
+  color: var(--ivx-body);
+}
+.ivx-faq__more {
+  margin-top: 1.5rem;
+  color: var(--ivx-muted);
+}
+.ivx-faq__more a,
+.ivx-consent label a,
+.ivx-legal a {
+  color: var(--ivx-accent-ink);
+  border-bottom: 1px solid currentColor;
+}
+
+/* KVKK page */
+.ivx-legal {
+  max-width: 46rem;
+}
+.ivx-legal h2 {
+  margin-top: 2.25rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ivx-legal h2:first-child {
+  margin-top: 0;
+}
+.ivx-legal p,
+.ivx-legal li {
+  margin-top: 0.7rem;
+  line-height: 1.65;
+  color: var(--ivx-body);
+}
+.ivx-legal ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.ivx-legal li {
+  margin-top: 0.35rem;
+}
+.ivx-legal strong {
+  color: var(--ivx-text);
+  font-weight: 600;
+}
+.ivx-legal__date {
+  margin-top: 2.5rem !important;
+  font-family: var(--ivx-mono);
+  font-size: 0.8rem;
+  color: var(--ivx-muted) !important;
+}
+
+/* Phones: WhatsApp within thumb reach once the hero is gone (see main.ts) */
+.ivx-float-wa {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--ivx-accent);
+  color: var(--ivx-on-accent);
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: translateY(1rem) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.3s var(--ivx-ease);
+}
+.ivx-float-wa.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ivx-float-wa svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+@media (min-width: 960px) {
+  .ivx-float-wa {
+    display: none;
+  }
+}
+
 /* Footer: logo, page links, copyright */
 .ivx-footer {
   position: relative;
@@ -1278,6 +1474,11 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ivx-float-wa,
+  .ivx-faq__icon::before,
+  .ivx-faq__icon::after {
+    transition: none;
+  }
   .ivx-sent__icon path {
     animation: none;
     stroke-dashoffset: 0;

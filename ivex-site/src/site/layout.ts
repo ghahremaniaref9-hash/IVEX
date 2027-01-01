@@ -3,7 +3,7 @@
 // <!--ivx:...--> placeholders (see vite.config.ts); generated pages call them directly.
 
 import { LOGO_WHITE_D, LOGO_X_D, WAVE_A_D, WAVE_B_D } from "./art";
-import { ADDRESS_HTML, EMAIL, INSTAGRAM, SERVICES, SITE_URL, WHATSAPP, servicePath, type Service } from "./content";
+import { ADDRESS_HTML, EMAIL, FAQ, INSTAGRAM, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Service } from "./content";
 
 export type NavKey = "home" | "hizmetler" | "hakkimizda" | "iletisim";
 
@@ -24,6 +24,8 @@ export const logo = () =>
 
 const logoX = () =>
   `<svg class="ivx-logo-x" viewBox="439 0 205 208" aria-hidden="true" focusable="false"><path class="ivx-logo__x" fill-rule="evenodd" d="${LOGO_X_D}"/></svg>`;
+
+const WA_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>`;
 
 export type Meta = { title: string; description: string; path: string; jsonLd?: object };
 
@@ -81,14 +83,15 @@ export function header(active: NavKey) {
           <a href="${waUrl()}" target="_blank" rel="noopener noreferrer" class="ivx-nav__wa">WhatsApp</a>
         </div>
       </div>
-    </header>`;
+    </header>
+    <a href="${waUrl()}" target="_blank" rel="noopener noreferrer" class="ivx-float-wa" aria-label="WhatsApp'tan Yaz" data-float-wa>${WA_ICON}</a>`;
 }
 
 export function footer() {
   return `<footer class="ivx-footer">
       <div class="ivx-wrap ivx-footer__inner">
         <a class="ivx-footer__logo" href="/" aria-label="IVEX, ana sayfa">${logo()}</a>
-        <nav aria-label="Alt menü" class="ivx-footer__links">${navLinks("home")}<a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+        <nav aria-label="Alt menü" class="ivx-footer__links">${navLinks("home")}<a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram</a><a href="/kvkk/">KVKK</a></nav>
         <small>© 2026 IVEX Medya</small>
       </div>
     </footer>`;
@@ -184,7 +187,7 @@ export function applyForm() {
                 </div>
                 <div class="ivx-consent">
                   <input id="f-onay" name="onay" type="checkbox" value="evet" required aria-describedby="f-onay-err" />
-                  <label for="f-onay">Bilgilerimin benimle iletişime geçilmesi amacıyla kullanılmasını ve bu amaçla WhatsApp üzerinden IVEX’e iletilmesini kabul ediyorum.</label>
+                  <label for="f-onay">Bilgilerimin benimle iletişime geçilmesi amacıyla kullanılmasını ve bu amaçla WhatsApp üzerinden IVEX’e iletilmesini kabul ediyorum. <a href="/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a></label>
                   <p class="ivx-field__err" id="f-onay-err"></p>
                 </div>
                 <button type="submit" class="ivx-submit"><span>Beni Arayın</span><span aria-hidden="true">→</span></button>
@@ -201,6 +204,43 @@ export function applyForm() {
             </div>`;
 }
 
+/** "Neden IVEX?": the usual agency experience next to how IVEX works. */
+export function whyCompare() {
+  const rows = (pick: "typical" | "ivex", mark: string) =>
+    WHY.map((w) => `<li><span class="ivx-why__mark" aria-hidden="true">${mark}</span>${w[pick]}</li>`).join("\n                ");
+  return `<div class="ivx-why__grid">
+            <div class="ivx-why__col ivx-why__col--typical">
+              <h3>Alışılmış ajans deneyimi</h3>
+              <ul>
+                ${rows("typical", "✕")}
+              </ul>
+            </div>
+            <div class="ivx-why__col ivx-why__col--ivex">
+              <h3>IVEX ile</h3>
+              <ul>
+                ${rows("ivex", "✓")}
+              </ul>
+            </div>
+          </div>`;
+}
+
+/** Sık sorulan sorular as native disclosure widgets. */
+export function faqList() {
+  return `<div class="ivx-faq">
+            ${FAQ.map((f) => `<details class="ivx-faq__item">
+              <summary>${f.q}<span class="ivx-faq__icon" aria-hidden="true"></span></summary>
+              <p>${f.a}</p>
+            </details>`).join("\n            ")}
+          </div>`;
+}
+
+export const faqJsonLd = () =>
+  `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  })}</script>`;
+
 /** Pages ship with the light theme; ?tema=koyu shows the dark one for the rest of the visit, ?tema=beyaz switches back. */
 export const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("tema");if(q)sessionStorage.setItem("ivx-tema",q);if((q||sessionStorage.getItem("ivx-tema"))==="koyu")delete document.documentElement.dataset.theme}catch(e){}`;
 
@@ -211,5 +251,8 @@ export function fillPlaceholders(html: string) {
     .replace(/<!--ivx:footer-->/g, () => footer())
     .replace(/<!--ivx:services-->/g, () => serviceList())
     .replace(/<!--ivx:contact-->/g, () => contactGrid())
-    .replace(/<!--ivx:form-->/g, () => applyForm());
+    .replace(/<!--ivx:form-->/g, () => applyForm())
+    .replace(/<!--ivx:why-->/g, () => whyCompare())
+    .replace(/<!--ivx:faq-->/g, () => faqList())
+    .replace(/<!--ivx:faq-jsonld-->/g, () => faqJsonLd());
 }

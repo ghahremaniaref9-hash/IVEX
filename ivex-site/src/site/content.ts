@@ -138,3 +138,40 @@ export const SERVICES: Service[] = [
 ];
 
 export const servicePath = (s: Service) => `/hizmetler/${s.slug}/`;
+
+// "Neden IVEX?": the usual agency experience against how IVEX works. Keep both
+// columns to things IVEX actually does (see the service pages and Hakkımızda).
+export const WHY: { typical: string; ivex: string }[] = [
+  { typical: "Herkese aynı hazır paket", ivex: "Markanıza özel strateji ve kapsam" },
+  { typical: "Strateji, içerik ve reklam ayrı ayrı yerlerde", ivex: "Strateji, içerik ve reklam tek çatı altında" },
+  { typical: "Ne yapıldığı ve sonuçlar belirsiz", ivex: "Düzenli raporlarla şeffaf sonuçlar" },
+  { typical: "Ulaşması zor, geç dönen bir ekip", ivex: "WhatsApp'tan doğrudan ulaşabileceğiniz ekip" },
+];
+
+// Sık sorulan sorular: shown on the home page and published as FAQPage data.
+export const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Hangi hizmetleri veriyorsunuz?",
+    a: "Sosyal medya yönetimi, içerik üretimi, reklam, marka stratejisi, web tasarım, video ve TikTok, influencer marketing. Tek bir hizmet alabilir ya da hepsini uçtan uca bize bırakabilirsiniz.",
+  },
+  {
+    q: "Fiyatlarınız nasıl belirleniyor?",
+    a: "Hazır paket yerine ihtiyacınıza göre teklif hazırlıyoruz. Hangi hizmetleri istediğinizi, hedefinizi ve bütçenizi dinledikten sonra size özel kapsamı ve fiyatı iletiyoruz.",
+  },
+  {
+    q: "Reklam için ne kadar bütçe ayırmalıyım?",
+    a: "Bütçeyi hedefinize ve sektörünüze göre birlikte belirliyoruz. Küçük bir bütçeyle başlayıp sonuçlara göre büyütmek de mümkün.",
+  },
+  {
+    q: "Ne kadar sürede sonuç alırım?",
+    a: "Reklamlarda ilk veriler kampanya başladıktan kısa süre sonra gelmeye başlar. Sosyal medyada kalıcı büyüme ise düzenli çalışmayla zaman içinde oluşur; ilerlemeyi düzenli raporlarla sizinle paylaşırız.",
+  },
+  {
+    q: "Süreç nasıl başlıyor?",
+    a: "WhatsApp'tan yazmanız ya da formu doldurmanız yeterli. Tanışma görüşmesinde ihtiyacınızı dinliyor, ardından size özel planı ve teklifi hazırlıyoruz; onayınızla çalışmaya başlıyoruz.",
+  },
+  {
+    q: "Sonuçları nasıl takip edeceğim?",
+    a: "Yapılan işleri ve sonuçları düzenli raporlarla paylaşıyor, önümüzdeki dönemin planını sizinle birlikte değerlendiriyoruz.",
+  },
+];

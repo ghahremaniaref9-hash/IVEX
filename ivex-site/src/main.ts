@@ -43,3 +43,11 @@ document.querySelectorAll<HTMLAnchorElement>(".ivx-scramble").forEach((link) => 
   link.addEventListener("pointerenter", decode);
   link.addEventListener("focus", decode);
 });
+
+// Phones: a thumb-reach WhatsApp button appears once the hero has scrolled away.
+const floatWa = document.querySelector<HTMLElement>("[data-float-wa]");
+if (floatWa) {
+  const sync = () => floatWa.classList.toggle("is-on", window.scrollY > window.innerHeight * 0.6);
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
+}

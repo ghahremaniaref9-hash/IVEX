@@ -2082,6 +2082,9 @@ input {
   gap: 2.6rem;
   padding-right: 2.6rem;
 }
+.ivx-refs__list {
+  --logo-h: clamp(1.6rem, 2.7vw, 2.2rem);
+}
 .ivx-refs__list li {
   display: flex;
   align-items: center;
@@ -2099,6 +2102,27 @@ input {
   border-radius: 50%;
   background: var(--lime);
   box-shadow: 0 0 10px var(--lime);
+}
+/* Supplied wordmarks are white; they sit a touch softer than the text and light on hover */
+.ivx-ref-logo {
+  flex: none;
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--logo-h, 2rem) * var(--k, 1));
+  object-fit: contain;
+  object-position: left center;
+  opacity: 0.86;
+  transition: opacity 0.3s;
+}
+.ivx-refs__list li:hover .ivx-ref-logo,
+.ivx-ref:hover .ivx-ref-logo {
+  opacity: 1;
+}
+.ivx-ref__mark {
+  --logo-h: 2rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.2rem;
 }
 .ivx-refs-grid {
   display: grid;

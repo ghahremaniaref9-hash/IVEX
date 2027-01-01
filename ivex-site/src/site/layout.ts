@@ -480,8 +480,18 @@ export function worksGrid(level: "h2" | "h3" = "h3") {
 }
 
 /** The brands IVEX works with, as a slow marquee (a static row with reduced motion). */
+/** A brand's wordmark where one was supplied, else its name. Logos are sized to the same
+ *  area rather than the same height, so a long thin wordmark and a short heavy one weigh
+ *  alike (k = 1 for a 4:1 mark). */
+function refMark(r: (typeof REFERENCES)[number], lazy: boolean) {
+  if (!r.logo) return `<span class="ivx-ref__name">${r.name}</span>`;
+  const { file, w, h } = r.logo;
+  const k = Math.sqrt(4 / (w / h)).toFixed(2);
+  return `<img class="ivx-ref-logo" src="/img/markalar/${file}.webp" alt="${r.name}" width="${w}" height="${h}"${lazy ? ` loading="lazy"` : ""} decoding="async" style="--k: ${k}" />`;
+}
+
 export function refsBand() {
-  const items = REFERENCES.map((r) => `<li>${r.name}</li>`).join("");
+  const items = REFERENCES.map((r) => `<li>${refMark(r, false)}</li>`).join("");
   return `<div class="ivx-refs">
             <p class="ivx-refs__title" id="refs-title">Birlikte çalıştığımız markalar</p>
             <div class="ivx-refs__viewport" role="group" aria-labelledby="refs-title">
@@ -496,7 +506,7 @@ export function refsBand() {
 /** Works page: every reference with its sector. */
 export function refsGrid() {
   return `<ul class="ivx-refs-grid">
-            ${REFERENCES.map((r, i) => `<li class="ivx-ref" data-reveal style="--i: ${i % 5}"><span class="ivx-ref__name">${r.name}</span><span class="ivx-ref__sector">${r.sector}</span></li>`).join("\n            ")}
+            ${REFERENCES.map((r, i) => `<li class="ivx-ref" data-reveal style="--i: ${i % 5}"><span class="ivx-ref__mark">${refMark(r, true)}</span><span class="ivx-ref__sector">${r.sector}</span></li>`).join("\n            ")}
           </ul>`;
 }
 

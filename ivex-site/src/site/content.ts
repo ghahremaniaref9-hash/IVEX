@@ -263,16 +263,19 @@ export const STATS: { value: number; suffix: string; label: string }[] = [
 ];
 
 // Referanslar: brands IVEX has worked with, as the owner listed them.
-export const REFERENCES: { name: string; sector: string }[] = [
+/** A supplied wordmark: white on transparent, in public/img/markalar/<file>.webp (w × h in pixels). */
+export type Logo = { file: string; w: number; h: number };
+
+export const REFERENCES: { name: string; sector: string; logo?: Logo }[] = [
   { name: "Versa Aura", sector: "Giyim" },
   { name: "Mercyla", sector: "Giyim" },
-  { name: "Mathilda", sector: "Giyim" },
-  { name: "Sayki", sector: "Giyim" },
-  { name: "Hatemoğlu", sector: "Giyim" },
+  { name: "Mathilda", sector: "Giyim", logo: { file: "mathilda", w: 1059, h: 117 } },
+  { name: "Sayki", sector: "Giyim", logo: { file: "sayki", w: 574, h: 140 } },
+  { name: "Hatemoğlu", sector: "Giyim", logo: { file: "hatemoglu", w: 951, h: 135 } },
   { name: "Minah", sector: "Trendyol giyim mağazası" },
   { name: "Mutfella", sector: "Catering, ev yemekleri" },
   { name: "Mekan Sizin", sector: "Meyhane" },
-  { name: "Godiva", sector: "Pastane" },
+  { name: "Godiva", sector: "Pastane", logo: { file: "godiva", w: 564, h: 140 } },
   { name: "Pencel Art", sector: "Kırtasiye" },
 ];
 

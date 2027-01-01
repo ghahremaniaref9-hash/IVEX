@@ -1,0 +1,18 @@
+{
+  "klasor": "ivex-icerik/referanslar",
+  "ad": "ivex-referanslar",
+  "ust": "bizi seçen",
+  "baslik": ["SEKTÖR", "LİDERLERİ"],
+  "alt": "@ivex.tr",
+  "perde_rengi": [150, 12, 26],
+  "logolar": [
+    "ivex-icerik/logolar/markalar/godiva-beyaz.png",
+    "ivex-icerik/logolar/markalar/hatemoglu-beyaz.png",
+    "ivex-icerik/logolar/markalar/sayki-beyaz.png",
+    "ivex-icerik/logolar/markalar/mathilda-beyaz.png"
+  ],
+  "boyutlar": {
+    "gonderi": [1080, 1350],
+    "hikaye": [1080, 1920]
+  }
+}

@@ -3,12 +3,13 @@
 // <!--ivx:...--> placeholders (see vite.config.ts); generated pages call them directly.
 
 import { LOGO_WHITE_D, LOGO_X_D, WAVE_A_D, WAVE_B_D } from "./art";
-import { ADDRESS_HTML, EMAIL, FAQ, INSTAGRAM, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Service } from "./content";
+import { ADDRESS_HTML, CASES, EMAIL, FAQ, INSTAGRAM, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Case, type Service, type Work } from "./content";
 
-export type NavKey = "home" | "hizmetler" | "hakkimizda" | "iletisim";
+export type NavKey = "home" | "hizmetler" | "calismalar" | "hakkimizda" | "iletisim";
 
 const NAV: [NavKey, string, string][] = [
   ["hizmetler", "/hizmetler/", "Hizmetler"],
+  ["calismalar", "/calismalar/", "Çalışmalar"],
   ["hakkimizda", "/hakkimizda/", "Hakkımızda"],
   ["iletisim", "/iletisim/", "İletişim"],
 ];
@@ -241,6 +242,63 @@ export const faqJsonLd = () =>
     mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   })}</script>`;
 
+const IMG = "/img/calismalar";
+
+/** One 3:4 work tile. Images open full size (a lightbox when JS runs); the video loops muted while in view. */
+export function workTile(w: Work, sizes: string) {
+  if (w.video) {
+    return `<figure class="ivx-work ivx-work--video">
+                <video class="ivx-work__media" data-work-video muted loop playsinline preload="none" poster="${IMG}/${w.file}-600.webp" width="600" height="800" aria-label="${esc(w.alt)}">
+                  <source src="${IMG}/${w.file}-600.mp4" type="video/mp4" />
+                </video>
+                <span class="ivx-work__badge" aria-hidden="true">Video</span>
+              </figure>`;
+  }
+  return `<figure class="ivx-work">
+                <a class="ivx-work__link" href="${IMG}/${w.file}-1080.webp" data-lightbox>
+                  <img class="ivx-work__media" src="${IMG}/${w.file}-600.webp" srcset="${IMG}/${w.file}-600.webp 600w, ${IMG}/${w.file}-1080.webp 1080w" sizes="${sizes}" width="600" height="800" alt="${esc(w.alt)}" loading="lazy" decoding="async" />
+                </a>
+              </figure>`;
+}
+
+const caseHead = (c: Case, level: "h2" | "h3", id?: string) => `<div class="ivx-case__head">
+              <${level}${id ? ` id="${id}"` : ""} class="ivx-case__brand">${c.brand}</${level}>
+              <p class="ivx-case__sector">${c.sector}</p>
+              <p class="ivx-case__sum">${c.summary}</p>
+              <ul class="ivx-case__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+            </div>`;
+
+/** Home page preview: each client with four featured pieces in a row (a swipe strip on phones). */
+export function worksPreview() {
+  return `<div class="ivx-cases">
+          ${CASES.map((c) => {
+            const picks = c.featured.map((f) => c.works.find((w) => w.file === f)).filter((w): w is Work => Boolean(w));
+            return `<article class="ivx-case">
+            ${caseHead(c, "h3")}
+            <div class="ivx-case__strip">
+              ${picks.map((w) => workTile(w, "(min-width: 960px) 16vw, 44vw")).join("\n              ")}
+            </div>
+          </article>`;
+          }).join("\n          ")}
+        </div>`;
+}
+
+/** Works page: one client's full gallery. */
+export function caseGallery(c: Case) {
+  return `${caseHead(c, "h2", `case-${c.slug}`)}
+            <div class="ivx-case__grid">
+              ${c.works.map((w) => workTile(w, "(min-width: 1100px) 22vw, (min-width: 640px) 30vw, 46vw")).join("\n              ")}
+            </div>`;
+}
+
+/** Full-size viewer the work tiles open into (src/works.ts). */
+export const lightbox = () => `<dialog class="ivx-lightbox" data-lightbox-dialog aria-label="Çalışma görseli">
+      <img class="ivx-lightbox__img" alt="" />
+      <button type="button" class="ivx-lightbox__btn ivx-lightbox__close" data-lightbox-close aria-label="Kapat">✕</button>
+      <button type="button" class="ivx-lightbox__btn ivx-lightbox__prev" data-lightbox-step="-1" aria-label="Önceki">‹</button>
+      <button type="button" class="ivx-lightbox__btn ivx-lightbox__next" data-lightbox-step="1" aria-label="Sonraki">›</button>
+    </dialog>`;
+
 /** Pages ship with the light theme; ?tema=koyu shows the dark one for the rest of the visit, ?tema=beyaz switches back. */
 export const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("tema");if(q)sessionStorage.setItem("ivx-tema",q);if((q||sessionStorage.getItem("ivx-tema"))==="koyu")delete document.documentElement.dataset.theme}catch(e){}`;
 
@@ -254,5 +312,7 @@ export function fillPlaceholders(html: string) {
     .replace(/<!--ivx:form-->/g, () => applyForm())
     .replace(/<!--ivx:why-->/g, () => whyCompare())
     .replace(/<!--ivx:faq-->/g, () => faqList())
-    .replace(/<!--ivx:faq-jsonld-->/g, () => faqJsonLd());
+    .replace(/<!--ivx:faq-jsonld-->/g, () => faqJsonLd())
+    .replace(/<!--ivx:works-->/g, () => worksPreview())
+    .replace(/<!--ivx:lightbox-->/g, () => lightbox());
 }

@@ -1,8 +1,8 @@
 // Pages rendered from content.ts: the services index, one page per service, the
-// contact page and the KVKK notice. vite.config.ts writes them to disk before Vite reads its inputs.
+// works gallery, the contact page and the KVKK notice. vite.config.ts writes them to disk before Vite reads its inputs.
 
-import { ADDRESS_HTML, EMAIL, SERVICES, SITE_URL, servicePath, type Service, type Shape } from "./content";
-import { applyForm, contactGrid, footer, head, header, helixCta, serviceList, serviceWaText, waSlab, waUrl, type Meta, type NavKey } from "./layout";
+import { ADDRESS_HTML, CASES, EMAIL, SERVICES, SITE_URL, servicePath, type Service, type Shape } from "./content";
+import { applyForm, caseGallery, contactGrid, footer, head, header, helixCta, lightbox, serviceList, serviceWaText, waSlab, waUrl, type Meta, type NavKey } from "./layout";
 
 export type GeneratedPage = { file: string; html: string };
 
@@ -136,6 +136,46 @@ function servicesIndex(): GeneratedPage {
   return { file: "hizmetler/index.html", html: page(meta, "hizmetler", main) };
 }
 
+// Çalışmalarımız: every client's full gallery, opened into a lightbox.
+function worksPage(): GeneratedPage {
+  const shapes: Shape[] = ["ring", "helix"];
+  const cases = CASES.map(
+    (c, i) => `      <section id="${c.slug}" class="ivx-chapter ivx-chapter--fit ivx-case-sec" data-shape="${shapes[i % shapes.length]}" data-side="right" data-x="0.72" data-scale="0.6" data-dim="true" aria-labelledby="case-${c.slug}">
+        <div class="ivx-wrap">
+            ${caseGallery(c)}
+        </div>
+      </section>`,
+  ).join("\n\n");
+  const wa = waUrl("Merhaba, çalışmalarınızı inceledim. Markam için bilgi almak istiyorum.");
+  const main = `      <section class="ivx-hero ivx-sub-hero" data-shape="aperture" data-side="right" data-x="0.55" data-scale="0.9" aria-labelledby="works-title">
+        <div class="ivx-wrap ivx-hero__content">
+          <p class="ivx-kicker ivx-rise">Çalışmalarımız</p>
+          <h1 id="works-title" class="ivx-sub-hero__title ivx-rise" style="--d: 80ms">Markalar için ürettiklerimiz.</h1>
+          <p class="ivx-sub-hero__lead ivx-rise" style="--d: 180ms">Fotoğraf ve video çekimlerinden sosyal medya tasarımlarına, müşterilerimiz için hazırladığımız işlerden örnekler.</p>
+          <div class="ivx-hero__ctas ivx-rise" style="--d: 280ms">
+            ${helixCta("WhatsApp'tan Bilgi Al", wa)}
+            <a href="#${CASES[0].slug}" class="ivx-textlink">Çalışmaları gör <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+${cases}
+
+      <section class="ivx-chapter ivx-chapter--fit ivx-svc-close" data-shape="mark" data-side="right" data-x="0.66" data-scale="0.8" aria-labelledby="close-title">
+        <div class="ivx-wrap">
+          <h2 id="close-title" class="ivx-closing"><span>Sıradaki çalışma</span><span>sizin markanız olsun.</span></h2>
+          <div class="ivx-svc-close__cta">${waSlab(wa)}</div>
+        </div>
+      </section>
+      ${lightbox()}`;
+  const meta: Meta = {
+    title: "Çalışmalarımız | IVEX Medya",
+    description: "IVEX Medya'nın müşterileri için hazırladığı fotoğraf ve video çekimleri, sosyal medya gönderi ve hikâye tasarımlarından örnekler.",
+    path: "/calismalar/",
+  };
+  return { file: "calismalar/index.html", html: page(meta, "calismalar", main) };
+}
+
 function contactPage(): GeneratedPage {
   const main = `      <section class="ivx-hero ivx-sub-hero ivx-contact-hero" data-shape="chat" data-side="right" data-x="0.62" data-scale="0.9" aria-labelledby="contact-page-title">
         <div class="ivx-wrap ivx-hero__content ivx-contact__inner">
@@ -246,5 +286,5 @@ function kvkkPage(): GeneratedPage {
 }
 
 export function generatedPages(): GeneratedPage[] {
-  return [servicesIndex(), ...SERVICES.map(servicePage), contactPage(), kvkkPage()];
+  return [servicesIndex(), ...SERVICES.map(servicePage), worksPage(), contactPage(), kvkkPage()];
 }

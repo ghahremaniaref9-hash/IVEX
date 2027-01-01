@@ -3,5 +3,6 @@ dist
 .netlify
 # Rendered from src/site/pages.ts by vite.config.ts
 /hizmetler/
+/calismalar/
 /iletisim/
 /kvkk/

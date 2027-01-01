@@ -1,6 +1,7 @@
 import "./style.css";
 import { startScene } from "./gl";
 import "./form";
+import "./works";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#gl");
 if (canvas) {

@@ -175,3 +175,47 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Yapılan işleri ve sonuçları düzenli raporlarla paylaşıyor, önümüzdeki dönemin planını sizinle birlikte değerlendiriyoruz.",
   },
 ];
+
+// Çalışmalarımız: work IVEX made for its clients, from the IVEX Drive folders.
+// Each image lives in public/img/calismalar as <file>-600.webp and <file>-1080.webp
+// (3:4); a video tile also has <file>-600.mp4 with <file>-600.webp as its poster.
+export type Work = { file: string; alt: string; video?: boolean };
+export type Case = { slug: string; brand: string; sector: string; summary: string; tags: string[]; works: Work[]; featured: string[] };
+
+export const CASES: Case[] = [
+  {
+    slug: "mutfella",
+    brand: "Mutfella Catering",
+    sector: "Kurumsal yemek hizmeti",
+    summary: "Mutfak, ekip ve menü çekimleri; günlük paylaşım planı, gönderi ve hikâye tasarımları, kısa videolar.",
+    tags: ["Fotoğraf ve video çekimi", "Sosyal medya tasarımı", "İçerik planı"],
+    works: [
+      { file: "mutfella-post-et-sote", alt: "Mutfella gönderi tasarımı: Püre yatağında et sote" },
+      { file: "mutfella-reel", alt: "Mutfella için hazırlanan Günün menüsü kısa videosu", video: true },
+      { file: "mutfella-post-biber", alt: "Mutfella gönderi tasarımı: Rengi malzemeden" },
+      { file: "mutfella-sos", alt: "Mutfella mutfağından yakın çekim: tencerede etli sebze sote" },
+      { file: "mutfella-post-teklif", alt: "Mutfella gönderi tasarımı: Ofisiniz kaç kişi?" },
+      { file: "mutfella-post-hijyen", alt: "Mutfella gönderi tasarımı: Hijyen standart, özen ekstra" },
+      { file: "mutfella-biber", alt: "Mutfella mutfağından yakın çekim: doğranmış yeşil biber" },
+      { file: "mutfella-post-et", alt: "Mutfella gönderi tasarımı: Bol etli, bol özenli" },
+      { file: "mutfella-feed-plan", alt: "Mutfella Catering için dokuz günlük paylaşım planı" },
+      { file: "mutfella-tepsi", alt: "Mutfella mutfağından yakın çekim: tepside hazırlanan yemek" },
+    ],
+    featured: ["mutfella-post-et-sote", "mutfella-reel", "mutfella-post-biber", "mutfella-sos"],
+  },
+  {
+    slug: "minah-tekstil",
+    brand: "Minah Tekstil",
+    sector: "Tekstil ve giyim",
+    summary: "Ürünleri için model ve ürün fotoğraf çekimi; sosyal medyada ve satışta kullanılacak görseller.",
+    tags: ["Ürün ve model çekimi", "İçerik üretimi"],
+    works: [
+      { file: "minah-sari-ekose", alt: "Minah Tekstil çekimi: sarı ekose gömlek ceket" },
+      { file: "minah-cizgili-polo", alt: "Minah Tekstil çekimi: çizgili polo yaka triko" },
+      { file: "minah-kravat", alt: "Minah Tekstil çekimi: fuşya triko ve fular detayı" },
+      { file: "minah-pembe-ekose", alt: "Minah Tekstil çekimi: pembe ekose fermuarlı gömlek" },
+      { file: "minah-tayt", alt: "Minah Tekstil çekimi: gri tayt" },
+    ],
+    featured: ["minah-sari-ekose", "minah-cizgili-polo", "minah-kravat", "minah-pembe-ekose"],
+  },
+];

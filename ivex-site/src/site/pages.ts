@@ -2,7 +2,7 @@
 // works gallery, the contact page and the KVKK notice. vite.config.ts writes them to disk before Vite reads its inputs.
 
 import { ADDRESS_HTML, CASES, EMAIL, SERVICES, SITE_URL, servicePath, type Service, type Shape } from "./content";
-import { applyForm, caseGallery, contactGrid, footer, head, header, helixCta, lightbox, serviceList, serviceWaText, waSlab, waUrl, type Meta, type NavKey } from "./layout";
+import { applyForm, caseGallery, contactGrid, refsGrid, footer, head, header, helixCta, lightbox, serviceList, serviceWaText, waSlab, waUrl, type Meta, type NavKey } from "./layout";
 
 export type GeneratedPage = { file: string; html: string };
 
@@ -156,6 +156,14 @@ function worksPage(): GeneratedPage {
             ${helixCta("WhatsApp'tan Bilgi Al", wa)}
             <a href="#${CASES[0].slug}" class="ivx-textlink">Çalışmaları gör <span aria-hidden="true">↓</span></a>
           </div>
+        </div>
+      </section>
+
+      <section id="referanslar" class="ivx-chapter ivx-chapter--fit ivx-refs-sec" data-shape="network" data-side="right" data-x="0.72" data-scale="0.6" data-dim="true" aria-labelledby="refs-title">
+        <div class="ivx-wrap">
+          <p class="ivx-kicker">Referanslar</p>
+          <h2 id="refs-title" class="ivx-h2">Birlikte çalıştığımız markalar</h2>
+          ${refsGrid()}
         </div>
       </section>
 

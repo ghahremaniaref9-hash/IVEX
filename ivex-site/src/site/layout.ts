@@ -3,7 +3,7 @@
 // <!--ivx:...--> placeholders (see vite.config.ts); generated pages call them directly.
 
 import { LOGO_WHITE_D, LOGO_X_D, WAVE_A_D, WAVE_B_D } from "./art";
-import { ADDRESS_HTML, CASES, EMAIL, FAQ, INSTAGRAM, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Case, type Service, type Work } from "./content";
+import { ADDRESS_HTML, CASES, EMAIL, FAQ, INSTAGRAM, REFERENCES, SERVICES, SITE_URL, WHATSAPP, WHY, servicePath, type Case, type Service, type Work } from "./content";
 
 export type NavKey = "home" | "hizmetler" | "calismalar" | "hakkimizda" | "iletisim";
 
@@ -291,6 +291,29 @@ export function caseGallery(c: Case) {
             </div>`;
 }
 
+/** Home: the brands IVEX works with, as a slow marquee under the hero (a static row with reduced motion). */
+export function refsBand() {
+  const items = REFERENCES.map((r) => `<li>${r.name}</li>`).join("");
+  return `<section class="ivx-refs" aria-labelledby="refs-title">
+        <div class="ivx-wrap">
+          <h2 id="refs-title" class="ivx-kicker ivx-refs__title">Birlikte çalıştığımız markalar</h2>
+        </div>
+        <div class="ivx-refs__viewport">
+          <div class="ivx-refs__track">
+            <ul class="ivx-refs__list">${items}</ul>
+            <ul class="ivx-refs__list" aria-hidden="true">${items}</ul>
+          </div>
+        </div>
+      </section>`;
+}
+
+/** Works page: every reference with its sector. */
+export function refsGrid() {
+  return `<ul class="ivx-refs-grid">
+            ${REFERENCES.map((r) => `<li class="ivx-ref"><span class="ivx-ref__name">${r.name}</span><span class="ivx-ref__sector">${r.sector}</span></li>`).join("\n            ")}
+          </ul>`;
+}
+
 /** Full-size viewer the work tiles open into (src/works.ts). */
 export const lightbox = () => `<dialog class="ivx-lightbox" data-lightbox-dialog aria-label="Çalışma görseli">
       <img class="ivx-lightbox__img" alt="" />
@@ -313,6 +336,7 @@ export function fillPlaceholders(html: string) {
     .replace(/<!--ivx:why-->/g, () => whyCompare())
     .replace(/<!--ivx:faq-->/g, () => faqList())
     .replace(/<!--ivx:faq-jsonld-->/g, () => faqJsonLd())
+    .replace(/<!--ivx:refs-->/g, () => refsBand())
     .replace(/<!--ivx:works-->/g, () => worksPreview())
     .replace(/<!--ivx:lightbox-->/g, () => lightbox());
 }

@@ -206,8 +206,8 @@ export const CASES: Case[] = [
   {
     slug: "minah-tekstil",
     brand: "Minah Tekstil",
-    sector: "Tekstil ve giyim",
-    summary: "Ürünleri için model ve ürün fotoğraf çekimi; sosyal medyada ve satışta kullanılacak görseller.",
+    sector: "Giyim, Trendyol mağazası",
+    summary: "Trendyol mağazası ve sosyal medya için model ve ürün fotoğraf çekimi.",
     tags: ["Ürün ve model çekimi", "İçerik üretimi"],
     works: [
       { file: "minah-sari-ekose", alt: "Minah Tekstil çekimi: sarı ekose gömlek ceket" },
@@ -218,4 +218,18 @@ export const CASES: Case[] = [
     ],
     featured: ["minah-sari-ekose", "minah-cizgili-polo", "minah-kravat", "minah-pembe-ekose"],
   },
+];
+
+// Referanslar: brands IVEX has worked with, as the owner listed them.
+export const REFERENCES: { name: string; sector: string }[] = [
+  { name: "Versa Aura", sector: "Giyim" },
+  { name: "Mercyla", sector: "Giyim" },
+  { name: "Mathilda", sector: "Giyim" },
+  { name: "Sayki", sector: "Giyim" },
+  { name: "Hatemoğlu", sector: "Giyim" },
+  { name: "Minah", sector: "Trendyol giyim mağazası" },
+  { name: "Mutfella", sector: "Catering, ev yemekleri" },
+  { name: "Mekan Sizin", sector: "Meyhane" },
+  { name: "Godiva", sector: "Pastane" },
+  { name: "Pencel Art", sector: "Kırtasiye" },
 ];

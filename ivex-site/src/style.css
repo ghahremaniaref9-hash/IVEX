@@ -1411,6 +1411,122 @@ ol {
   }
 }
 
+/* Referanslar: marquee band under the home hero, and the grid on the works page */
+.ivx-refs {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-block: 1px solid var(--ivx-line);
+  background: var(--ivx-panel-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ivx-refs__title {
+  font-weight: 400;
+}
+.ivx-refs__viewport {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ivx-refs__track {
+  display: flex;
+  width: max-content;
+  animation: ivx-marquee 38s linear infinite;
+}
+.ivx-refs__viewport:hover .ivx-refs__track {
+  animation-play-state: paused;
+}
+.ivx-refs__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+.ivx-refs__list li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ivx-text);
+}
+.ivx-refs__list li::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: clamp(1.5rem, 3.5vw, 3rem);
+  border-radius: 50%;
+  background: var(--ivx-accent-ink);
+}
+@keyframes ivx-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivx-refs__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ivx-refs__track {
+    width: auto;
+    animation: none;
+    padding-inline: var(--ivx-gutter);
+  }
+  .ivx-refs__list {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  .ivx-refs__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+.ivx-refs-grid {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  list-style: none;
+  border-top: 1px solid var(--ivx-line);
+  border-left: 1px solid var(--ivx-line);
+}
+@media (min-width: 960px) {
+  .ivx-refs-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media (max-width: 959px) {
+  .ivx-ref:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+.ivx-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-right: 1px solid var(--ivx-line);
+  border-bottom: 1px solid var(--ivx-line);
+  background: var(--ivx-panel-bg);
+  transition: background-color 0.3s var(--ivx-ease);
+}
+.ivx-ref:hover {
+  background: var(--ivx-hover-tint);
+}
+.ivx-ref__name {
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.ivx-ref__sector {
+  font-family: var(--ivx-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivx-accent-ink);
+}
+
 /* Çalışmalarımız: client cases with 3:4 work tiles, and the full-size viewer */
 .ivx-cases {
   margin-top: clamp(2rem, 4vw, 3rem);
